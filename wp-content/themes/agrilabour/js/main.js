@@ -143,6 +143,51 @@
         $("#toggle_mobile_menu, #close_mobile_menu").on('click', function () {
             self.toggleMenuMobile();
         });
+
+        const $form = $('#create-job-form');
+        const $btn = $('#btn-create-job');
+        const $btnText = $btn.find('.btn-text');
+        const $btnLoading = $btn.find('.btn-loading');
+        const $message = $('#form-message');
+
+        $form.on('submit', function (e) {
+            e.preventDefault();
+
+            // Tránh spam click
+            if ($btn.prop('disabled')) return;
+
+            // UI loading
+            $btn.prop('disabled', true);
+            $btnText.addClass('d-none');
+            $btnLoading.removeClass('d-none');
+            $message.addClass('d-none').removeClass('alert-success alert-danger');
+
+            $.ajax({
+                url: $form.attr('action'),
+                type: 'POST',
+                data: $form.serialize(),
+                success: function () {
+                    $message
+                        .removeClass('d-none')
+                        .addClass('alert alert-success')
+                        .text('Tạo job thành công 🎉');
+
+                    $form[0].reset();
+                },
+                error: function () {
+                    $message
+                        .removeClass('d-none')
+                        .addClass('alert alert-danger')
+                        .text('Có lỗi xảy ra, vui lòng thử lại.');
+                },
+                complete: function () {
+                    // Trả lại trạng thái nút
+                    $btn.prop('disabled', false);
+                    $btnText.removeClass('d-none');
+                    $btnLoading.addClass('d-none');
+                }
+            });
+        });
     });
 
     return self;

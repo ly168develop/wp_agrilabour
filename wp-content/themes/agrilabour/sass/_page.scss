@@ -33,6 +33,41 @@
 .section-wrapper {
     padding: 50px 0;
 }
+.content-wrapper{
+    padding: 20px 20px;
+    background-color: $color-white;
+    .nav-tabs{
+        .nav-item{
+            margin-bottom: 0;
+        }
+        .nav-link{
+            &.active{
+                background-color: $color-primary;
+                color: $color-white;
+            }
+        }
+    }
+}
+
+.tabbox{
+    &__wrapper{
+    }
+    &__title{
+        background-color: $color-text;
+        color: $color-white;
+        padding: 10px 10px;
+        font-weight: 500;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+    &__content{
+        padding: 10px 10px;
+        border-left: 1px solid $color-border;
+        border-right: 1px solid $color-border;
+        border-bottom: 1px solid $color-border;
+    }
+}
 
 
 
@@ -735,26 +770,6 @@
 
 
 
-.tabbox{
-    &__wrapper{
-    }
-    &__title{
-        background-color: $color-primary;
-        color: $color-white;
-        padding: 10px 10px;
-        font-weight: 500;
-        font-size: 1.5rem;
-        text-transform: uppercase;
-        line-height: 1;
-    }
-    &__content{
-        padding: 10px 10px;
-        border-left: 1px solid $color-border;
-        border-right: 1px solid $color-border;
-        border-bottom: 1px solid $color-border;
-    }
-}
-
 
 
 
@@ -767,9 +782,6 @@
 
 
 .form-wrapper {
-    background: $color-white;
-    border-radius: 10px;
-    padding: 25px;
     margin-bottom: 25px;
     box-shadow: $box-shadow;
 
