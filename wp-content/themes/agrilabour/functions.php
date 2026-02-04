@@ -1,0 +1,292 @@
+<?php
+/**
+ * optimize functions and definitions
+ *
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ *
+ * @package optimize
+ */
+date_default_timezone_set('Asia/Ho_Chi_Minh');
+
+require get_template_directory() . '/inc/constants.php';
+require get_template_directory() . '/inc/libs.php';
+require get_template_directory() . '/inc/jetpack.php';
+require get_template_directory() . '/inc/template-functions.php';
+require get_template_directory() . '/inc/class-bootstrap-navwalker.php';
+require get_template_directory() . '/inc/utils.php';
+
+// Init admin setting
+require get_template_directory() . '/inc/admin/admin-setting.php';
+require get_template_directory() . '/inc/admin/company-owner-metabox.php';
+require get_template_directory() . '/inc/auth/register-roles.php';
+// SEO meta
+require get_template_directory() . '/inc/seo-meta.php';
+
+add_action('wp_head', 'init_script_extra');
+
+
+
+if (!function_exists('init_theme')) {
+	function init_theme()
+	{
+		/*
+		 * Make theme available for translation.
+		 * Translations can be filed in the /languages/ directory.
+		 */
+		load_theme_textdomain(TEXTDOMAIN, get_template_directory() . '/languages');
+		/*
+		 * Let WordPress manage the document title.
+		 * By adding theme support, we declare that this theme does not use a
+		 * hard-coded <title> tag in the document head, and expect WordPress to
+		 * provide it for us.
+		 */
+		// This theme uses wp_nav_menu() in one location.
+		register_nav_menus(
+			array(
+				'main-menu' => esc_html__('Main Menu', TEXTDOMAIN),
+			)
+		);
+		add_theme_support('title-tag');
+		// Add default posts and comments RSS feed links to head.
+		add_theme_support('automatic-feed-links');
+		// Enable support for Post Thumbnails on posts and pages.
+		add_theme_support('post-thumbnails');
+		// Add theme support for selective refresh for widgets.
+		add_theme_support('customize-selective-refresh-widgets');
+		// Switch default core markup for search form, comment form, and comments // to output valid HTML5.
+		add_theme_support('html5', array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		));
+		// hidden admin bar in the frontend
+		// add_filter('show_admin_bar', '__return_false');
+
+		// hidden update plugin acf
+		add_filter('acf/settings/show_updates', '__return_false', 100);
+
+		//  Add support for core custom logo.
+		add_theme_support('custom-logo', array(
+			'height' => 250,
+			'width' => 250,
+			'flex-width' => true,
+			'flex-height' => true,
+		));
+
+		// call function to init theme from inc/file template-function.php
+		// add_filter('upload_mimes', 'allow_svg_upload');
+		add_filter('custom_menu_order', '__return_true');
+		add_filter('menu_order', 'reorder_admin_menu');
+		add_action('after_setup_theme', 'init_content_width', 0);
+		add_action('customize_register', 'remove_default_customizer_sections', 20);
+		add_action('admin_enqueue_scripts', 'init_admin_scripts');
+		// hidden EDITOR in the page post
+		add_action('admin_head', function () {
+			global $post;
+
+			if (!isset($post))
+				return;
+
+			$templates_hide_editor = [
+				'page-template/template-home.php',
+			];
+
+			$current_template = get_page_template_slug($post->ID);
+
+			if (in_array($current_template, $templates_hide_editor)) {
+				remove_post_type_support('page', 'editor'); // Classic editor
+				add_filter('use_block_editor_for_post', '__return_false'); // Gutenberg
+			}
+		});
+
+		// exclude fields for custom post type
+		$support_diff = array(
+			'editor',
+			'excerpt',
+			'comments',
+			'trackbacks',
+			'revisions',
+			'custom-fields',
+			'author',
+			'thumbnail'
+		);
+		// Banner
+		create_custom_post_type(array(
+			'post_type' => CPT_PAGE['BANNER'],
+			'post_type_slug' => 'banner',
+			'post_type_name' => 'Banners',
+			'post_type_singular_name' => 'banner',
+			'add_new_item' => 'Add new',
+			'add_new' => 'Add new',
+			'all_items' => 'All',
+			'menu_icon' => 'dashicons-images-alt2',
+			'is_public' => true,
+			'support_diff' => array_diff($support_diff, array('thumbnail')),
+		));
+
+		// Company
+		create_custom_post_type(array(
+			'post_type' => CPT_PAGE['COMPANY'],
+			'post_type_slug' => 'company',
+			'post_type_name' => 'Company',
+			'post_type_singular_name' => 'company',
+			'add_new_item' => 'Add new',
+			'add_new' => 'Add new',
+			'all_items' => 'All',
+			'menu_icon' => 'dashicons-images-alt2',
+			'is_public' => true,
+			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
+		));
+		// Job
+		create_custom_post_type(array(
+			'post_type' => CPT_PAGE['JOB'],
+			'post_type_slug' => 'job',
+			'post_type_name' => 'Jobs',
+			'post_type_singular_name' => 'job',
+			'add_new_item' => 'Add new',
+			'add_new' => 'Add new',
+			'all_items' => 'All',
+			'menu_icon' => 'dashicons-images-alt2',
+			'is_public' => true,
+			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
+		));
+		create_custom_taxonomy([
+			'taxonomy' => 'job_category',
+			'taxonomy_name' => 'Categories',
+			'taxonomy_singular_name' => 'Categories',
+			'taxonomy_slug' => 'job_category',
+			'post_type' => CPT_PAGE['JOB'],
+			'is_hierarchical' => true,
+		]);
+		create_custom_taxonomy([
+			'taxonomy' => 'job_type',
+			'taxonomy_name' => 'Types',
+			'taxonomy_singular_name' => 'Types',
+			'taxonomy_slug' => 'job_type',
+			'post_type' => CPT_PAGE['JOB'],
+			'is_hierarchical' => true,
+		]);
+		create_custom_taxonomy([
+			'taxonomy' => 'job_location',
+			'taxonomy_name' => 'Location',
+			'taxonomy_singular_name' => 'Location',
+			'taxonomy_slug' => 'job_location',
+			'post_type' => CPT_PAGE['JOB'],
+			'is_hierarchical' => true,
+		]);
+	}
+	add_action('after_setup_theme', 'init_theme');
+}
+/**
+ * Add variable into script
+ * siteUrl, ajaxUrl
+ * @return void
+ */
+
+if (!function_exists('init_script_extra')) {
+	function init_script_extra()
+	{
+		$primary = get_admin_setting_options('setting_global_color');
+		$secondary = get_admin_setting_options('setting_extra_color');
+		$heading = get_admin_setting_options('setting_heading_color');
+		$text = get_admin_setting_options('setting_text_color');
+		echo '
+			<script>
+				var siteUrl = "' . site_url() . '";
+				var ajaxUrl = "' . site_url() . '/wp-admin/admin-ajax.php?action=";
+			</script>
+			<style>
+				:root {
+					--primary-color: ' . $primary . ';
+					--secondary-color: ' . $secondary . ';
+					--heading-color: ' . $heading . ';
+					--text-color: ' . $text . ';
+				}
+			</style>
+		';
+	}
+}
+/**
+ * init frontpage script
+ * add css, jquery, libs
+ * @return void
+ */
+if (!function_exists('init_scripts')) {
+	function init_scripts()
+	{
+		// load css
+		wp_enqueue_style('def-bootstrap-5.0.2', DEF_VENDOR . '/bootstrap-5.0.2/css/bootstrap.min.css', array(), DEF_VERSION);
+		wp_enqueue_style('def-fontawesome-free-7.1.0', DEF_VENDOR . '/fontawesome-free-7.1.0/css/all.min.css', array(), DEF_VERSION);
+		wp_enqueue_style('def-swiper-12.0.3', DEF_VENDOR . '/swiper-12.0.3/swiper-bundle.min.css', array(), DEF_VERSION);
+		wp_enqueue_style('def-aos', DEF_VENDOR . '/aos/dist/aos.css', array(), DEF_VERSION);
+
+		//custom css
+		wp_enqueue_style('def-css', DEF_STYLE . '/custom-style.min.css', array(), DEF_VERSION);
+
+		//custom js
+		wp_enqueue_script('def-libs', DEF_SCRIPTS . '/libs.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-ajax', DEF_SCRIPTS . '/ajax.js', array(), DEF_VERSION, true);
+
+		// load js
+		wp_enqueue_script('def-jquery', DEF_VENDOR . '/jquery/jquery.min.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-bootstrap-5.0.2', DEF_VENDOR . '/bootstrap-5.0.2/js/bootstrap.min.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-fontawesome-free-7.1.0', DEF_VENDOR . '/fontawesome-free-7.1.0/js/all.min.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-swiper-12.0.3', DEF_VENDOR . '/swiper-12.0.3/swiper-bundle.min.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-aos', DEF_VENDOR . '/aos/dist/aos.js', array(), DEF_VERSION, true);
+
+		// custom js
+		wp_enqueue_script('def-main', DEF_SCRIPTS . '/main.js', array(), DEF_VERSION, true);
+
+	}
+	add_action('wp_enqueue_scripts', 'init_scripts');
+}
+/**
+ * Register widget area.
+ */
+if (!function_exists('init_widgets')) {
+	function init_widgets()
+	{
+		register_sidebar(array(
+			'name' => __('Column 1', TEXTDOMAIN),
+			'id' => 'footer-column-one',
+			'description' => __('', TEXTDOMAIN),
+			'before_title' => '<h4 class="footer__title">',
+			'after_title' => '</h4><div class="footer__menu">',
+		));
+		register_sidebar(array(
+			'name' => __('Column 2', TEXTDOMAIN),
+			'id' => 'footer-column-two',
+			'description' => __('', TEXTDOMAIN),
+			'before_title' => '<h4 class="footer__title">',
+			'after_title' => '</h4><div class="footer__menu">',
+		));
+	}
+	add_action('widgets_init', 'init_widgets');
+}
+if (!function_exists('get_url_information')) {
+	function get_url_information()
+	{
+		// $result = new stdClass();
+		$contact_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-contact.php');
+		$post_id = $contact_page?->ID ?? 0;
+		$result['address'] = get_custom_field_by_post_id('contact_address', $post_id) ?? "";
+		$result['phone'] = get_custom_field_by_post_id('contact_phone', $post_id) ?? "";
+		$result['phone2'] = get_custom_field_by_post_id('contact_phone_2', $post_id) ?? "";
+		$result['name'] = get_custom_field_by_post_id('contact_fullname', $post_id) ?? "";
+		$result['timework'] = get_custom_field_by_post_id('contact_timework', $post_id) ?? "";
+		$result['email'] = get_custom_field_by_post_id('contact_email', $post_id) ?? "";
+		$result['maps'] = get_custom_field_by_post_id('contact_googlemap', $post_id) ?? "";
+		$result['maps_url'] = get_custom_field_by_post_id('contact_googlemap_url', $post_id) ?? "";
+		$result['slogan'] = get_custom_field_by_post_id('contact_slogan', $post_id) ?? "";
+		$result['slogan_footer'] = get_custom_field_by_post_id('contact_slogan_footer', $post_id) ?? "";
+		$result['socials'] = get_custom_field_by_post_id('contact_socials', $post_id) ?? [];
+		$result['picture'] = get_custom_field_by_post_id('contact_picture', $post_id) ?? '';
+		$result['form_id'] = get_custom_field_by_post_id('contact_form_id', $post_id) ?? '';
+		return $result;
+	}
+	$GLOBALS['infor'] = get_url_information();
+}

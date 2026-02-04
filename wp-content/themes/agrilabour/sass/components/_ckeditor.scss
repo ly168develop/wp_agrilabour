@@ -1,0 +1,86 @@
+#tinymce{
+    font-family: var(--body-font);
+}
+.ckeditor-content,
+#tinymce {
+    p {
+        margin-bottom: 1rem;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: 600;
+        margin: 1rem 0 1.5rem;
+        line-height: 1.25;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    h4 {
+        font-size: 1.2rem;
+    }
+
+    h5 {
+        font-size: 1rem;
+    }
+
+    h6 {
+        font-size: 0.875rem;
+    }
+
+    ul,
+    ol {
+        margin: 1rem 0;
+        padding-left: 2rem;
+        list-style: initial;
+    }
+
+    ul {
+        list-style-type: disc;
+    }
+
+    ol {
+        list-style-type: decimal;
+    }
+
+    blockquote {
+        border-left: 4px solid #ccc;
+        padding-left: 1rem;
+        color: #666;
+        font-style: italic;
+        margin: 1rem 0;
+    }
+
+    strong {
+        font-weight: 600;
+    }
+
+    em {
+        font-style: italic;
+    }
+
+    a {
+        color: #007bff;
+        text-decoration: underline;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 1rem auto;
+    }
+}

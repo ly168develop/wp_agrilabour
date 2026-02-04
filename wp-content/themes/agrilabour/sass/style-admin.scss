@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  --body-font: 'Inter', sans-serif;
+}
+
+
+@import 'components/ckeditor';
+
+.admin-settings {
+    .wp-picker-holder {
+        position: absolute;
+    }
+
+    .wrappers {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+
+        .wrapper-item {
+            width: 50%;
+
+            >div {
+                padding-right: 30px;
+            }
+        }
+    }
+
+    .setting-wrapper {
+        width: 100%;
+
+        .wp-picker-container {
+            button {
+                margin: 0;
+            }
+        }
+
+        input[type="text"],
+        textarea {
+            &:not(.select-color-field) {
+                width: 100%;
+            }
+
+            &.select-color-field {
+                margin-left: 6px;
+            }
+        }
+
+        &.img-upload-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex-direction: column;
+
+            .img-preview {
+                margin: 8px 0 0 0;
+                cursor: pointer;
+
+                img {
+                    max-width: 150px;
+                    border: 2px solid #ccc;
+                    border-radius: 6px;
+                }
+
+            }
+
+            .img-placeholder {
+                width: 150px;
+                height: 150px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px dashed #aaa;
+                border-radius: 6px;
+                color: #777;
+                font-size: 13px;
+                background: #f9f9f9;
+                cursor: pointer;
+            }
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+
+            input {
+                display: none;
+            }
+
+            input:checked+.slider {
+                background-color: #2271b1;
+            }
+
+            input:checked+.slider:before {
+                transform: translateX(22px);
+            }
+
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: .4s;
+                border-radius: 24px;
+
+                &::before {
+                    position: absolute;
+                    content: "";
+                    height: 18px;
+                    width: 18px;
+                    left: 3px;
+                    bottom: 3px;
+                    background-color: white;
+                    transition: .4s;
+                    border-radius: 50%;
+                }
+            }
+        }
+
+        .description {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #666;
+            background: #f9f9f9;
+            border-left: 3px solid #2271b1;
+            padding: 6px 10px;
+            border-radius: 3px;
+        }
+    }
+
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+        th,
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        th {
+            background: #f3f6f9;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: right;
+            line-height: 1.9;
+        }
+
+        tr {
+            &:last-child td {
+                border-bottom: none;
+            }
+
+            &:hover td {
+                background: #fafafa;
+            }
+        }
+    }
+}
+
+// Ẩn thông báo update plugin Advanced Custom Fields Pro
+table.plugins {
+    tr#advanced-custom-fields-pro-update {
+        .update-message {
+            display: none !important;
+        }
+    }
+}
+
+// 
+.readonly {
+    input {
+        background-color: #f9f9f9;
+        color: #555;
+        border: 1px solid #ddd;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
