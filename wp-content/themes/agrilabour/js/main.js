@@ -5,28 +5,40 @@
 }(this, function () {
     'use strict';
     let varGlobal = {
+        recruitmentPage: '',
 
     }
     let main = {
+        recruitmentInitURL: function (url) {
+            varGlobal.recruitmentPage = url;
+        },
         setContentHeight: function () {
             // News
             Libs.setContentHeight({
                 elem: '.news .news__item .news__title',
-                rowNumber: 3
+                rowNumber: 4
             });
             Libs.setContentHeight({
                 elem: '.news .news__item .news__excerpt',
-                rowNumber: 3
+                rowNumber: 4
             });
-            
+
             // Featured
             Libs.setContentHeight({
-                elem: '.featured .featured__item .featured__title',
+                elem: '.front-page .featured .featured__item .featured__title',
                 rowNumber: 4
             });
             Libs.setContentHeight({
-                elem: '.featured .featured__item .featured__content',
+                elem: '.front-page .featured .featured__item .featured__content',
                 rowNumber: 4
+            });
+            Libs.setContentHeight({
+                elem: '.template-single-page .featured .featured__item .featured__title',
+                rowNumber: 3
+            });
+            Libs.setContentHeight({
+                elem: '.template-single-page .featured .featured__item .featured__content',
+                rowNumber: 3
             });
             // How it works
             Libs.setContentHeight({
@@ -115,6 +127,27 @@
                     },
                 },
             });
+
+            var officeSwiper = new Swiper(".office__swiper", {
+                loop: true,
+                slidesPerView: 4,
+                spaceBetween: 10,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 1,
+                    },
+                    768: {
+                        slidesPerView: 2,
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                    },
+                },
+            });
         }
 
     }
@@ -187,6 +220,52 @@
                     $btnLoading.addClass('d-none');
                 }
             });
+        });
+
+        $('.btn-filter-job').on('click', function () {
+            const params = [];
+
+            // Job Category
+            const jobCategoryIds = $('input[name="job_category[]"]:checked')
+                .map(function () {
+                    return this.value;
+                })
+                .get();
+
+            if (jobCategoryIds.length) {
+                params.push(`catids=${jobCategoryIds.join(',')}`);
+            }
+
+            // Job Type
+            const jobTypeIds = $('input[name="job_type[]"]:checked')
+                .map(function () {
+                    return this.value;
+                })
+                .get();
+
+            if (jobTypeIds.length) {
+                params.push(`typeids=${jobTypeIds.join(',')}`);
+            }
+
+            // Job Location
+            const jobLocationIds = $('input[name="job_location[]"]:checked')
+                .map(function () {
+                    return this.value;
+                })
+                .get();
+
+            if (jobLocationIds.length) {
+                params.push(`locids=${jobLocationIds.join(',')}`);
+            }
+
+            // Redirect
+            const queryString = params.join('&');
+            // const currentURL = window.location.pathname;
+            const currentURL = varGlobal.recruitmentPage;
+
+            window.location.href = queryString
+                ? `${currentURL}?${queryString}`
+                : currentURL;
         });
     });
 

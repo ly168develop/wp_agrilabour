@@ -9,11 +9,13 @@ if (!is_user_logged_in() || !is_page('employer')) {
 
 $user = wp_get_current_user();
 
-if (!in_array('employer', $user->roles, true)) {
+if (
+    !current_user_can('administrator') &&
+    !in_array('employer', $user->roles, true)
+) {
     wp_redirect(home_url('/candidate'));
     exit;
 }
-
 
 
 // 1️⃣ Check employer đã có company chưa
@@ -26,7 +28,7 @@ $company = get_posts([
 
 $has_company = !empty($company);
 
-$jobs = get_job_list(10, 1, get_current_user_id());
+$jobs = get_job_list_current_user(10, 1, get_current_user_id());
 
 // create job
 // if (
@@ -75,31 +77,21 @@ $jobs = get_job_list(10, 1, get_current_user_id());
         <div class="content-wrapper">
             <ul class="nav nav-tabs" id="jobTabs" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active"
-                            id="tab-all"
-                            data-bs-toggle="tab"
-                            data-bs-target="#tab-pane-all"
-                            type="button"
-                            role="tab">
+                    <button class="nav-link active" id="tab-all" data-bs-toggle="tab" data-bs-target="#tab-pane-all"
+                        type="button" role="tab">
                         Create A Job
                     </button>
                 </li>
 
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link"
-                            id="tab-publish"
-                            data-bs-toggle="tab"
-                            data-bs-target="#tab-pane-publish"
-                            type="button"
-                            role="tab">
+                    <button class="nav-link" id="tab-publish" data-bs-toggle="tab" data-bs-target="#tab-pane-publish"
+                        type="button" role="tab">
                         Job List
                     </button>
                 </li>
             </ul>
             <div class="tab-content pt-3" id="jobTabsContent">
-                <div class="tab-pane fade show active"
-                    id="tab-pane-all"
-                    role="tabpanel">
+                <div class="tab-pane fade show active" id="tab-pane-all" role="tabpanel">
                     <form class="recruitment-form" method="post" action="<?= admin_url('admin-post.php') ?>">
                         <input type="hidden" name="action" value="create_job">
                         <?php wp_nonce_field('create_job_action', 'create_job_nonce'); ?>
@@ -117,11 +109,15 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                                             </div>
                                             <div class="form-group">
                                                 <label for="">Salary</label>
-                                                <input type="number" class="form-control" name="job_salary" />
+                                                <input type="text" class="form-control" name="job_salary" />
                                             </div>
                                             <div class="form-group">
                                                 <label for="">Total Slot</label>
                                                 <input type="number" class="form-control" name="job_slot" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="">Start Date</label>
+                                                <input type="date" class="form-control" name="job_start_date" />
                                             </div>
                                             <div class="form-group">
                                                 <label for="">Category</label>
@@ -163,6 +159,8 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                                             <div class="tabbox__content">
                                                 <div class="form-group">
                                                     <label for="">Company</label>
+                                                    <input type="hidden" name="employeer_company_id"
+                                                        value="<?php echo esc_attr($company[0]?->ID); ?>" />
                                                     <input type="text" class="form-control" name="employeer_company"
                                                         value="<?php echo esc_attr($company[0]?->post_title); ?>" />
                                                 </div>
@@ -179,7 +177,7 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                                                 <div class="form-group">
                                                     <label for="">Email</label>
                                                     <input type="text" class="form-control" name="employeer_email"
-                                                        value="<?php echo esc_attr($user->data->user_email); ?>"/>
+                                                        value="<?php echo esc_attr($user->data->user_email); ?>" />
                                                 </div>
                                             </div>
                                         </div>
@@ -216,8 +214,7 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                                     <a href="" class="btn btn-secondary">Cancel</a>
                                     <button type="submit" class="btn btn-primary btn-submit-job">
                                         <span class="btn-text">Publish Job</span>
-                                        <span class="spinner-border spinner-border-sm d-none"
-                                            role="status"
+                                        <span class="spinner-border spinner-border-sm d-none" role="status"
                                             aria-hidden="true"></span>
                                     </button>
                                 </div>
@@ -226,9 +223,7 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                     </form>
                 </div>
 
-                <div class="tab-pane fade"
-                    id="tab-pane-publish"
-                    role="tabpanel">
+                <div class="tab-pane fade" id="tab-pane-publish" role="tabpanel">
                     <div class="table-responsive form-wrapper">
                         <table class="table table-bordered table-hover align-middle">
                             <thead class="table-light">
@@ -241,8 +236,8 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php if (!empty($jobs->data)) : ?>
-                                    <?php foreach ($jobs->data as $index => $job) : ?>
+                                <?php if (!empty($jobs->data)): ?>
+                                    <?php foreach ($jobs->data as $index => $job): ?>
                                         <tr>
                                             <td>
                                                 <?= (($jobs->pagination->current_page - 1) * $jobs->pagination->per_page) + $index + 1 ?>
@@ -262,34 +257,28 @@ $jobs = get_job_list(10, 1, get_current_user_id());
                                             </td>
 
                                             <td>
-                                                <img 
-                                                    src="<?= esc_url($job['image_url']) ?>" 
-                                                    alt="" 
-                                                    class="img-fluid rounded"
-                                                    style="max-width: 80px;"
-                                                >
+                                                <img src="<?= esc_url($job['image_url']) ?>" alt="" class="img-fluid rounded"
+                                                    style="max-width: 80px;">
                                             </td>
 
                                             <td class="text-center">
-                                                <a href="<?= esc_url($job['url']) ?>" 
-                                                class="btn btn-sm btn-outline-primary">
+                                                <a href="<?= esc_url($job['url']) ?>" class="btn btn-sm btn-outline-primary">
                                                     Xem
                                                 </a>
 
-                                                <a href="?action=edit&job_id=<?= $job['id'] ?>" 
-                                                class="btn btn-sm btn-outline-warning">
+                                                <a href="?action=edit&job_id=<?= $job['id'] ?>"
+                                                    class="btn btn-sm btn-outline-warning">
                                                     Sửa
                                                 </a>
 
-                                                <button 
-                                                    class="btn btn-sm btn-outline-danger js-delete-job"
+                                                <button class="btn btn-sm btn-outline-danger js-delete-job"
                                                     data-id="<?= $job['id'] ?>">
                                                     Xóa
                                                 </button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
-                                <?php else : ?>
+                                <?php else: ?>
                                     <tr>
                                         <td colspan="5" class="text-center text-muted">
                                             Không có job nào

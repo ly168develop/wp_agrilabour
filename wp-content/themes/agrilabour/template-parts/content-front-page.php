@@ -1,37 +1,74 @@
 <?php
+$banner = get_banner_list();
+$job_cat = get_job_tax_list('job_category');
+$job_obj = get_job_list(8);
+$jobs = $job_obj?->data ?? [];
 
+$workflow_page = get_introduce_template_page(TEMPLATES_PAGE . '-workflow.php', ['workflow']);
+$workflows = $workflow_page?->workflow ?? [];
+
+$brand_page = get_introduce_template_page(TEMPLATES_PAGE . '-brands.php', ['brands']);
+$brands = $brand_page?->brands ?? [];
+
+$news_page = get_introduce_template_page(TEMPLATES_PAGE . '-news.php');
+$news_obj = get_news_list(3);
+$news = $news_obj?->data ?? [];
+
+$testimonial_page = get_introduce_template_page(TEMPLATES_PAGE . '-testimonial.php', ['testimonials']);
+$testimonials = $testimonial_page?->testimonials ?? [];
+
+$recruitment_page = get_introduce_template_page(TEMPLATES_PAGE . '-recruitment.php', ['recruitment_left', 'recruitment_right']);
+$featured_job_page = get_introduce_template_page(TEMPLATES_PAGE . '-job.php');
+$job_categories_page = get_introduce_template_page(TEMPLATES_PAGE . '-job-categories.php');
+
+$employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php');
+
+$locations = get_location_list();
 ?>
 <div class="front-page">
-    <section class="section-wrapper banner">
-        <div class="banner__content">
-            <div class="banner__title">
-                <h1>FIND YOUR DREAM JOB TODAY!</h1>
-            </div>
-            <div class="banner__subtitle">
-                <h3>Browse Thousands of Job Opportunities</h3>
-            </div>
-            <form>
-                <div class="banner__search">
-                    <div class="banner__input">
-                        <input type="text" name="search_job_keyword" placeholder="Job title or Keywords" />
-                    </div>
-                    <div class="banner__input">
-                        <div class="banner__input-icon">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <select name="search_job_location" id="">
-                            <option value="">Location</option>
-                            <option value="">Cần Thơ</option>
-                            <option value="">TP.Hồ Chí Minh</option>
-                        </select>
-                    </div>
-                    <div class="banner__input">
-                        <button class="btn"> Search Jobs <i class="fa-solid fa-magnifying-glass"></i></button>
-                    </div>
+    <?php
+    if (!empty($banner) && is_array($banner)) { ?>
+        <section class="section-wrapper banner"
+            style="background-image: url(<?php echo esc_url($banner[0]['banner_url']); ?>);">
+            <div class="banner__content">
+                <div class="banner__title">
+                    <h1><?php echo esc_html($banner[0]['title']); ?></h1>
                 </div>
-            </form>
-        </div>
-    </section>
+                <div class="banner__subtitle">
+                    <h3><?php echo esc_html($banner[0]['subtitle']); ?></h3>
+                </div>
+                <form action="<?php echo esc_attr($recruitment_page?->page_url); ?>" method="GET">
+                    <div class="banner__search">
+                        <div class="banner__input">
+                            <input type="text" name="keyword" placeholder="Job title or Keywords" />
+                        </div>
+                        <div class="banner__input">
+                            <div class="banner__input-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <select name="locids">
+                                <?php
+                                if (!empty($locations) && is_array($locations)) {
+                                    foreach ($locations as $item) { ?>
+                                        <option value="<?php echo esc_attr($item['id']); ?>"><?php echo esc_html($item['title']); ?>
+                                        </option>
+                                        <?php
+                                    }
+                                } ?>
+                            </select>
+                        </div>
+                        <div class="banner__input">
+                            <button class="btn" id="btn_search_job"> 
+                                <?php _e('Search Jobs', TEXTDOMAIN); ?> 
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <?php
+    } ?>
     <section class="section-wrapper action">
         <div class="container">
             <div class="row">
@@ -39,22 +76,25 @@
                     <div class="action__inner" data-aos="fade-up" data-aos-delay="100">
                         <div class="action__item">
                             <div class="action__img">
-                                <img src="<?php echo DEF_IMAGES; ?>/template/action-02.png" alt="">
+                                <img src="<?php echo esc_url($recruitment_page->recruitment_left['recruitment_left_picture']['url'] ?? ''); ?>"
+                                    alt="recruitment left banner">
                             </div>
                             <div class="action__content">
                                 <div class="action__title">
-                                    <h4 class="line-1">Looking for a Job?</h4>
+                                    <h4 class="line-1">
+                                        <?php echo esc_html($recruitment_page->recruitment_left['recruitment_left_title'] ?? ''); ?>
+                                    </h4>
                                 </div>
                                 <div class="action__btns">
                                     <div class="action__btn action__left">
-                                        <a href="" class="btn btn-thirt">
-                                            Upload Your CV
+                                        <a href="javascript: void(0);" class="btn btn-thirt">
+                                            <?php _e('Upload Your CV', TEXTDOMAIN); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
                                     </div>
                                     <div class="action__btn action__left">
-                                        <a href="" class="btn btn-secondary">
-                                            Browse Jobs
+                                        <a href="<?php echo esc_url($featured_job_page?->page_url); ?>" class="btn btn-secondary">
+                                            <?php _e('Browse Jobs', TEXTDOMAIN); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
                                     </div>
@@ -67,22 +107,25 @@
                     <div class="action__inner" data-aos="fade-up" data-aos-delay="200">
                         <div class="action__item">
                             <div class="action__img">
-                                <img src="<?php echo DEF_IMAGES; ?>/template/action-01.png" alt="">
+                                <img src="<?php echo esc_url($recruitment_page->recruitment_right['recruitment_right_picture']['url'] ?? ''); ?>"
+                                    alt="recruitment right banner">
                             </div>
                             <div class="action__content">
                                 <div class="action__title">
-                                    <h4 class="line-1">Hiring Talents</h4>
+                                    <h4 class="line-1">
+                                        <?php echo esc_html($recruitment_page->recruitment_left['recruitment_right_title'] ?? ''); ?>
+                                    </h4>
                                 </div>
                                 <div class="action__btns">
                                     <div class="action__btn action__left">
-                                        <a href="" class="btn btn-thirt">
-                                            Post a Job
+                                        <a href="<?php echo esc_url($employer_page?->url); ?>" class="btn btn-thirt">
+                                            <?php _e('Post a Job', TEXTDOMAIN); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
                                     </div>
                                     <div class="action__btn action__left">
-                                        <a href="" class="btn btn-secondary">
-                                            Find Candidates
+                                        <a href="javascript: void(0);" class="btn btn-secondary">
+                                            <?php _e('Find Candidates', TEXTDOMAIN); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
                                     </div>
@@ -99,32 +142,32 @@
             <div class="section-header">
                 <h3 class="section-title section-title-center">
                     <p class="section-line"></p>
-                    Job Categories
+                    <?php echo esc_html(wp_kses_post($job_categories_page?->title)); ?>
                     <p class="section-line"></p>
                 </h3>
                 <p class="section-subtitle text-center">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti quam accusamus eveniet rem.
-                    Debitis
-                    quibusdam, repellendus, minus illo dolorem nobis inventore nisi, cumque possimus provident adipisci
-                    sunt
-                    modi amet nesciunt.
+                    <?php echo esc_html(wp_kses_post($job_categories_page?->subtitle)); ?>
                 </p>
             </div>
             <div class="section-content">
                 <div class="swiper categories__job_swiper">
                     <div class="swiper-wrapper job-categories__list">
                         <?php
-                        for ($i = 0; $i < 8; $i++) { ?>
-                            <div class="swiper-slide" data-aos="fade-up" data-aos-delay="100">
-                                <a href="#" class="job-category">
-                                    <div class="job-category__icon">
-                                        <i class="fa-solid fa-code"></i>
-                                    </div>
-                                    <h3 class="job-category__title line-1">Công nghệ thông tin</h3>
-                                    <span class="job-category__count line-1">1.240 việc làm</span>
-                                </a>
-                            </div>
-                            <?php
+                        if (!empty($job_cat) && is_array($job_cat)) {
+                            foreach ($job_cat as $item) { ?>
+                                <div class="swiper-slide" data-aos="fade-up" data-aos-delay="100">
+                                    <a href="<?php echo get_term_url_by_id($item->term_id, $taxonomy = 'job_category'); ?>"
+                                        class="job-category">
+                                        <div class="job-category__icon">
+                                            <i class="fa-solid fa-code"></i>
+                                        </div>
+                                        <h3 class="job-category__title line-1"><?php echo esc_html($item->name); ?></h3>
+                                        <span class="job-category__count line-1"><?php echo esc_html($item->count); ?>
+                                            <?php _e('Jobs', TEXTDOMAIN); ?></span>
+                                    </a>
+                                </div>
+                                <?php
+                            }
                         } ?>
                     </div>
                     <div class="swiper-pagination"></div>
@@ -132,176 +175,121 @@
             </div>
         </div>
     </section>
+    <!-- finished -->
     <section class="section-wrapper featured">
         <div class="container">
             <div class="section-header">
                 <h3 class="section-title">
-                    Featured Jobs
+                    <?php echo esc_html(wp_kses_post($featured_job_page?->title)); ?>
                     <p class="section-line"></p>
                 </h3>
                 <p class="section-subtitle">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti quam accusamus eveniet rem.
-                    Debitis
-                    quibusdam, repellendus, minus illo dolorem nobis inventore nisi, cumque possimus provident adipisci
-                    sunt
-                    modi amet nesciunt.
+                    <?php echo esc_html(wp_kses_post($featured_job_page?->subtitle)); ?>
                 </p>
             </div>
             <div class="section-content">
                 <div class="row">
                     <?php
-                    for ($i = 0; $i < 8; $i++) { ?>
-                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                            <div class="featured__inner">
-                                <div class="featured__item" data-aos="fade-up" data-aos-delay="200">
-                                    <div class="featured__title">
-                                        <h4 class="line-2">
-                                            <a href="">
-                                                Lab Assistant - Wee Waa, NSW
-                                            </a>
-                                        </h4>
-                                    </div>
-                                    <div class="featured__content">
-                                        <div class="featured__option featured__type">
-                                            Casual
-                                        </div>
-                                        <div class="featured__option featured__location">
-                                            <p>Location:</p>
-                                            <p>Narrabri, NSW</p>
-                                        </div>
-                                        <div class="featured__option featured__date">
-                                            <p>Start Date:</p>
-                                            <p>ASAP</p>
-                                        </div>
-                                        <div class="featured__option featured__salary">
-                                            <p>Salary:</p>
-                                            <p>$36.25 per hour</p>
-                                        </div>
-                                    </div>
-                                    <div class="featured__act">
-                                        <a href="" class="btn">
-                                            Apply Now
-                                            <i class="fa-solid fa-arrow-right-long"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                    if (!empty($jobs) && is_array($jobs)) {
+                        foreach ($jobs as $key => $item) { ?>
+                            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                                <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-job', ['item' => $item, 'key' => $key]); ?>
                             </div>
-                        </div>
-                        <?php
-                    }
-                    ?>
+                            <?php
+                        }
+                    } ?>
                 </div>
             </div>
         </div>
     </section>
+    <!-- finished -->
     <section class="section-wrapper work">
         <div class="container">
             <div class="section-header">
                 <h3 class="section-title section-title-center">
                     <p class="section-line"></p>
-                    How It Works
+                    <?php echo esc_html(wp_kses_post($workflow_page?->title)); ?>
                     <p class="section-line"></p>
                 </h3>
                 <p class="section-subtitle">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti quam accusamus eveniet rem.
-                    Debitis
-                    quibusdam, repellendus, minus illo dolorem nobis inventore nisi, cumque possimus provident adipisci
-                    sunt
-                    modi amet nesciunt.
+                    <?php echo esc_html(wp_kses_post($workflow_page?->subtitle)); ?>
                 </p>
             </div>
             <div class="section-content">
                 <div class="row">
-                    <div class="col-md-4 col-sm-12">
-                        <div class="work__inner" data-aos="fade-up" data-aos-delay="100">
-                            <div class="work__item">
-                                <div class="work__count">
-                                    <div class="work__count-number">
-                                        1
-                                    </div>
-                                </div>
-                                <div class="work__content">
-                                    <div class="work__title">
-                                        <h4>Create an Account</h4>
-                                    </div>
-                                    <div class="work__subtitle">
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-12">
-                        <div class="work__inner" data-aos="fade-up" data-aos-delay="200">
-                            <div class="work__item">
-                                <div class="work__count">
-                                    <div class="work__count-number">
-                                        2
-                                    </div>
-                                </div>
-                                <div class="work__content">
-                                    <div class="work__title">
-                                        <h4>Search and Aplly</h4>
-                                    </div>
-                                    <div class="work__subtitle">
-                                        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    <?php
+                    if (!empty($workflows) && is_array($workflows)) {
+                        foreach ($workflows as $key => $item) { ?>
+                            <div class="col-md-4 col-sm-12">
+                                <div class="work__inner" data-aos="fade-up"
+                                    data-aos-delay="<?php echo esc_html($key + 2); ?>00">
+                                    <div class="work__item">
+                                        <div class="work__count">
+                                            <div class="work__count-number">
+                                                <?php echo esc_html($key + 1); ?>
+                                            </div>
+                                        </div>
+                                        <div class="work__content">
+                                            <div class="work__title">
+                                                <h4><?php echo esc_html($item['workflow_title']); ?></h4>
+                                            </div>
+                                            <div class="work__subtitle">
+                                                <?php echo esc_html(wp_kses_post($item['workflow_subtitle'])); ?>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-12">
-                        <div class="work__inner" data-aos="fade-up" data-aos-delay="300">
-                            <div class="work__item">
-                                <div class="work__count">
-                                    <div class="work__count-number">
-                                        3
-                                    </div>
-                                </div>
-                                <div class="work__content">
-                                    <div class="work__title">
-                                        <h4>Get Hired</h4>
-                                    </div>
-                                    <div class="work__subtitle line-2">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam, nisi id saepe
-                                        illum
-                                        blanditiis, quos odio dicta maiores voluptatum eum a ipsum laudantium
-                                        dignissimos
-                                        aperiam labore eaque, accusamus aliquam doloribus!
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                            <?php
+                        }
+                    } ?>
                 </div>
             </div>
         </div>
     </section>
     <section class="section-wrapper employer-cta"
-        style="background-image: url(<?php echo DEF_IMAGES; ?>/template/employer-overlay.jpg);">
+        style="background-image: url(<?php echo esc_url($recruitment_page?->thumbnail_url); ?>);">
         <div class="employer-cta__overlay"></div>
         <div class="container">
             <div class="employer-cta__content">
                 <h2 class="employer-cta__title">
-                    Hire the Right Talent, Faster
+                    <?php echo esc_html($recruitment_page?->title); ?>
                 </h2>
                 <p class="employer-cta__desc">
-                    Post jobs for free, reach thousands of qualified candidates,
-                    and manage your hiring process easily in one powerful platform.
+                    <?php echo esc_html(wp_kses_post($recruitment_page?->subtitle)); ?>
                 </p>
-                <div class="employer-cta__actions">
-                    <a href="#" class="btn btn-secondary">
-                        Post a Job
-                        <i class="fa-solid fa-arrow-right-long"></i>
-                    </a>
+                <?php
+                if (!is_user_logged_in()) { ?>
                     <a href="#" class="btn btn-thirt">
-                        Create Employer Account
+                        <?php _e('Create a new Account', TEXTDOMAIN); ?>
                         <i class="fa-solid fa-arrow-right-long"></i>
                     </a>
-                </div>
+                    <?php
+                } else {
+                    $user = wp_get_current_user();
+                    if (
+                        !current_user_can('administrator') &&
+                        !in_array('employer', $user->roles, true)
+                    ) { ?>
+                        <a href="#" class="btn btn-secondary">
+                            <?php _e('Find a Job', TEXTDOMAIN); ?>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
+                        <?php
+                    } else { ?>
+                        <div class="employer-cta__actions">
+                            <a href="#" class="btn btn-secondary">
+                                <?php _e('Post a Job', TEXTDOMAIN); ?>
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                        </div>
+                        <?php
+                    }
+                } ?>
             </div>
         </div>
     </section>
+    <!-- finished -->
     <section class="section-wrapper testimonial">
         <div class="container">
             <div class="row">
@@ -309,44 +297,58 @@
                     <div class="swiper testimonial__swiper">
                         <div class="swiper-wrapper">
                             <?php
-                            for ($i = 0; $i < 8; $i++) { ?>
-                                <div class="swiper-slide">
-                                    <div class="testimonial__left">
-                                        <div class="testimonial__content">
-                                            <div class="section-header">
-                                                <h3 class="section-title">
-                                                    Testimonials
-                                                    <p class="section-line"></p>
-                                                </h3>
+                            if (!empty($testimonials) && is_array($testimonials)) {
+                                foreach ($testimonials as $item) {
+                                    $testimonial_thumbnail = AVATAR_NONE_IMAGE;
+
+                                    if (
+                                        !empty($item['testimonial_thumbnail']) &&
+                                        !empty($item['testimonial_thumbnail']['sizes']) &&
+                                        !empty($item['testimonial_thumbnail']['sizes']['thumbnail'])
+                                    ) {
+                                        $testimonial_thumbnail = $item['testimonial_thumbnail']['sizes']['thumbnail'];
+                                    }
+
+                                    ?>
+                                    <div class="swiper-slide">
+                                        <div class="testimonial__left">
+                                            <div class="testimonial__content">
+                                                <div class="section-header">
+                                                    <h3 class="section-title">
+                                                        <?php echo esc_html($testimonial_page?->page_title); ?>
+                                                        <p class="section-line"></p>
+                                                    </h3>
+                                                </div>
+                                                <blockquote class="testimonial__quote line-2">
+                                                    <?php echo esc_html(wp_kses_post("“" . $item['testimonial_content'] . "”")); ?>
+                                                </blockquote>
+                                                <p class="testimonial__author">
+                                                    <strong>
+                                                        <?php echo esc_html($item['testimonial_name']); ?>
+                                                    </strong> –
+                                                    <?php echo esc_html($item['testimonial_organization']); ?>
+                                                </p>
                                             </div>
-                                            <blockquote class="testimonial__quote line-2">
-                                                “Thanks to this site, I found the perfect job in no time!
-                                                Highly recommended.Thanks to this site, I found the perfect job in no time!
-                                                Highly recommended.Thanks to this site, I found the perfect job in no time!
-                                                Highly recommended.Thanks to this site, I found the perfect job in no time!
-                                                Highly recommended.”
-                                            </blockquote>
-                                            <p class="testimonial__author">
-                                                <strong>Sarah M.</strong> – Marketing Specialist
-                                            </p>
-                                        </div>
-                                        <div class="testimonial__image">
-                                            <img src="<?php echo DEF_IMAGES; ?>/template/testi-01.png" alt="Testimonial">
+                                            <div class="testimonial__image">
+                                                <img src="<?php echo esc_url($testimonial_thumbnail); ?>"
+                                                    alt="<?php echo esc_attr($item['testimonial_name']); ?>">
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <?php
+                                    <?php
+                                }
                             } ?>
                         </div>
                     </div>
-
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-12">
                     <div class="testimonial__right">
                         <div class="testimonial__right-content">
-                            <h3 class="line-1">Start Your Career Today!</h3>
+                            <h3 class="line-1">
+                                <?php echo esc_html($testimonial_page?->title); ?>
+                            </h3>
                             <p class="line-2">
-                                Join thousands of job seekers and find your next opportunity.
+                                <?php echo esc_html($testimonial_page?->subtitle); ?>
                             </p>
 
                             <a href="#" class="btn">
@@ -359,135 +361,69 @@
             </div>
         </div>
     </section>
+    <!-- finished -->
     <section class="section-wrapper brands">
         <div class="container">
             <div class="section-header mb-5">
                 <h3 class="section-title section-title-center">
                     <p class="section-line"></p>
-                    Trusted by Leading Companies
+                    <?php echo esc_html(wp_kses_post($brand_page?->title)); ?>
                     <p class="section-line"></p>
                 </h3>
+                <p class="section-subtitle text-center">
+                    <?php echo esc_html(wp_kses_post($brand_page?->subtitle)); ?>
+                </p>
             </div>
             <div class="swiper brands__swiper">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-01.avif" alt="Brand 1">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-02.avif" alt="Brand 2">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-01.avif" alt="Brand 1">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-02.avif" alt="Brand 2">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-01.avif" alt="Brand 1">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-02.avif" alt="Brand 2">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-01.avif" alt="Brand 1">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-02.avif" alt="Brand 2">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-01.avif" alt="Brand 1">
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo DEF_IMAGES; ?>/template/brand-02.avif" alt="Brand 2">
-                    </div>
-
+                    <?php
+                    if (!empty($brands) && is_array($brands)) {
+                        foreach ($brands as $key => $item) { ?>
+                            <div class="swiper-slide">
+                                <a href="<?php echo esc_url($item['brand_url']); ?>">
+                                    <img src="<?php echo esc_url($item['brand_logo']); ?>"
+                                        alt="Brand <?php echo esc_attr($key + 1); ?>">
+                                </a>
+                            </div>
+                            <?php
+                        }
+                    } ?>
                 </div>
             </div>
         </div>
     </section>
+    <!-- finished -->
     <section class="section-wrapper news">
         <div class="container">
             <div class="section-header">
                 <h3 class="section-title">
-                    Latest Career Insights
+                    <?php echo esc_html(wp_kses_post($news_page?->title)); ?>
                     <p class="section-line"></p>
                 </h3>
                 <p class="section-subtitle">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti quam accusamus eveniet rem.
-                    Debitis
-                    quibusdam, repellendus, minus illo dolorem nobis inventore nisi, cumque possimus provident adipisci
-                    sunt
-                    modi amet nesciunt.
+                    <?php echo esc_html(wp_kses_post($news_page?->subtitle)); ?>
                 </p>
             </div>
             <div class="row">
                 <div class="col-12">
                     <div class="d-flex justify-content-end mb-3">
-                        <a href="#" class="news__view-all">View all articles →</a>
+                        <a href="<?php echo esc_url($news_page?->page_url); ?>" class="news__view-all">
+                            View all articles
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
                     </div>
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="news__item">
-                        <a href="#" class="news__image">
-                            <img src="<?php echo NONE_IMAGE; ?>" alt="How to Hire Top Talent">
-                        </a>
-                        <div class="news__content">
-                            <span class="news__category">Recruitment</span>
-                            <h4 class="news__title">
-                                <a href="#" class="line-2">How to Hire Top Talent in a Competitive Market</a>
-                            </h4>
-                            <p class="news__excerpt line-2">
-                                Discover proven strategies to attract, evaluate,
-                                and hire high-quality candidates faster.
-                            </p>
-                            <div class="news__meta">
-                                <span>Jan 12, 2026</span>
-                            </div>
+                <?php
+                if (!empty($news) && is_array($news)) {
+                    foreach ($news as $key => $item) { ?>
+                        <div class="col-lg-3 col-md-6 col-sm-12">
+                            <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-news', ['item' => $item, 'key' => $key]); ?>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="news__item">
-                        <a href="#" class="news__image">
-                            <img src="<?php echo NONE_IMAGE; ?>" alt="Employer Branding">
-                        </a>
-                        <div class="news__content">
-                            <span class="news__category">Employer Branding</span>
-                            <h4 class="news__title">
-                                <a href="#">Why Employer Branding Matters More Than Ever</a>
-                            </h4>
-                            <p class="news__excerpt line-2">
-                                Learn how strong employer branding can help you
-                                attract and retain top candidates.
-                            </p>
-                            <div class="news__meta">
-                                <span>Jan 08, 2026</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="news__item">
-                        <a href="#" class="news__image">
-                            <img src="<?php echo NONE_IMAGE; ?>" alt="Remote Hiring" />
-                        </a>
-                        <div class="news__content">
-                            <span class="news__category">Hiring Trends</span>
-                            <h4 class="news__title">
-                                <a href="#">Remote Hiring Trends to Watch in 2026</a>
-                            </h4>
-                            <p class="news__excerpt line-2">
-                                From global talent pools to async interviews,
-                                explore the future of remote recruitment.
-                            </p>
-                            <div class="news__meta">
-                                <span>Jan 02, 2026</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                        <?php
+                    }
+                } ?>
             </div>
         </div>
     </section>

@@ -9,9 +9,7 @@
                         </a>
                     </div>
                     <div class="footer__slogan">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem, veniam odit totam saepe repudiandae
-                        aliquam explicabo ipsa iure qui quis, nulla sunt. Ex soluta accusamus amet cumque suscipit officia
-                        vel.
+                        <?php echo esc_html($GLOBALS['infor']['slogan']); ?>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-12">

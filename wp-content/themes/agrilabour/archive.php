@@ -15,6 +15,10 @@
 
 	if (CPT_PAGE['POST'] == $post_type) {
 	    echo get_template_part(TEMPLATES_PAGE, 'news');
+	}elseif (CPT_PAGE['JOB'] == $post_type) {
+	    echo get_template_part(TEMPLATES_PAGE, 'job');
+	}elseif (CPT_PAGE['LOCATION'] == $post_type) {
+	    echo get_template_part(TEMPLATES_PAGE, 'location');
 	}else{
 		echo get_template_part(TEMPLATES_PAGE, 'none');
 		exit;

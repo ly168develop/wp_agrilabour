@@ -1,8 +1,8 @@
 <?php
 if (!function_exists('get_introduce_template_page')) {
-    function get_introduce_template_page($page_template, $fields = ['page_id', 'page_title', 'page_content', 'page_url', 'page_thumbnail_url'])
+    function get_introduce_template_page($page_template, $fields = ['page_id', 'page_title', 'page_content', 'page_url', 'page_thumbnail_url', 'title', 'subtitle'])
     {
-        $default_fields = ['page_id', 'page_title', 'page_content', 'page_url', 'page_thumbnail_url'];
+        $default_fields = ['page_id', 'page_title', 'page_content', 'page_url', 'page_thumbnail_url', 'title', 'subtitle'];
         $fields = array_unique(array_merge($default_fields, $fields));
         $result = new stdClass();
         foreach ($fields as $field) {
@@ -54,39 +54,287 @@ if (!function_exists('get_banner_list')) {
             $results[] = [
                 'id' => $post_id,
                 'title' => get_the_title($post_id),
+                'subtitle' => get_the_excerpt($post_id),
                 'banner_url' => get_the_post_thumbnail_url($post_id, 'full'),
-                'url' => get_custom_field_by_post_id('url', $post_id),
-                'title' => get_custom_field_by_post_id('title', $post_id),
-                'subtitle' => get_custom_field_by_post_id('subtitle', $post_id),
             ];
         }
         return $results;
     }
 }
-if(!function_exists('get_job_list')){
-    function get_job_list($limit, $paged = 1, $user_id = 0)
+
+if (!function_exists('get_team_list')) {
+    function get_team_list()
+    {
+        $args = array(
+            'post_type' => CPT_PAGE['TEAM'],
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'orderby' => 'menu_order',
+            'order' => 'ASC'
+        );
+        $data_ids = get_posts($args);
+        $results = [];
+        foreach ($data_ids as $post_id) {
+            $results[] = [
+                'id' => $post_id,
+                'url' => get_permalink($post_id),
+                'title' => get_the_title($post_id),
+                'subtitle' => get_the_excerpt($post_id),
+                'banner_url' => get_the_post_thumbnail_url($post_id, 'medium'),
+                'socials' => get_custom_field_by_post_id('socials', $post_id),
+            ];
+        }
+        return $results;
+    }
+}
+
+if (!function_exists('get_location_list')) {
+    function get_location_list()
+    {
+        $args = array(
+            'post_type' => CPT_PAGE['LOCATION'],
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'orderby' => 'menu_order',
+            'order' => 'ASC'
+        );
+        $data_ids = get_posts($args);
+        $results = [];
+        foreach ($data_ids as $post_id) {
+            $banner_url = get_the_post_thumbnail_url($post_id, 'medium');
+            $banner_url = $banner_url != '' ? $banner_url : NONE_IMAGE;
+            $results[] = [
+                'id' => $post_id,
+                'url' => get_permalink($post_id),
+                'title' => get_the_title($post_id),
+                'subtitle' => get_the_excerpt($post_id),
+                'banner_url' => $banner_url,
+            ];
+        }
+        return $results;
+    }
+}
+
+if (!function_exists('get_job_tax_list')) {
+    function get_job_tax_list($tax_name)
+    {
+        if (empty($tax_name)) {
+            return [];
+        }
+        $data = get_all_custom_taxonomies_terms([CPT_PAGE['JOB']]);
+        if (
+            empty($data) ||
+            !is_array($data) ||
+            !isset($data[$tax_name])
+        ) {
+            return [];
+        }
+
+        return $data[$tax_name];
+    }
+}
+
+if (!function_exists('get_job_list')) {
+    function get_job_list($limit, $paged = 1, $filters = [], $meta_filters = [])
     {
         $args = [
-            'post_type'      => CPT_PAGE['JOB'],
-            'post_status'    => ['publish', 'pending', 'draft'],
-            'posts_per_page' => max(1, intval($limit)),
-            'paged'          => max(1, intval($paged)),
-            'orderby'        => 'date',
-            'order'          => 'DESC',
-            'fields'         => 'ids',
+            'post_type' => CPT_PAGE['JOB'],
+            'post_status' => ['publish', 'pending'],
+            'posts_per_page' => max(1, (int) $limit),
+            'paged' => max(1, (int) $paged),
+            'orderby' => 'date',
+            'order' => 'DESC',
+            'fields' => 'ids',
         ];
-    
+
+        /**
+         * =========================
+         * POLYLANG – FILTER LANGUAGE
+         * =========================
+         */
+        if (function_exists('pll_current_language')) {
+            $args['lang'] = pll_current_language();
+        }
+
+        /**
+         * =========================
+         * TAX QUERY (category, type…)
+         * =========================
+         */
+        if (!empty($filters)) {
+            $tax_query = ['relation' => 'AND'];
+
+            foreach ($filters as $taxonomy => $terms) {
+                if (!taxonomy_exists($taxonomy) || empty($terms)) {
+                    continue;
+                }
+
+                // Map term theo Polylang nếu cần
+                if (function_exists('pll_get_term')) {
+                    $terms = array_map(
+                        fn($id) => pll_get_term((int) $id, pll_current_language()) ?: (int) $id,
+                        (array) $terms
+                    );
+                }
+
+                $tax_query[] = [
+                    'taxonomy' => $taxonomy,
+                    'field' => 'term_id',
+                    'terms' => array_map('intval', (array) $terms),
+                ];
+            }
+
+            if (count($tax_query) > 1) {
+                $args['tax_query'] = $tax_query;
+            }
+        }
+
+        /**
+         * =========================
+         * META QUERY (ACF Post Object – LOCATION)
+         * =========================
+         */
+        if (!empty($meta_filters)) {
+            $meta_query = ['relation' => 'AND'];
+
+            foreach ($meta_filters as $meta_key => $values) {
+                if (empty($values)) {
+                    continue;
+                }
+
+                // ACF Post Object → cần map Polylang
+                if ($meta_key === 'job_location') {
+                    $values = pll_map_post_ids((array) $values);
+                }
+
+                $sub_query = ['relation' => 'OR'];
+
+                foreach ((array) $values as $val) {
+                    $sub_query[] = [
+                        'key' => 'job_location',
+                        'value' => (string) (int) $val,
+                        'compare' => 'LIKE',
+                    ];
+                }
+
+                if (count($sub_query) > 1) {
+                    $meta_query[] = $sub_query;
+                }
+            }
+
+            if (count($meta_query) > 1) {
+                $args['meta_query'] = $meta_query;
+            }
+        }
+
+        /**
+         * =========================
+         * QUERY
+         * =========================
+         */
+        $query = new WP_Query($args);
+        $results = [];
+
+        foreach ($query->posts as $post_id) {
+            $author_id = get_post_field('post_author', $post_id);
+
+            $job_category = get_categories_by_post_id($post_id, 'job_category');
+            $job_type = get_categories_by_post_id($post_id, 'job_type');
+
+            $job_type_name = $job_type[0]['name'] ?? '';
+            $job_type_name = $job_type_name === 'Full-time' ? 'RPO' : 'Casual';
+
+            $company_id = get_custom_field_by_post_id('job_company', $post_id) ?? 0;
+            $company_name = $company_id ? get_the_title($company_id) : '';
+
+            $location_id = get_custom_field_by_post_id('job_location', $post_id) ?? 0;
+            $location_name = get_acf_post_titles($location_id);
+
+            $results[] = [
+                'id' => $post_id,
+                'url' => get_permalink($post_id),
+                'post_title' => get_the_title($post_id),
+                'short_description' => get_the_excerpt($post_id)
+                    ?: wp_trim_words(get_post_field('post_content', $post_id), 20),
+                'image_url' => get_the_post_thumbnail_url($post_id, 'full') ?: NONE_IMAGE,
+                'author_thumbnail_url' => get_avatar_url($author_id),
+                'post_date' => get_the_date('d/m/Y', $post_id),
+
+                'job_salary' => get_custom_field_by_post_id('job_salary', $post_id),
+                'job_slot' => get_custom_field_by_post_id('job_slot', $post_id),
+                'job_required' => get_custom_field_by_post_id('job_required', $post_id),
+                'job_interest' => get_custom_field_by_post_id('job_interest', $post_id),
+                'job_start_date' => get_custom_field_by_post_id('job_start_date', $post_id),
+
+                'job_category' => $job_category[0]['name'] ?? '',
+                'job_type' => $job_type_name,
+                'company_name' => $company_name,
+                'location_name' => $location_name,
+            ];
+        }
+
+        return (object) [
+            'data' => $results,
+            'pagination' => (object) [
+                'current_page' => (int) $paged,
+                'per_page' => (int) $limit,
+                'total_posts' => (int) $query->found_posts,
+                'total_pages' => (int) $query->max_num_pages,
+            ],
+        ];
+    }
+    function get_acf_post_titles($field_value): string
+    {
+        if (empty($field_value)) {
+            return '';
+        }
+
+        $ids = [];
+
+        $items = is_array($field_value) ? $field_value : [$field_value];
+
+        foreach ($items as $item) {
+            if (is_object($item) && isset($item->ID)) {
+                $ids[] = (int) $item->ID;
+            } elseif (is_numeric($item)) {
+                $ids[] = (int) $item;
+            }
+        }
+
+        if (empty($ids)) {
+            return '';
+        }
+
+        return implode(', ', array_map('get_the_title', $ids));
+    }
+
+}
+if (!function_exists('get_job_list_current_user')) {
+    function get_job_list_current_user($limit, $paged = 1, $user_id = 0)
+    {
+        $args = [
+            'post_type' => CPT_PAGE['JOB'],
+            'post_status' => ['publish', 'pending', 'draft'],
+            'posts_per_page' => max(1, intval($limit)),
+            'paged' => max(1, intval($paged)),
+            'orderby' => 'date',
+            'order' => 'DESC',
+            'fields' => 'ids',
+        ];
+
         if ($user_id > 0) {
             $args['author'] = intval($user_id);
         }
-    
+
         $query = new WP_Query($args);
-    
+
         $results = [];
-    
+
         foreach ($query->posts as $post_id) {
             $author_id = get_post_field('post_author', $post_id);
-    
+
             $results[] = [
                 'id' => $post_id,
                 'url' => get_permalink($post_id),
@@ -98,7 +346,7 @@ if(!function_exists('get_job_list')){
                 'post_date' => get_the_date('d/m/Y', $post_id),
             ];
         }
-    
+
         return (object) [
             'data' => $results,
             'pagination' => (object) [
@@ -129,11 +377,11 @@ if (!function_exists('handle_create_job')) {
         }
 
         $job_id = wp_insert_post([
-            'post_type'    => 'job_cpt',
-            'post_title'   => sanitize_text_field($_POST['job_title'] ?? ''),
+            'post_type' => 'job_cpt',
+            'post_title' => sanitize_text_field($_POST['job_title'] ?? ''),
             'post_content' => sanitize_textarea_field($_POST['job_description'] ?? ''),
-            'post_status'  => 'publish',
-            'post_author'  => get_current_user_id(),
+            'post_status' => 'publish',
+            'post_author' => get_current_user_id(),
         ]);
 
         if (is_wp_error($job_id)) {
@@ -145,6 +393,12 @@ if (!function_exists('handle_create_job')) {
         update_field('job_slot', (int) ($_POST['job_slot'] ?? 0), $job_id);
         update_field('job_required', sanitize_textarea_field($_POST['job_required'] ?? ''), $job_id);
         update_field('job_interest', sanitize_textarea_field($_POST['job_interest'] ?? ''), $job_id);
+        update_field('job_company', sanitize_textarea_field($_POST['employeer_company_id'] ?? ''), $job_id);
+
+        if (!empty($_POST['job_start_date'])) {
+            $date = str_replace('-', '', sanitize_text_field($_POST['job_start_date']));
+            update_field('job_start_date', $date, $job_id);
+        }
 
         // ===== Taxonomy =====
         if (!empty($_POST['job_category'])) {
@@ -166,5 +420,82 @@ if (!function_exists('handle_create_job')) {
     }
 }
 
+if (!function_exists('get_news_list')) {
+    function get_news_list($limit, $paged = 1, $term_id = 0)
+    {
+        $args = array(
+            'post_type' => CPT_PAGE['POST'],
+            'post_status' => 'publish',
+            'posts_per_page' => intval($limit),
+            'paged' => max(1, intval($paged)),
+            'fields' => 'ids',
+            'orderby' => 'date',
+            'order' => 'DESC',
+        );
+        if (!empty($term_id) && intval($term_id) > 0) {
+            $args['tax_query'] = [
+                'relation' => 'OR',
+                [
+                    'taxonomy' => 'category',
+                    'field' => 'term_id',
+                    'terms' => intval($term_id),
+                ],
+                [
+                    'taxonomy' => 'post_tag',
+                    'field' => 'term_id',
+                    'terms' => intval($term_id),
+                ],
+            ];
+        }
+        $query = new WP_Query($args);
+        $results = [];
+
+        if ($query->have_posts()) {
+            while ($query->have_posts()) {
+                $query->the_post();
+                $post_id = get_the_ID();
+                $author_id = get_post_field('post_author', $post_id);
+                $terms = get_the_terms($post_id, 'category');
+                $categories = [];
+                if (!empty($terms) && !is_wp_error($terms)) {
+                    $categories = array_values(array_map(function ($term) {
+                        return [
+                            'term_id' => $term->term_id,
+                            'name' => $term->name,
+                            'slug' => $term->slug,
+                            'count' => $term->count,
+                            'url' => get_term_link($term),
+                        ];
+                    }, array_filter($terms, function ($term) {
+                        return $term->slug !== 'uncategorized';
+                    })));
+                }
+                $results[] = [
+                    'id' => $post_id,
+                    'url' => get_permalink($post_id),
+                    'post_title' => get_the_title($post_id),
+                    'short_description' => get_the_excerpt($post_id),
+                    'image_url' => get_the_post_thumbnail_url($post_id, 'full') ?: NONE_IMAGE,
+                    'author_name' => get_the_author_meta('display_name', $author_id),
+                    'author_thumbnail_url' => get_avatar_url($author_id),
+                    'post_date' => get_the_date('d/m/Y', $post_id),
+                    'comment_count' => get_comments_number($post_id),
+                    'categories' => $categories
+                ];
+            }
+            wp_reset_postdata();
+        }
+        $pagination = (object) [
+            'current_page' => (int) $paged,
+            'per_page' => (int) $limit,
+            'total_posts' => (int) $query->found_posts,
+            'total_pages' => (int) $query->max_num_pages,
+        ];
+        return (object) [
+            'data' => $results,
+            'pagination' => $pagination
+        ];
+    }
+}
 
 ?>

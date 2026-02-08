@@ -7,12 +7,12 @@ $tags = (!empty($tax) && is_array($tax)) ? $tax['tags'] : [];
 <aside class="sidebar">
     <?php echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?>
     <div class="sidebar-box sidebar-category">
-        <h3 class="sidebar-title"><?php _e('Danh Mục Bài Viết', TEXTDOMAIN); ?></h3>
+        <h3 class="sidebar-title"><?php _e('Categories', TEXTDOMAIN); ?></h3>
         <ul class="sidebar-list">
             <?php
             if (!empty($categories) && is_array($categories)) {
                 foreach ($categories as $item) { ?>
-                    <li>
+                    <li class="ps-4">
                         <a href="<?php echo esc_url(get_term_url_by_id($item->term_id)); ?>">
                             <?php echo esc_html($item->name); ?>
                         </a>
@@ -23,7 +23,7 @@ $tags = (!empty($tax) && is_array($tax)) ? $tax['tags'] : [];
         </ul>
     </div>
     <div class="sidebar-box sidebar-post">
-        <h3 class="sidebar-title"><?php _e('Bài Viết Khác', TEXTDOMAIN); ?></h3>
+        <h3 class="sidebar-title"><?php _e('Related post', TEXTDOMAIN); ?></h3>
         <?php
         if (!empty($news) && is_array($news)) {
             foreach ($news as $item) { ?>

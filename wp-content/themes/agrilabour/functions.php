@@ -6,7 +6,7 @@
  *
  * @package optimize
  */
-date_default_timezone_set('Asia/Ho_Chi_Minh');
+// date_default_timezone_set('Asia/Ho_Chi_Minh');
 
 require get_template_directory() . '/inc/constants.php';
 require get_template_directory() . '/inc/libs.php';
@@ -125,7 +125,7 @@ if (!function_exists('init_theme')) {
 			'all_items' => 'All',
 			'menu_icon' => 'dashicons-images-alt2',
 			'is_public' => true,
-			'support_diff' => array_diff($support_diff, array('thumbnail')),
+			'support_diff' => array_diff($support_diff, array('thumbnail', 'excerpt')),
 		));
 
 		// Company
@@ -158,7 +158,7 @@ if (!function_exists('init_theme')) {
 			'taxonomy' => 'job_category',
 			'taxonomy_name' => 'Categories',
 			'taxonomy_singular_name' => 'Categories',
-			'taxonomy_slug' => 'job_category',
+			'taxonomy_slug' => 'job-category',
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
 		]);
@@ -166,7 +166,7 @@ if (!function_exists('init_theme')) {
 			'taxonomy' => 'job_type',
 			'taxonomy_name' => 'Types',
 			'taxonomy_singular_name' => 'Types',
-			'taxonomy_slug' => 'job_type',
+			'taxonomy_slug' => 'job-type',
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
 		]);
@@ -174,10 +174,36 @@ if (!function_exists('init_theme')) {
 			'taxonomy' => 'job_location',
 			'taxonomy_name' => 'Location',
 			'taxonomy_singular_name' => 'Location',
-			'taxonomy_slug' => 'job_location',
+			'taxonomy_slug' => 'job-location',
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
 		]);
+		// Location
+		create_custom_post_type(array(
+			'post_type' => CPT_PAGE['LOCATION'],
+			'post_type_slug' => 'locations',
+			'post_type_name' => 'Locations',
+			'post_type_singular_name' => 'locations',
+			'add_new_item' => 'Add new',
+			'add_new' => 'Add new',
+			'all_items' => 'All',
+			'menu_icon' => 'dashicons-images-alt2',
+			'is_public' => true,
+			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
+		));
+		// Team
+		create_custom_post_type(array(
+			'post_type' => CPT_PAGE['TEAM'],
+			'post_type_slug' => 'team',
+			'post_type_name' => 'Teams',
+			'post_type_singular_name' => 'team',
+			'add_new_item' => 'Add new',
+			'add_new' => 'Add new',
+			'all_items' => 'All',
+			'menu_icon' => 'dashicons-images-alt2',
+			'is_public' => true,
+			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
+		));
 	}
 	add_action('after_setup_theme', 'init_theme');
 }
@@ -284,7 +310,6 @@ if (!function_exists('get_url_information')) {
 		$result['slogan'] = get_custom_field_by_post_id('contact_slogan', $post_id) ?? "";
 		$result['slogan_footer'] = get_custom_field_by_post_id('contact_slogan_footer', $post_id) ?? "";
 		$result['socials'] = get_custom_field_by_post_id('contact_socials', $post_id) ?? [];
-		$result['picture'] = get_custom_field_by_post_id('contact_picture', $post_id) ?? '';
 		$result['form_id'] = get_custom_field_by_post_id('contact_form_id', $post_id) ?? '';
 		return $result;
 	}

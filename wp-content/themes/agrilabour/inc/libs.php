@@ -1370,6 +1370,63 @@ if (!function_exists('format_vn_phone')) {
 }
 
 /**
+ * Format phone number for VN & international safely
+ *
+ * @param string $phone   Raw phone input
+ * @param string $format  vn | display | tel | auto
+ * @return string
+ */
+if (!function_exists('format_phone')) {
+    /**
+     * Format phone number universal
+     *
+     * @param string $phone   Raw phone input
+     * @param string $type    display | tel | both
+     * @return string|array
+     */
+    function format_phone($phone, $type = 'display')
+    {
+        if (empty($phone)) {
+            return '';
+        }
+
+        // Chỉ giữ số
+        $digits = preg_replace('/\D+/', '', $phone);
+
+        if (strlen($digits) < 9) {
+            return $phone;
+        }
+
+        // Hiển thị xxxx xxx xxx (lấy 10 số cuối nếu quá dài)
+        $display_digits = strlen($digits) > 10
+            ? substr($digits, -10)
+            : $digits;
+
+        $display = trim(
+            substr($display_digits, 0, 4) . ' ' .
+            substr($display_digits, 4, 3) . ' ' .
+            substr($display_digits, 7)
+        );
+
+        $tel = 'tel:+' . $digits;
+
+        if ($type === 'tel') {
+            return $tel;
+        }
+
+        if ($type === 'both') {
+            return [
+                'display' => $display,
+                'tel' => $tel,
+            ];
+        }
+
+        return $display;
+    }
+
+}
+
+/**
  * Tính phần trăm giảm giá giữa giá gốc và giá sale
  *
  * @param float|int $price      Giá gốc
@@ -1594,7 +1651,7 @@ if (!function_exists('create_custom_breadcrumb')) {
             return;
 
         echo '<nav class="breadcrumb line-1">';
-        echo '<a href="' . esc_url(home_url('/')) . '">Trang chủ</a>';
+        echo '<a href="' . esc_url(home_url('/')) . '">Home</a>';
 
         $sep = '<span class="sep">›</span>';
 
@@ -1836,74 +1893,94 @@ if (!function_exists('get_related_posts')) {
 
 
 if (!function_exists('search_posts')) {
-	// search_posts('wordpress', 10, 1, ['post', 'page', 'product']);
-	// search_posts('wordpress', 10, 1, 'post');
-	// search_posts('wordpress');
-	function search_posts($keyword = '', $limit = 10, $paged = 1, $post_type = null)
-	{
-		if (empty($keyword)) {
-			return new WP_Query();
-		}
+    // search_posts('wordpress', 10, 1, ['post', 'page', 'product']);
+    // search_posts('wordpress', 10, 1, 'post');
+    // search_posts('wordpress');
+    function search_posts($keyword = '', $limit = 10, $paged = 1, $post_type = null)
+    {
+        if (empty($keyword)) {
+            return new WP_Query();
+        }
 
-		if (empty($post_type)) {
-			$post_type = 'any';
-		} elseif (is_string($post_type)) {
-			$post_type = [$post_type];
-		}
+        if (empty($post_type)) {
+            $post_type = 'any';
+        } elseif (is_string($post_type)) {
+            $post_type = [$post_type];
+        }
 
-		$args = [
-			'post_type'      => $post_type,
-			'posts_per_page' => intval($limit),
-			's'              => sanitize_text_field($keyword),
-			'post_status'    => 'publish',
-			'orderby'        => 'date',
-			'order'          => 'DESC',
-			'paged'          => intval($paged),
-		];
+        $args = [
+            'post_type' => $post_type,
+            'posts_per_page' => intval($limit),
+            's' => sanitize_text_field($keyword),
+            'post_status' => 'publish',
+            'orderby' => 'date',
+            'order' => 'DESC',
+            'paged' => intval($paged),
+        ];
 
-		return new WP_Query($args);
-	}
+        return new WP_Query($args);
+    }
 }
 
 if (!function_exists('send_mail')) {
-	function send_mail($sitename, $to, $from, $subject, $message)
-	{
-		$headers = array(
-			'Content-Type: text/html; charset=UTF-8',
-			'From: ' . $sitename . ' <' . $from . '>'
-		);
+    function send_mail($sitename, $to, $from, $subject, $message)
+    {
+        $headers = array(
+            'Content-Type: text/html; charset=UTF-8',
+            'From: ' . $sitename . ' <' . $from . '>'
+        );
 
-		wp_mail($to, $subject, $message, $headers);
-	}
+        wp_mail($to, $subject, $message, $headers);
+    }
 }
 if (!function_exists('get_col_class')) {
-	function get_col_class($count)
-	{
-		switch ($count) {
-			case 1:
-				return 'col-xl-12 col-lg-12 col-md-12';
-			case 2:
-				return 'col-xl-6 col-lg-6 col-md-12';
-			case 3:
-				return 'col-xl-4 col-lg-6 col-md-12';
-			case 4:
-				return 'col-xl-3 col-lg-6 col-md-12';
-			default:
-				return 'col-xl-3 col-lg-4 col-md-6';
-		}
-	}
+    function get_col_class($count)
+    {
+        switch ($count) {
+            case 1:
+                return 'col-xl-12 col-lg-12 col-md-12';
+            case 2:
+                return 'col-xl-6 col-lg-6 col-md-12';
+            case 3:
+                return 'col-xl-4 col-lg-6 col-md-12';
+            case 4:
+                return 'col-xl-3 col-lg-6 col-md-12';
+            default:
+                return 'col-xl-3 col-lg-4 col-md-6';
+        }
+    }
 }
 if (!function_exists('get_logo_url')) {
-	function get_logo_url()
-	{
-		if (!has_custom_logo()) {
-			return '';
-		}
-		$custom_logo_id = get_theme_mod('custom_logo');
-		$logo = wp_get_attachment_image_src($custom_logo_id, 'full');
-		return $logo ? $logo[0] : '';
-	}
+    function get_logo_url()
+    {
+        if (!has_custom_logo()) {
+            return '';
+        }
+        $custom_logo_id = get_theme_mod('custom_logo');
+        $logo = wp_get_attachment_image_src($custom_logo_id, 'full');
+        return $logo ? $logo[0] : '';
+    }
 }
 
+if (!function_exists('pll_map_post_ids')) {
+    function pll_map_post_ids(array $post_ids): array
+    {
+        if (!function_exists('pll_get_post')) {
+            return $post_ids;
+        }
+
+        $lang = pll_current_language();
+        $mapped = [];
+
+        foreach ($post_ids as $id) {
+            $translated_id = pll_get_post((int) $id, $lang);
+            if ($translated_id) {
+                $mapped[] = $translated_id;
+            }
+        }
+
+        return $mapped;
+    }
+}
 
 ?>

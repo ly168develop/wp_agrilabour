@@ -9,13 +9,14 @@ define('DEF_VENDOR', DEF_THEMEROOT . '/vendors');
 define('TEXTDOMAIN', 'damigoo');
 define('TEMPLATES_PARTS', 'template-parts/content');
 define('TEMPLATES_PARTS_DETAIL', 'template-parts/page-details/content');
+define('TEMPLATES_PARTS_ITEM', 'template-parts/page-item/content');
 define('TEMPLATES_PAGE', 'page-template/template');
 define('CPT_PAGE', array(
 	'POST' => 'post',
 	'BANNER' => 'banner_cpt',
 	'COMPANY' => 'company_cpt',
 	'JOB' => 'job_cpt',
-	'PROCESS' => 'process_cpt',
+	'LOCATION' => 'location_cpt',
 	'TEAM' => 'team_cpt',
 ));
 

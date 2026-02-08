@@ -8,7 +8,7 @@
  *
  * @package optimize
  */
-
+$employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php');
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -31,7 +31,7 @@
 				<div class="col-md-6 col-sm-12">
 					<div class="header__slogan">
 						<div class="header__text line-1">
-							Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae accusantium voluptatem dolore pariatur consectetur fuga aperiam, omnis asperiores deserunt incidunt ipsam unde alias, hic iusto nesciunt accusamus esse quia ab.
+							<?php echo esc_html(get_bloginfo('description')); ?>
 						</div>
 					</div>
 				</div>
@@ -60,10 +60,65 @@
 							</li>
 						</ul>
 						<ul class="header__icons">
-							<li class="header__icon">
-								<a href="">
-									<i class="fa-solid fa-user-tie"></i>
+							<li class="header__icon header__icon-user">
+								<a href="javascript:void(0);">
+									<i class="fa-solid fa-user-tie <?php echo is_user_logged_in() ? 'text-secondary' : ''; ?>"></i>
 								</a>
+								<ul class="header__user">
+									<?php
+									if (!is_user_logged_in()) { ?>
+										<li>
+											<a href="<?php echo esc_url(wp_login_url()); ?>">
+												<?php _e('Login', TEXTDOMAIN); ?>
+											</a>
+										</li>
+										<li>
+											<a href="<?php echo esc_url(wp_registration_url()); ?>&type=candidate">
+												<?php _e('Register as Candidate', TEXTDOMAIN); ?>
+											</a>
+										</li>
+										<li>
+											<a href="<?php echo esc_url(wp_registration_url()); ?>&type=employer">
+												<?php _e('Register as Employer', TEXTDOMAIN); ?>
+											</a>
+										</li>
+										<?php
+									} else {
+										$user = wp_get_current_user();
+										?>
+										<li>
+											<a href="">
+												<?php _e('My account', TEXTDOMAIN); ?>
+											</a>
+										</li>
+										<?php
+										if (
+											!current_user_can('administrator') &&
+											!in_array('employer', $user->roles, true)
+										) { ?>
+											<li>
+												<a href="">
+													<?php _e('Job openings list', TEXTDOMAIN); ?>
+												</a>
+											</li>
+											<?php
+										} else { ?>
+											<li>
+												<a href="<?php echo esc_url($employer_page?->url); ?>">
+													<?php _e('List of applicants', TEXTDOMAIN); ?>
+												</a>
+											</li>
+											<?php
+										} ?>
+										<li>
+											<a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">
+												<?php _e('Logout', TEXTDOMAIN); ?>
+												<i class="fa-solid fa-arrow-right-from-bracket"></i>
+											</a>
+										</li>
+										<?php
+									} ?>
+								</ul>
 							</li>
 						</ul>
 					</div>
