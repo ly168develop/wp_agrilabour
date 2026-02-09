@@ -806,7 +806,8 @@
 
     input,
     select,
-    textarea {
+    textarea,
+    .form-input{
         padding: 10px 12px;
         border: 1px solid $color-border;
         border-radius: 6px;
@@ -819,6 +820,10 @@
             border-color: $color-primary;
             box-shadow: 0 0 0 2px rgba($color-primary, .15);
         }
+    }
+    .form-input{
+        background-color: $color-border;
+        cursor: not-allowed;
     }
 
     textarea {
@@ -1291,5 +1296,147 @@
 
     &__form {
         padding: 0 0 0 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+.my-account {
+    display: flex;
+    min-height: 100vh;
+    background: $color-white;
+
+    .account-sidebar {
+        width: 260px;
+        background: $color-white;
+        border-right: 1px solid $color-border;
+
+        .account-user {
+            text-align: center;
+            margin-bottom: 32px;
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                margin: 20px auto 12px;
+                border-radius: 50%;
+                overflow: hidden;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .name {
+                font-size: 18px;
+                font-weight: 600;
+                margin-bottom: 4px;
+                color: $color-primary;
+            }
+
+            .role {
+                font-size: 13px;
+                color: $color-secondary;
+                padding: 6px 15px;
+                background: $color-border;
+                border-radius: 40px;
+            }
+        }
+
+        .account-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                margin-bottom: 0;
+                border-bottom: 1px solid $color-border;
+
+                a {
+                    display: block;
+                    padding: 10px 14px;
+                    border-radius: 0;
+                    color: $color-text;
+                    text-decoration: none;
+                    transition: all .25s ease;
+                    background: none;
+                    font-weight: 500;
+
+                    &.active {
+                        color: $color-white;
+                        background-color: $color-primary;
+                    }
+
+                    &:hover {
+                        color: $color-white;
+                        background-color: $color-primary;
+                    }
+                }
+
+
+                &.logout a {
+                    color: $color-danger;
+
+                    &:hover {
+                        color: $color-white;
+                        background-color: $color-primary;
+                    }
+                }
+            }
+        }
+    }
+
+    .account-content {
+        flex: 1;
+        padding: 10px 20px;
+
+        .account-tab-content {}
+
+        .account-tab-title {
+            border-bottom: 1px solid $color-border;
+            padding-bottom: 10px;
+            line-height: 1.4;
+            color: $color-primary;
+        }
+
+        .account-tab-body {
+            .dashboard {
+                &__inner {}
+
+                &__item {
+                    background-color: $color-white;
+                    box-shadow: $box-shadow;
+                    border-radius: 10px;
+                    padding: 10px 20px;
+                    transition: all 0.2s ease-in;
+
+                    &:hover {
+                        transform: translateY(-3px);
+                        box-shadow: $box-shadow-hover;
+                    }
+                }
+
+                &__title {
+                    font-weight: 500;
+                }
+
+                &__count {
+                    font-size: 30px;
+                }
+            }
+            .form-wrapper{
+                box-shadow: none;
+            }
+        }
     }
 }

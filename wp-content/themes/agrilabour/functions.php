@@ -256,13 +256,14 @@ if (!function_exists('init_scripts')) {
 		//custom js
 		wp_enqueue_script('def-libs', DEF_SCRIPTS . '/libs.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-ajax', DEF_SCRIPTS . '/ajax.js', array(), DEF_VERSION, true);
-
+		
 		// load js
-		wp_enqueue_script('def-jquery', DEF_VENDOR . '/jquery/jquery.min.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-jquery', DEF_VENDOR . '/jquery/jquery.min.js', array(), DEF_VERSION);
 		wp_enqueue_script('def-bootstrap-5.0.2', DEF_VENDOR . '/bootstrap-5.0.2/js/bootstrap.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-fontawesome-free-7.1.0', DEF_VENDOR . '/fontawesome-free-7.1.0/js/all.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-swiper-12.0.3', DEF_VENDOR . '/swiper-12.0.3/swiper-bundle.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-aos', DEF_VENDOR . '/aos/dist/aos.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-sweetalert2', DEF_VENDOR . '/sweetalert2/sweetalert2.min.js', array(), DEF_VERSION, true);
 
 		// custom js
 		wp_enqueue_script('def-main', DEF_SCRIPTS . '/main.js', array(), DEF_VERSION, true);

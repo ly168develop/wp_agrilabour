@@ -48,7 +48,6 @@
                         AjaxConfig.removeLoading();
                     }
                     deferred.reject(jqXHR.status, errorThrown);
-                    // Toast(jqXHR.responseJSON.message, "error");
                     // AjaxConfig.showErrorMessage(jqXHR.status);
                 }
             });

@@ -29,52 +29,11 @@ $company = get_posts([
 $has_company = !empty($company);
 
 $jobs = get_job_list_current_user(10, 1, get_current_user_id());
-
-// create job
-// if (
-//     isset($_POST['create_job']) &&
-//     wp_verify_nonce($_POST['create_job_nonce'], 'create_job_action')
-// ) {
-
-//     $job_id = wp_insert_post([
-//         'post_type' => 'job_cpt',
-//         'post_title' => sanitize_text_field($_POST['job_title']),
-//         'post_content' => sanitize_textarea_field($_POST['job_description']),
-//         'post_status' => 'publish',
-//         'post_author' => get_current_user_id(),
-//     ]);
-
-//     if ($job_id) {
-
-//         // ===== Job meta =====
-//         update_field('job_salary', sanitize_text_field($_POST['job_salary']), $job_id);
-//         update_field('job_slot', (int) $_POST['job_slot'], $job_id);
-//         update_field('job_required', sanitize_textarea_field($_POST['job_required']), $job_id);
-//         update_field('job_interest', sanitize_textarea_field($_POST['job_interest']), $job_id);
-
-//         // ===== Taxonomy =====
-//         if (!empty($_POST['job_category'])) {
-//             wp_set_object_terms($job_id, (int) $_POST['job_category'], 'job_category');
-//         }
-
-//         if (!empty($_POST['job_type'])) {
-//             wp_set_object_terms($job_id, (int) $_POST['job_type'], 'job_type');
-//         }
-
-//         if (!empty($_POST['job_location'])) {
-//             wp_set_object_terms($job_id, (int) $_POST['job_location'], 'job_location');
-//         }
-
-//         wp_redirect(get_permalink());
-//         exit;
-//     }
-// }
-
 ?>
 <?php get_header(); ?>
 <section class="section-wrapper recruiment">
     <div class="container">
-        <div class="content-wrapper">
+        <div class="content-wrapper d-none">
             <ul class="nav nav-tabs" id="jobTabs" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="tab-all" data-bs-toggle="tab" data-bs-target="#tab-pane-all"
@@ -291,6 +250,324 @@ $jobs = get_job_list_current_user(10, 1, get_current_user_id());
                 </div>
             </div>
         </div>
+        <div class="my-account">
+            <aside class="account-sidebar">
+                <div class="account-user">
+                    <div class="avatar">
+                        <img src="<?php echo AVATAR_NONE_IMAGE; ?>" alt="User Avatar">
+                    </div>
+                    <h4 class="name">John Doe</h4>
+                    <span class="role">Candidate</span>
+                </div>
+
+                <ul class="account-menu nav nav-pills flex-column" role="tablist">
+                    <li class="nav-item">
+                        <a href="javascript: void(0);" class="nav-link active" data-bs-toggle="pill"
+                            data-bs-target="#tab-dashboard" type="button">
+                            <i class="fa-solid fa-grip"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript: void(0);" class="nav-link" data-bs-toggle="pill"
+                            data-bs-target="#tab-profile" type="button">
+                            <i class="fa-solid fa-user"></i>
+                            My Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript: void(0);" class="nav-link" data-bs-toggle="pill"
+                            data-bs-target="#tab-applied" type="button">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                            Applied Jobs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript: void(0);" class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-post"
+                            type="button">
+                            <i class="fa-solid fa-chess-queen"></i>
+                            Post Jobs
+                        </a>
+                    </li>
+                    <li class="logout">
+                        <a href="javascript: void(0);">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <main class="account-content">
+                <div class="account-content-wrapper">
+                    <div class="tab-content">
+                        <div class="tab-pane fade" id="tab-dashboard">
+                            <div class="account-tab-content">
+                                <h3 class="account-tab-title">Dashboard</h3>
+                                <div class="account-tab-body">
+                                    <div class="dashboard">
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-6 col-sm-12">
+                                                    <div class="dashboard__inner">
+                                                        <div class="dashboard__item">
+                                                            <div class="dashboard__title">
+                                                                List Jobs
+                                                            </div>
+                                                            <div class="dashboard__count">
+                                                                5
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6 col-sm-12">
+                                                    <div class="dashboard__inner">
+                                                        <div class="dashboard__item">
+                                                            <div class="dashboard__title">
+                                                                Applied Jobs
+                                                            </div>
+                                                            <div class="dashboard__count">
+                                                                10
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6 col-sm-12">
+                                                    <div class="dashboard__inner">
+                                                        <div class="dashboard__item">
+                                                            <div class="dashboard__title">
+                                                                Profile Views
+                                                            </div>
+                                                            <div class="dashboard__count">
+                                                                15
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6 col-sm-12">
+                                                    <div class="dashboard__inner">
+                                                        <div class="dashboard__item">
+                                                            <div class="dashboard__title">
+                                                                Massages
+                                                            </div>
+                                                            <div class="dashboard__count">
+                                                                3
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade show active" id="tab-profile">
+                            <div class="account-tab-content">
+                                <h3 class="account-tab-title">Profile</h3>
+                                <div class="account-tab-body">
+                                    <div class="form-wrapper">
+                                        <form id="form_update_infor_user">
+                                            <div class="form-group">
+                                                <label for="">Company</label>
+                                                <input type="hidden" name="employeer_company_id"
+                                                    value="<?php echo esc_attr($company[0]?->ID); ?>" />
+                                                <input type="text" class="form-control" name="employeer_company"
+                                                    value="<?php echo esc_attr($company[0]?->post_title); ?>" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="">Name</label>
+                                                <input type="text" class="form-control" name="employeer_name"
+                                                    value="<?php echo esc_attr($user->data->display_name); ?>" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="">Phone</label>
+                                                <input type="text" class="form-control" name="employeer_phone"
+                                                    value="<?php echo esc_attr($user?->description); ?>" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="">Email</label>
+                                                <p class="form-input">
+                                                    <?php echo esc_html($user->data->user_email); ?>
+                                                </p>
+                                            </div>
+                                            <div class="form-group">
+                                                <button type="button" class="btn btn-success" id="btn_update_infor_user">
+                                                    <i class="fa-regular fa-pen-to-square"></i>
+                                                    Update
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab-applied">
+                            <div class="account-tab-content">
+                                <h3 class="account-tab-title">Applied Jobs</h3>
+                                <div class="account-tab-body">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut distinctio veritatis
+                                    accusamus earum suscipit optio nisi dolore nobis dolor? Expedita sunt beatae error
+                                    nam
+                                    fuga temporibus, recusandae alias quod a.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab-post">
+                            <div class="account-tab-content">
+                                <h3 class="account-tab-title">Post Jobs</h3>
+                                <div class="account-tab-body">
+                                    <form class="recruitment-form" method="post"
+                                        action="<?= admin_url('admin-post.php') ?>">
+                                        <input type="hidden" name="action" value="create_job">
+                                        <?php wp_nonce_field('create_job_action', 'create_job_nonce'); ?>
+                                        <div class="form-wrapper">
+                                            <div class="row">
+                                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                                    <div class="tabbox__wrapper">
+                                                        <div class="tabbox__title line-1">
+                                                            Information
+                                                        </div>
+                                                        <div class="tabbox__content">
+                                                            <div class="form-group">
+                                                                <label for="">Title Job</label>
+                                                                <input type="text" class="form-control"
+                                                                    name="job_title" />
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Salary</label>
+                                                                <input type="text" class="form-control"
+                                                                    name="job_salary" />
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Total Slot</label>
+                                                                <input type="number" class="form-control"
+                                                                    name="job_slot" />
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Start Date</label>
+                                                                <input type="date" class="form-control"
+                                                                    name="job_start_date" />
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Category</label>
+                                                                <?php
+                                                                wp_dropdown_categories([
+                                                                    'taxonomy' => 'job_category',
+                                                                    'name' => 'job_category',
+                                                                    'hide_empty' => false,
+                                                                ]);
+                                                                ?>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Job Type</label>
+                                                                <?php
+                                                                wp_dropdown_categories([
+                                                                    'taxonomy' => 'job_type',
+                                                                    'name' => 'job_type',
+                                                                    'hide_empty' => false,
+                                                                ]);
+                                                                ?>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Location</label>
+                                                                <?php
+                                                                wp_dropdown_categories([
+                                                                    'taxonomy' => 'job_location',
+                                                                    'name' => 'job_location',
+                                                                    'hide_empty' => false,
+                                                                ]);
+                                                                ?>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tabbox mt-5 mb-5">
+                                                        <div class="tabbox__wrapper">
+                                                            <div class="tabbox__title line-1">
+                                                                Contact
+                                                            </div>
+                                                            <div class="tabbox__content">
+                                                                <div class="form-group">
+                                                                    <label for="">Company</label>
+                                                                    <input type="hidden" name="employeer_company_id"
+                                                                        value="<?php echo esc_attr($company[0]?->ID); ?>" />
+                                                                    <input type="text" class="form-control"
+                                                                        name="employeer_company"
+                                                                        value="<?php echo esc_attr($company[0]?->post_title); ?>" />
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label for="">Name</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="employeer_name"
+                                                                        value="<?php echo esc_attr($user->data->display_name); ?>" />
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label for="">Phone</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="employeer_phone"
+                                                                        value="<?php echo esc_attr($user?->description); ?>" />
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <label for="">Email</label>
+                                                                    <input type="text" class="form-control"
+                                                                        name="employeer_email"
+                                                                        value="<?php echo esc_attr($user->data->user_email); ?>" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-8 col-md-6 col-sm-12">
+                                                    <div class="tabbox__wrapper">
+                                                        <div class="tabbox__title line-1">
+                                                            Detail
+                                                        </div>
+                                                        <div class="tabbox__content">
+                                                            <div class="form-group">
+                                                                <label for="">Description</label>
+                                                                <textarea name="job_description" rows="10"></textarea>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Required</label>
+                                                                <textarea name="job_required" rows="10"></textarea>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="">Interest</label>
+                                                                <textarea name="job_interest" rows="10"></textarea>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form__act">
+                                            <div id="form-message" class="mt-3 d-none"></div>
+                                            <div class="d-flex justify-content-end">
+                                                <div class="form__act-wrapper">
+                                                    <a href="" class="btn btn-secondary">Cancel</a>
+                                                    <button type="submit" class="btn btn-primary btn-submit-job">
+                                                        <span class="btn-text">Publish Job</span>
+                                                        <span class="spinner-border spinner-border-sm d-none"
+                                                            role="status" aria-hidden="true"></span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
     </div>
 </section>
+<?php
+wp_enqueue_script('def-js-employer', DEF_SCRIPTS . '/pages/employer.js', array(), date('YmdHis'), true); ?>
+<!-- <script type="text/javascript">
+    $(document).ready(function () {
+        
+    });
+</script> -->
 <?php get_footer(); ?>

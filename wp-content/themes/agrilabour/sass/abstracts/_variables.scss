@@ -29,8 +29,9 @@
    --color-border: #ece9e9;
 
    /* Status */
-   --color-success: #00e773;
+   --color-success: #0cb460;
    --color-danger: #e50000;
+   --color-warning: #e4d60e;
    
 }
 
@@ -66,6 +67,7 @@ $color-border: var(--color-border);
 /* Status */
 $color-success: var(--color-success);
 $color-danger: var(--color-danger);
+$color-warning: var(--color-warning);
 
 /* Base colors */
 $color-white: #ffffff;

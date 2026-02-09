@@ -498,4 +498,51 @@ if (!function_exists('get_news_list')) {
     }
 }
 
+
+
+add_action('wp_ajax_nopriv_update_infor_user', 'update_infor_user');
+add_action('wp_ajax_update_infor_user', 'update_infor_user');
+if (!function_exists('update_infor_user')) {
+    function update_infor_user()
+    {
+        global $wpdb;
+        $current_user_id = get_current_user_id() ?? 0;
+        if ($current_user_id == 0) {
+            echo return_json_result(false, null, null);
+            wp_die();
+        }
+
+        $company = get_posts([
+            'post_type' => CPT_PAGE['COMPANY'],
+            'author' => get_current_user_id(),
+            'posts_per_page' => 1,
+            'post_status' => 'any',
+        ]);
+
+        // if (empty($company)) {
+            echo return_json_result(false, 'Company is not exists', null);
+            wp_die();
+        // }
+        // company
+        wp_update_post([
+            'ID' => $company[0]?->ID,
+            'post_title' => sanitize_textarea_field($_POST['employeer_company'] ?? ''),
+            'post_name' => sanitize_text_field($_POST['employeer_company'] ?? '')
+        ]);
+        // user
+        wp_update_user([
+            'ID' => $current_user_id,
+            'display_name' => sanitize_textarea_field($_POST['employeer_name']),
+            'description' => sanitize_text_field($_POST['employeer_phone']),
+        ]);
+        echo return_json_result(true, 'Update successfully.', null);
+        wp_die();
+    }
+}
+
+
+
+
+
+
 ?>
