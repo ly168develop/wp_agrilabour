@@ -1,6 +1,7 @@
 <?php
 global $post;
 $post_id = $post?->ID ?? 0;
+$employer_id = $post?->post_author ?? 0;
 
 $banner_url = get_the_post_thumbnail_url($post_id, 'full') ?? '';
 $banner_attr = $banner_url != '' ? 'style="background-image: url(' . esc_url($banner_url) . '); "' : '';
@@ -40,6 +41,8 @@ $job_obj = get_job_list(9, $paged,
         'job_location' => $location_ids_checked,
     ]
 );
+
+$employer_infor = get_employer_infor($employer_id);
 ?>
 <div class="template-single-page">
     <section class="template-header" <?php echo $banner_attr; ?>>
@@ -73,6 +76,9 @@ $job_obj = get_job_list(9, $paged,
 
                     set_query_var('location_ids_checked', $location_ids_checked);
                     set_query_var('locations', $locations);
+
+                    set_query_var('job_id', $post_id);
+                    set_query_var('employer_infor', $employer_infor);
 
                     get_template_part(TEMPLATES_PARTS, 'sidebar-job'); ?>
                 </div>

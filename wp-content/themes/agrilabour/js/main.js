@@ -267,6 +267,45 @@
                 ? `${currentURL}?${queryString}`
                 : currentURL;
         });
+
+        $('.ckeditor').each(function () {
+            let textarea = this;
+
+            ClassicEditor
+                .create(textarea, {
+                    toolbar: [
+                        'heading', '|',
+                        'bold', 'italic',
+                        'bulletedList', 'numberedList',
+                        '|',
+                        'link',
+                        'blockQuote',
+                        '|',
+                        'undo', 'redo'
+                    ],
+                })
+                .then(editor => {
+                    $(textarea).data('ckeditorInstance', editor);
+                })
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+        
+        const flash = document.querySelector(".wp-flash");
+        if (!flash) return;
+        requestAnimationFrame(() => {
+            flash.classList.add("show");
+        });
+        setTimeout(() => {
+            flash.classList.remove("show");
+            flash.classList.add("hide");
+
+            setTimeout(() => {
+                flash.remove();
+            }, 500);
+
+        }, 3000);
     });
 
     return self;

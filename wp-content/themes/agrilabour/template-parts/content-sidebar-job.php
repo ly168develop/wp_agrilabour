@@ -1,5 +1,6 @@
 <?php
 $recruitment_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-recruitment.php');
+$apply_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-apply-job.php');
 
 $job_type = get_query_var('job_type');
 $type_ids_checked = get_query_var('type_ids_checked');
@@ -9,9 +10,91 @@ $cate_ids_checked = get_query_var('cate_ids_checked');
 
 $locations = get_query_var('locations');
 $location_ids_checked = get_query_var('location_ids_checked');
+
+$job_id = get_query_var('job_id');
+$employer_infor = get_query_var('employer_infor');
+
 ?>
 <aside class="sidebar">
     <!-- <?php echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?> -->
+    <?php
+    if ($employer_infor) { ?>
+        <div class="sidebar-box sidebar-category">
+            <h3 class="sidebar-title">
+                <?php _e('Employer Information', TEXTDOMAIN); ?>
+            </h3>
+            <ul class="employer-box__list">
+                <li>
+                    <span class="label">
+                        <i class="fa-solid fa-user"></i>
+                        <?php _e('Name', TEXTDOMAIN); ?>:
+                    </span>
+                    <span class="value"><?php echo esc_html($employer_infor['name']); ?></span>
+                </li>
+                <li>
+                    <span class="label">
+                        <i class="fa-regular fa-building"></i>
+                        <?php _e('Company', TEXTDOMAIN); ?>:
+                    </span>
+                    <span class="value"><?php echo esc_html($employer_infor['company']->title ?? ''); ?></span>
+                </li>
+                <li>
+                    <span class="label">
+                        <i class="fa-regular fa-envelope"></i>
+                        <?php _e('Email', TEXTDOMAIN); ?>:
+                    </span>
+                    <span class="value">
+                        <a
+                            href="mailto:<?php echo esc_attr($employer_infor['email']); ?>"><?php echo esc_html($employer_infor['email']); ?></a>
+                    </span>
+                </li>
+                <li>
+                    <span class="label">
+                        <i class="fa-solid fa-phone"></i>
+                        <?php _e('Phone', TEXTDOMAIN); ?>:
+                    </span>
+                    <span class="value">
+                        <a href="tel:<?php echo esc_attr($employer_infor['phone']); ?>">
+                            <?php echo esc_html(format_phone($employer_infor['phone'])); ?>
+                        </a>
+                    </span>
+                </li>
+                <?php
+                if ($employer_infor['company']->title !== '') { ?>
+                    <li>
+                        <span class="label">
+                            <i class="fa-solid fa-earth-americas"></i>
+                            <?php _e('Website', TEXTDOMAIN); ?>:
+                        </span>
+                        <span class="value">
+                            <a href="<?php echo esc_url($employer_infor['company']->url); ?>"
+                                target="_blank"><?php echo esc_html($employer_infor['company']->url); ?></a>
+                        </span>
+                    </li>
+                    <?php
+                }
+                if (is_user_logged_in()) { ?>
+                    <li>
+                        <a href="<?php echo esc_url($apply_page?->url); ?>?job_id=<?php echo $job_id; ?>" class="btn btn-join-the-job">
+                            <?php _e('Aplly for this job', TEXTDOMAIN); ?>
+                            <i class="fa-solid fa-arrow-pointer"></i>
+                        </a>
+                    </li>
+                    <?php
+                } else { ?>
+                    <li>
+                        <a href="<?php echo esc_url(wp_login_url()); ?>" class="btn btn-login-before-join">
+                            <?php _e('Login before aplly', TEXTDOMAIN); ?>
+                            <i class="fa-solid fa-arrow-pointer"></i>
+                        </a>
+                    </li>
+                    <?php
+
+                } ?>
+            </ul>
+        </div>
+        <?php
+    } ?>
     <div class="sidebar-box sidebar-category">
         <h3 class="sidebar-title">
             <?php _e('Locations', TEXTDOMAIN); ?>
@@ -22,9 +105,7 @@ $location_ids_checked = get_query_var('location_ids_checked');
                 foreach ($locations as $item) { ?>
                     <li>
                         <label class="filter-checkbox">
-                            <input type="checkbox" name="job_location[]"
-                                value="<?php echo esc_attr($item['id']); ?>"
-                                <?php checked(in_array($item['id'], $location_ids_checked, true)); ?>>
+                            <input type="checkbox" name="job_location[]" value="<?php echo esc_attr($item['id']); ?>" <?php checked(in_array($item['id'], $location_ids_checked, true)); ?>>
                             <span>
                                 <?php echo esc_html($item['title']); ?>
                             </span>
@@ -35,7 +116,7 @@ $location_ids_checked = get_query_var('location_ids_checked');
             } ?>
         </ul>
         <button type="button" class="btn btn-filter-job">
-            Filter
+            <?php _e('Filter', TEXTDOMAIN); ?>
             <i class="fa-solid fa-filter"></i>
         </button>
     </div>
@@ -49,9 +130,7 @@ $location_ids_checked = get_query_var('location_ids_checked');
                 foreach ($job_cat as $item) { ?>
                     <li>
                         <label class="filter-checkbox">
-                            <input type="checkbox" name="job_category[]"
-                                value="<?php echo esc_attr($item->term_id); ?>"
-                                <?php checked(in_array($item->term_id, $cate_ids_checked, true)); ?>>
+                            <input type="checkbox" name="job_category[]" value="<?php echo esc_attr($item->term_id); ?>" <?php checked(in_array($item->term_id, $cate_ids_checked, true)); ?>>
                             <span>
                                 <?php echo esc_html($item->name); ?>
                             </span>
@@ -62,7 +141,7 @@ $location_ids_checked = get_query_var('location_ids_checked');
             } ?>
         </ul>
         <button type="button" class="btn btn-filter-job">
-            Filter
+            <?php _e('Filter', TEXTDOMAIN); ?>
             <i class="fa-solid fa-filter"></i>
         </button>
     </div>
@@ -76,9 +155,7 @@ $location_ids_checked = get_query_var('location_ids_checked');
                 foreach ($job_type as $item) { ?>
                     <li>
                         <label class="filter-checkbox">
-                            <input type="checkbox" name="job_type[]"
-                                value="<?php echo esc_attr($item->term_id); ?>"
-                                <?php checked(in_array($item->term_id, $type_ids_checked, true)); ?>>
+                            <input type="checkbox" name="job_type[]" value="<?php echo esc_attr($item->term_id); ?>" <?php checked(in_array($item->term_id, $type_ids_checked, true)); ?>>
                             <span>
                                 <?php echo esc_html($item->name); ?>
                             </span>
@@ -89,7 +166,7 @@ $location_ids_checked = get_query_var('location_ids_checked');
             } ?>
         </ul>
         <button type="button" class="btn btn-filter-job">
-            Filter
+            <?php _e('Filter', TEXTDOMAIN); ?>
             <i class="fa-solid fa-filter"></i>
         </button>
     </div>

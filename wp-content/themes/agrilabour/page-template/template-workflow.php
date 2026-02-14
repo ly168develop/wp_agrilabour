@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: How it works
+ * Template Name: How It Works
  */
 ?>
 <?php get_header(); ?>

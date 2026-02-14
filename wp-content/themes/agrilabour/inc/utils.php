@@ -37,6 +37,7 @@ if (!function_exists('get_introduce_template_page')) {
         return $result;
     }
 }
+
 if (!function_exists('get_banner_list')) {
     function get_banner_list()
     {
@@ -56,6 +57,7 @@ if (!function_exists('get_banner_list')) {
                 'title' => get_the_title($post_id),
                 'subtitle' => get_the_excerpt($post_id),
                 'banner_url' => get_the_post_thumbnail_url($post_id, 'full'),
+                'banner_video_url' => get_custom_field_by_post_id('banner_video_url', $post_id),
             ];
         }
         return $results;
@@ -311,6 +313,7 @@ if (!function_exists('get_job_list')) {
     }
 
 }
+
 if (!function_exists('get_job_list_current_user')) {
     function get_job_list_current_user($limit, $paged = 1, $user_id = 0)
     {
@@ -344,6 +347,10 @@ if (!function_exists('get_job_list_current_user')) {
                 'image_url' => get_the_post_thumbnail_url($post_id, 'full') ?: NONE_IMAGE,
                 'author_thumbnail_url' => get_avatar_url($author_id),
                 'post_date' => get_the_date('d/m/Y', $post_id),
+                'job_start_date' => get_custom_field_by_post_id('job_start_date', $post_id),
+                'job_status' => get_custom_field_by_post_id('job_status', $post_id),
+                'application_start_date' => get_custom_field_by_post_id('job_application_start_date', $post_id),
+                'application_end_date' => get_custom_field_by_post_id('job_application_end_date', $post_id),
             ];
         }
 
@@ -358,28 +365,82 @@ if (!function_exists('get_job_list_current_user')) {
         ];
     }
 }
+
+if (!function_exists('get_job_detail')) {
+    function get_job_detail($post_id, $user_id = 0)
+    {
+        $post_id = intval($post_id);
+        if ($post_id <= 0) {
+            return null;
+        }
+
+        $post = get_post($post_id);
+        if (!$post) {
+            return null;
+        }
+
+        if ($post->post_type !== CPT_PAGE['JOB']) {
+            return null;
+        }
+
+        if ($post->post_status !== 'publish') {
+            return null;
+        }
+
+        if ($user_id > 0 && (int) $post->post_author !== (int) $user_id) {
+            return null;
+        }
+
+        return (object) [
+            'id' => $post_id,
+            'post_title' => get_the_title($post_id),
+            'content' => apply_filters('the_content', $post->post_content),
+            'job_salary' => get_custom_field_by_post_id('job_salary', $post_id),
+            'job_slot' => get_custom_field_by_post_id('job_slot', $post_id),
+            'location_ids' => get_custom_field_by_post_id('job_location', $post_id) ?? [],
+            'job_start_date' => get_custom_field_by_post_id('job_start_date', $post_id),
+            'job_status' => get_custom_field_by_post_id('job_status', $post_id),
+            'application_start_date' => get_custom_field_by_post_id('job_application_start_date', $post_id),
+            'application_end_date' => get_custom_field_by_post_id('job_application_end_date', $post_id),
+            'job_category' => get_categories_by_post_id($post_id, 'job_category'),
+            'job_type' => get_categories_by_post_id($post_id, 'job_type'),
+            'job_required' => get_custom_field_by_post_id('job_required', $post_id),
+            'job_interest' => get_custom_field_by_post_id('job_interest', $post_id),
+        ];
+    }
+}
+
 if (!function_exists('handle_create_job')) {
-
     add_action('admin_post_create_job', 'handle_create_job');
-    add_action('admin_post_nopriv_create_job', 'handle_create_job');
-
     function handle_create_job()
     {
         if (
             !isset($_POST['create_job_nonce']) ||
             !wp_verify_nonce($_POST['create_job_nonce'], 'create_job_action')
         ) {
-            wp_die('Nonce invalid');
+            WP_Flash_Message::set('Nonce invalid.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
         }
 
         if (!is_user_logged_in()) {
-            wp_die('Bạn chưa đăng nhập');
+            WP_Flash_Message::set('You have to login first.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+
+        $company = get_company_infor();
+
+        if (!$company) {
+            WP_Flash_Message::set('You have to enter your company first.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
         }
 
         $job_id = wp_insert_post([
-            'post_type' => 'job_cpt',
+            'post_type' => CPT_PAGE['JOB'],
             'post_title' => sanitize_text_field($_POST['job_title'] ?? ''),
-            'post_content' => sanitize_textarea_field($_POST['job_description'] ?? ''),
+            'post_content' => wp_kses_post($_POST['job_description'] ?? ''),
             'post_status' => 'publish',
             'post_author' => get_current_user_id(),
         ]);
@@ -391,32 +452,158 @@ if (!function_exists('handle_create_job')) {
         // ===== ACF =====
         update_field('job_salary', sanitize_text_field($_POST['job_salary'] ?? ''), $job_id);
         update_field('job_slot', (int) ($_POST['job_slot'] ?? 0), $job_id);
-        update_field('job_required', sanitize_textarea_field($_POST['job_required'] ?? ''), $job_id);
-        update_field('job_interest', sanitize_textarea_field($_POST['job_interest'] ?? ''), $job_id);
-        update_field('job_company', sanitize_textarea_field($_POST['employeer_company_id'] ?? ''), $job_id);
+        update_field('job_company', $company?->id, $job_id);
+        update_field('job_required', wp_kses_post($_POST['job_required'] ?? ''), $job_id);
+        update_field('job_interest', wp_kses_post($_POST['job_interest'] ?? ''), $job_id);
+        update_field('job_status', sanitize_text_field($_POST['job_status'] ?? ''), $job_id);
 
         if (!empty($_POST['job_start_date'])) {
-            $date = str_replace('-', '', sanitize_text_field($_POST['job_start_date']));
-            update_field('job_start_date', $date, $job_id);
+            $job_start_date = str_replace('-', '', sanitize_text_field($_POST['job_start_date']));
+            update_field('job_start_date', $job_start_date, $job_id);
+        }
+        if (!empty($_POST['application_start_date'])) {
+            $job_application_start_date = str_replace('-', '', sanitize_text_field($_POST['application_start_date']));
+            update_field('job_application_start_date', $job_application_start_date, $job_id);
+        }
+        if (!empty($_POST['application_end_date'])) {
+            $job_application_end_date = str_replace('-', '', sanitize_text_field($_POST['application_end_date']));
+            update_field('job_application_end_date', $job_application_end_date, $job_id);
         }
 
         // ===== Taxonomy =====
         if (!empty($_POST['job_category'])) {
-            wp_set_object_terms($job_id, (int) $_POST['job_category'], 'job_category');
+            // wp_set_object_terms($job_id, (int) $_POST['job_category'], 'job_category');
+            $categories = array_map('intval', (array) $_POST['job_category']);
+            wp_set_object_terms($job_id, $categories, 'job_category');
         }
         if (!empty($_POST['job_type'])) {
-            wp_set_object_terms($job_id, (int) $_POST['job_type'], 'job_type');
+            // wp_set_object_terms($job_id, (int) $_POST['job_type'], 'job_type');
+            $types = array_map('intval', (array) $_POST['job_type']);
+            wp_set_object_terms($job_id, $types, 'job_type');
         }
         if (!empty($_POST['job_location'])) {
-            wp_set_object_terms($job_id, (int) $_POST['job_location'], 'job_location');
+            $locations = array_map('intval', (array) ($_POST['job_location'] ?? []));
+            update_post_meta($job_id, 'job_location', $locations);
         }
 
-        // 👉 redirect về trang trước
-        // wp_redirect(wp_get_referer() ?: home_url());
-        // exit;
-        wp_send_json_success([
-            'job_id' => $job_id
+        WP_Flash_Message::set('Created successfully.', 'success');
+        wp_safe_redirect(wp_get_referer());
+        exit;
+    }
+}
+
+if (!function_exists('handle_update_job')) {
+    add_action('admin_post_update_job', 'handle_update_job');
+    function handle_update_job()
+    {
+        if (
+            !isset($_POST['update_job_nonce']) ||
+            !wp_verify_nonce($_POST['update_job_nonce'], 'update_job_action')
+        ) {
+            WP_Flash_Message::set('Nonce invalid.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+
+        if (!is_user_logged_in()) {
+            WP_Flash_Message::set('You have to login first.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+
+        // check post_author
+        $inp_job_id = intval($_POST['job_id'] ?? 0);
+        if ($inp_job_id === 0) {
+            WP_Flash_Message::set('Updated failed.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+        $job = get_job_detail($inp_job_id, get_current_user_id());
+        $job_id = $job?->id ?? 0;
+
+        if ($job_id === 0) {
+            WP_Flash_Message::set('Updated failed.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+
+        wp_update_post([
+            'ID' => $job_id,
+            'post_title' => sanitize_text_field($_POST['job_title'] ?? ''),
+            'post_content' => wp_kses_post($_POST['job_description'] ?? ''),
+            'post_name' => sanitize_title($_POST['job_title'] ?? ''),
         ]);
+
+        // ===== ACF =====
+        update_field('job_salary', sanitize_text_field($_POST['job_salary'] ?? ''), $job_id);
+        update_field('job_slot', (int) ($_POST['job_slot'] ?? 0), $job_id);
+        update_field('job_required', wp_kses_post($_POST['job_required'] ?? ''), $job_id);
+        update_field('job_interest', wp_kses_post($_POST['job_interest'] ?? ''), $job_id);
+        update_field('job_status', sanitize_text_field($_POST['job_status'] ?? 'Draft'), $job_id);
+        if (!empty($_POST['job_start_date'])) {
+            $job_start_date = str_replace('-', '', sanitize_text_field($_POST['job_start_date']));
+            update_field('job_start_date', $job_start_date, $job_id);
+        }
+        if (!empty($_POST['application_start_date'])) {
+            $job_application_start_date = str_replace('-', '', sanitize_text_field($_POST['application_start_date']));
+            update_field('job_application_start_date', $job_application_start_date, $job_id);
+        }
+        if (!empty($_POST['application_end_date'])) {
+            $job_application_end_date = str_replace('-', '', sanitize_text_field($_POST['application_end_date']));
+            update_field('job_application_end_date', $job_application_end_date, $job_id);
+        }
+
+        // ===== Taxonomy =====
+        if (!empty($_POST['job_category'])) {
+            $categories = array_map('intval', (array) $_POST['job_category']);
+            wp_set_object_terms($job_id, $categories, 'job_category');
+        }
+        if (!empty($_POST['job_type'])) {
+            $types = array_map('intval', (array) $_POST['job_type']);
+            wp_set_object_terms($job_id, $types, 'job_type');
+        }
+        if (!empty($_POST['job_location'])) {
+            $locations = array_map('intval', (array) ($_POST['job_location'] ?? []));
+            update_post_meta($job_id, 'job_location', $locations);
+        }
+
+        WP_Flash_Message::set('Updated successfully.', 'success');
+        wp_safe_redirect(wp_get_referer());
+        exit;
+    }
+}
+
+if (!function_exists('handle_delete_job')) {
+    add_action('admin_post_delete_job', 'handle_delete_job');
+    function handle_delete_job()
+    {
+        if (
+            !isset($_POST['nonce']) ||
+            !wp_verify_nonce($_POST['nonce'], 'delete_job_action')
+        ) {
+            WP_Flash_Message::set('Nonce invalid.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+
+        if (!is_user_logged_in()) {
+            WP_Flash_Message::set('You have to login first.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+
+        $inp_job_id = intval($_POST['id'] ?? 0);
+        if ($inp_job_id === 0) {
+            WP_Flash_Message::set('Deleted failed.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
+        $job = get_job_detail($inp_job_id, get_current_user_id());
+        $job_id = $job?->id ?? 0;
+        wp_delete_post($job_id, true);
+        WP_Flash_Message::set('Deleted successfully.', 'success');
+        wp_safe_redirect(wp_get_referer());
+        exit;
     }
 }
 
@@ -498,51 +685,203 @@ if (!function_exists('get_news_list')) {
     }
 }
 
-
-
-add_action('wp_ajax_nopriv_update_infor_user', 'update_infor_user');
-add_action('wp_ajax_update_infor_user', 'update_infor_user');
-if (!function_exists('update_infor_user')) {
-    function update_infor_user()
+if (!function_exists('get_company_infor')) {
+    function get_company_infor($user_id = 0)
     {
-        global $wpdb;
-        $current_user_id = get_current_user_id() ?? 0;
-        if ($current_user_id == 0) {
-            echo return_json_result(false, null, null);
-            wp_die();
+        if ($user_id > 0) {
+            $current_user_id = $user_id;
+        } else {
+            $current_user_id = get_current_user_id();
+        }
+        if (!$current_user_id) {
+            return null;
         }
 
-        $company = get_posts([
+        $companies = get_posts([
             'post_type' => CPT_PAGE['COMPANY'],
-            'author' => get_current_user_id(),
+            'author' => $current_user_id,
             'posts_per_page' => 1,
             'post_status' => 'any',
         ]);
 
-        // if (empty($company)) {
-            echo return_json_result(false, 'Company is not exists', null);
-            wp_die();
-        // }
-        // company
-        wp_update_post([
-            'ID' => $company[0]?->ID,
-            'post_title' => sanitize_textarea_field($_POST['employeer_company'] ?? ''),
-            'post_name' => sanitize_text_field($_POST['employeer_company'] ?? '')
-        ]);
-        // user
-        wp_update_user([
-            'ID' => $current_user_id,
-            'display_name' => sanitize_textarea_field($_POST['employeer_name']),
-            'description' => sanitize_text_field($_POST['employeer_phone']),
-        ]);
-        echo return_json_result(true, 'Update successfully.', null);
-        wp_die();
+        if (empty($companies)) {
+            return null;
+        }
+
+        $company = $companies[0];
+
+        return (object) [
+            'id' => $company->ID,
+            'title' => $company->post_title,
+            'author' => $company->post_author,
+            'content' => $company->post_content,
+            'url' => $company->post_excerpt,
+        ];
     }
 }
 
+if (!function_exists('update_infor_user')) {
+    add_action('admin_post_update_infor_user', 'handle_update_infor_user');
+    function handle_update_infor_user()
+    {
+        if (
+            !isset($_POST['update_infor_user_nonce']) ||
+            !wp_verify_nonce($_POST['update_infor_user_nonce'], 'update_infor_user_action')
+        ) {
+            WP_Flash_Message::set('Nonce invalid.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
 
+        if (!is_user_logged_in()) {
+            WP_Flash_Message::set('You have to login first.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
 
+        $current_user_id = get_current_user_id();
 
+        if (!current_user_can('edit_user', $current_user_id)) {
+            WP_Flash_Message::set('Permission denied.', 'error');
+            wp_safe_redirect(wp_get_referer());
+            exit;
+        }
 
+        $user_display_name = sanitize_text_field($_POST['user_display_name'] ?? '');
+        $user_phone_number = sanitize_text_field($_POST['user_phone_number'] ?? '');
+        $user_address = sanitize_text_field($_POST['user_address'] ?? '');
+        $user_description = wp_kses_post($_POST['user_description'] ?? '');
+
+        $user = get_current_user_information();
+        if ($user['is_employer']) {
+            $company = get_company_infor();
+            $company_name = sanitize_text_field($_POST['employeer_company'] ?? '');
+            $company_desc = sanitize_textarea_field($_POST['employeer_company_description'] ?? '');
+
+            if (empty($company)) {
+                wp_insert_post([
+                    'post_type' => CPT_PAGE['COMPANY'],
+                    'post_title' => $company_name,
+                    'post_content' => $company_desc,
+                    'post_status' => 'publish',
+                    'post_author' => $current_user_id,
+                ]);
+
+                wp_update_user([
+                    'ID' => $current_user_id,
+                    'display_name' => $user_display_name,
+                    'description' => $user_description,
+                ]);
+
+                WP_Flash_Message::set('Company is created successfully.', 'success');
+                wp_safe_redirect(wp_get_referer());
+                exit;
+            }
+
+            if (!(int) $company->author !== $current_user_id) {
+                wp_update_post([
+                    'ID' => $company->id,
+                    'post_title' => $company_name,
+                    'post_name' => sanitize_title($company_name),
+                    'post_content' => $company_desc,
+                ]);
+            }
+        }
+
+        // ACF
+        update_field('phone_number', $user_phone_number, 'user_' . $current_user_id);
+        update_field('address', $user_address, 'user_' . $current_user_id);
+
+        wp_update_user([
+            'ID' => $current_user_id,
+            'display_name' => $user_display_name,
+            'description' => $user_description,
+        ]);
+
+        WP_Flash_Message::set('Updated successfully.', 'success');
+        wp_safe_redirect(wp_get_referer());
+        exit;
+    }
+}
+
+if (!function_exists('get_current_user_information')) {
+    function get_current_user_information()
+    {
+        if (!is_user_logged_in()) {
+            return null;
+        }
+
+        $user_id = get_current_user_id();
+        $user = get_userdata($user_id);
+
+        if (!$user) {
+            return null;
+        }
+
+        return [
+            'ID' => $user->ID,
+            'username' => $user->user_login,
+            'email' => $user->user_email,
+            'display_name' => $user->display_name,
+            'first_name' => $user->first_name,
+            'last_name' => $user->last_name,
+            'description' => $user->description,
+            'role' => $user->roles[0] ?? '',
+            'is_employer' => current_user_can('administrator') || current_user_can('employer'),
+            'phone' => get_custom_field_by_post_id('phone_number', 'user_' . $user_id) ?? '',
+            'address' => get_custom_field_by_post_id('address', 'user_' . $user_id) ?? '',
+            'company' => get_company_infor() ?? '',
+        ];
+    }
+}
+
+if (!function_exists('get_employer_infor')) {
+    function get_employer_infor($user_id = 0)
+    {
+        if ($user_id === 0) {
+            return null;
+        }
+        $user = get_user_by('id', $user_id);
+        if (!$user) {
+            return null;
+        }
+        return [
+            'id' => $user->ID,
+            'name' => $user->display_name,
+            'email' => $user->user_email,
+            'phone' => get_custom_field_by_post_id('phone_number', 'user_' . $user_id),
+            'address' => get_custom_field_by_post_id('address', 'user_' . $user_id),
+            'company' => get_company_infor($user_id) ?? null,
+        ];
+    }
+}
+
+if (!function_exists('require_page_access')) {
+    function require_page_access($page, $roles = [])
+    {
+        if (!is_user_logged_in() || !is_page($page)) {
+            WP_Flash_Message::set('You do not have permission to access this page.', 'error');
+            wp_redirect(home_url('/'));
+            exit;
+        }
+
+        if (empty($roles)) {
+            return;
+        }
+
+        $roles = (array) $roles;
+
+        foreach ($roles as $role) {
+            if (current_user_can($role)) {
+                return;
+            }
+        }
+
+        WP_Flash_Message::set('You do not have permission to access this page.', 'error');
+        wp_redirect(home_url('/'));
+        exit;
+    }
+
+}
 
 ?>

@@ -9,6 +9,9 @@
  * @package optimize
  */
 $employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php');
+$candidate_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate.php');
+$is_employer = current_user_can('administrator') || current_user_can('employer');
+$account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -25,6 +28,7 @@ $employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php'
 
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
+	<?php WP_Flash_Message::display(); ?>
 	<div class="header__top">
 		<div class="container">
 			<div class="row">
@@ -62,7 +66,8 @@ $employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php'
 						<ul class="header__icons">
 							<li class="header__icon header__icon-user">
 								<a href="javascript:void(0);">
-									<i class="fa-solid fa-user-tie <?php echo is_user_logged_in() ? 'text-secondary' : ''; ?>"></i>
+									<i
+										class="fa-solid fa-user-tie <?php echo is_user_logged_in() ? 'text-secondary' : ''; ?>"></i>
 								</a>
 								<ul class="header__user">
 									<?php
@@ -83,33 +88,12 @@ $employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php'
 											</a>
 										</li>
 										<?php
-									} else {
-										$user = wp_get_current_user();
-										?>
+									} else { ?>
 										<li>
-											<a href="">
+											<a href="<?php echo esc_url($account_url); ?>">
 												<?php _e('My account', TEXTDOMAIN); ?>
 											</a>
 										</li>
-										<?php
-										if (
-											!current_user_can('administrator') &&
-											!in_array('employer', $user->roles, true)
-										) { ?>
-											<li>
-												<a href="">
-													<?php _e('Job openings list', TEXTDOMAIN); ?>
-												</a>
-											</li>
-											<?php
-										} else { ?>
-											<li>
-												<a href="<?php echo esc_url($employer_page?->url); ?>">
-													<?php _e('List of applicants', TEXTDOMAIN); ?>
-												</a>
-											</li>
-											<?php
-										} ?>
 										<li>
 											<a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">
 												<?php _e('Logout', TEXTDOMAIN); ?>

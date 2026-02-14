@@ -2,22 +2,80 @@
 /**
  * Template Name: Candidate
  */
+require_page_access('candidate', 'candidate');
 
-if (!is_user_logged_in()) {
-    return;
-}
-
-if (!is_page(page: 'candidate')) {
-    return;
-}
-
-$user = wp_get_current_user();
-
-if (!in_array('candidate', $user->roles, true)) {
-    wp_redirect(home_url('/employer'));
-    exit;
-}
 ?>
 <?php get_header(); ?>
-<?php echo get_template_part(TEMPLATES_PARTS, 'page'); ?>
+<section class="section-wrapper p-0">
+    <div class="my-account">
+        <?php get_template_part(TEMPLATES_PARTS, 'account-sidebar'); ?>
+        <main class="account-content">
+            <div class="account-content-wrapper">
+                <div class="tab-content js-tab-init">
+                    <div class="account-tab-content">
+                        <div class="account-tab-title">
+                            <h3><?php _e('Dashboard', TEXTDOMAIN); ?></h3>
+                        </div>
+                        <div class="account-tab-body">
+                            <div class="dashboard">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-6 col-sm-12">
+                                            <div class="dashboard__inner">
+                                                <div class="dashboard__item">
+                                                    <div class="dashboard__title">
+                                                        List Jobs
+                                                    </div>
+                                                    <div class="dashboard__count">
+                                                        5
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6 col-sm-12">
+                                            <div class="dashboard__inner">
+                                                <div class="dashboard__item">
+                                                    <div class="dashboard__title">
+                                                        Applied Jobs
+                                                    </div>
+                                                    <div class="dashboard__count">
+                                                        10
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6 col-sm-12">
+                                            <div class="dashboard__inner">
+                                                <div class="dashboard__item">
+                                                    <div class="dashboard__title">
+                                                        Profile Views
+                                                    </div>
+                                                    <div class="dashboard__count">
+                                                        15
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6 col-sm-12">
+                                            <div class="dashboard__inner">
+                                                <div class="dashboard__item">
+                                                    <div class="dashboard__title">
+                                                        Massages
+                                                    </div>
+                                                    <div class="dashboard__count">
+                                                        3
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
 <?php get_footer(); ?>

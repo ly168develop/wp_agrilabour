@@ -1171,27 +1171,27 @@ if (!function_exists('format_date')) {
             return '';
         }
 
-        // Timestamp
         if (is_numeric($date)) {
             return date($format, (int) $date);
         }
 
-        // Chuẩn hoá separator
         $normalized = str_replace('/', '-', trim($date));
 
-        // Y-m-d H:i:s (DB datetime)
         if (preg_match('/^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}$/', $normalized)) {
             $dt = DateTime::createFromFormat('Y-m-d H:i:s', $normalized);
 
-            // Y-m-d
         } elseif (preg_match('/^\d{4}-\d{2}-\d{2}$/', $normalized)) {
             $dt = DateTime::createFromFormat('Y-m-d', $normalized);
 
-            // d-m-Y
         } elseif (preg_match('/^\d{2}-\d{2}-\d{4}$/', $normalized)) {
-            $dt = DateTime::createFromFormat('d-m-Y', $normalized);
 
-            // ✅ d-m-y  (dd/mm/yy)
+            // ưu tiên m-d-Y vì dữ liệu bạn đang là MM/DD/YYYY
+            $dt = DateTime::createFromFormat('m-d-Y', $normalized);
+
+            if (!$dt) {
+                $dt = DateTime::createFromFormat('d-m-Y', $normalized);
+            }
+
         } elseif (preg_match('/^\d{2}-\d{2}-\d{2}$/', $normalized)) {
             $dt = DateTime::createFromFormat('d-m-y', $normalized);
 

@@ -5,32 +5,31 @@
 }(this, function () {
     'use strict';
     let varGlobal = {
-
+        jobId: 0
     }
     let employer = {
-        updateUserData: function () {
-            const formData = $("#form_update_infor_user").serialize();
-            const url = ajaxUrl + 'update_infor_user';
-
-            Ajax.post(url, '', formData)
-                .success(function (res) {
-                    Swal.fire("Success!", res.mess, "success");
-                })
-                .error(function (status, err) {
-                    Swal.fire("Error!", err, "error");
-                });
-
+        // initJobId: function(job_id){
+        //     varGlobal.jobId = Number(job_id);
+        // },
+        deleteJob: function (job_id, nonce) {
+            swal.confirmDelete({
+                action: "delete_job",
+                id: job_id,
+                nonce: nonce,
+                url: adminPostUrl
+            });
         }
     }
 
     var self = employer;
 
     jQuery(document).ready(function ($) {
-        $("#btn_update_infor_user").on('click', function (e) {
+        $(".btn_delete_job").on('click', function (e) {
             e.preventDefault();
-            self.updateUserData();
+            const job_id = Number($(this).data('id'));
+            const nonce = $(this).data('nonce');
+            self.deleteJob(job_id, nonce);
         });
-
     });
 
     return self;

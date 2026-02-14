@@ -30,17 +30,43 @@ $locations = get_location_list();
     if (!empty($banner) && is_array($banner)) { ?>
         <section class="section-wrapper banner"
             style="background-image: url(<?php echo esc_url($banner[0]['banner_url']); ?>);">
+            <?php
+            if ($banner[0]['banner_video_url']) { ?>
+                <video class="banner__video" autoplay muted loop playsinline>
+                    <source src="<?php echo esc_url($banner[0]['banner_video_url']); ?>" type="video/mp4">
+                </video>
+                <div class="banner__overlay"></div>
+                <?php
+            } ?>
+
             <div class="banner__content">
                 <div class="banner__title">
-                    <h1><?php echo esc_html($banner[0]['title']); ?></h1>
+                    <h1 <?php echo $banner[0]['banner_video_url'] !== '' ? 'class="text-white"' : '' ?>>
+                        <?php echo esc_html($banner[0]['title']); ?>
+                    </h1>
                 </div>
                 <div class="banner__subtitle">
-                    <h3><?php echo esc_html($banner[0]['subtitle']); ?></h3>
+                    <h3 <?php echo $banner[0]['banner_video_url'] !== '' ? 'class="text-white"' : '' ?>>
+                        <?php echo esc_html($banner[0]['subtitle']); ?>
+                    </h3>
                 </div>
                 <form action="<?php echo esc_attr($recruitment_page?->page_url); ?>" method="GET">
                     <div class="banner__search">
                         <div class="banner__input">
-                            <input type="text" name="keyword" placeholder="Job title or Keywords" />
+                            <div class="banner__input-icon">
+                                <i class="fa-solid fa-hand-holding-droplet"></i>
+                            </div>
+                            <select name="locids">
+                                <?php
+                                if (!empty($job_cat) && is_array($job_cat)) {
+                                    foreach ($job_cat as $item) { ?>
+                                        <option value="<?php echo esc_attr($item->term_id); ?>">
+                                            <?php echo esc_html($item->name); ?>
+                                        </option>
+                                        <?php
+                                    }
+                                } ?>
+                            </select>
                         </div>
                         <div class="banner__input">
                             <div class="banner__input-icon">
@@ -58,8 +84,8 @@ $locations = get_location_list();
                             </select>
                         </div>
                         <div class="banner__input">
-                            <button class="btn" id="btn_search_job"> 
-                                <?php _e('Search Jobs', TEXTDOMAIN); ?> 
+                            <button class="btn" id="btn_search_job">
+                                <?php _e('Search Jobs', TEXTDOMAIN); ?>
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
@@ -93,7 +119,8 @@ $locations = get_location_list();
                                         </a>
                                     </div>
                                     <div class="action__btn action__left">
-                                        <a href="<?php echo esc_url($featured_job_page?->page_url); ?>" class="btn btn-secondary">
+                                        <a href="<?php echo esc_url($featured_job_page?->page_url); ?>"
+                                            class="btn btn-secondary">
                                             <?php _e('Browse Jobs', TEXTDOMAIN); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>

@@ -13,6 +13,7 @@ require get_template_directory() . '/inc/libs.php';
 require get_template_directory() . '/inc/jetpack.php';
 require get_template_directory() . '/inc/template-functions.php';
 require get_template_directory() . '/inc/class-bootstrap-navwalker.php';
+require get_template_directory() . '/inc/class-flash.php';
 require get_template_directory() . '/inc/utils.php';
 
 // Init admin setting
@@ -170,14 +171,14 @@ if (!function_exists('init_theme')) {
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
 		]);
-		create_custom_taxonomy([
-			'taxonomy' => 'job_location',
-			'taxonomy_name' => 'Location',
-			'taxonomy_singular_name' => 'Location',
-			'taxonomy_slug' => 'job-location',
-			'post_type' => CPT_PAGE['JOB'],
-			'is_hierarchical' => true,
-		]);
+		// create_custom_taxonomy([
+		// 	'taxonomy' => 'job_location',
+		// 	'taxonomy_name' => 'Location',
+		// 	'taxonomy_singular_name' => 'Location',
+		// 	'taxonomy_slug' => 'job-location',
+		// 	'post_type' => CPT_PAGE['JOB'],
+		// 	'is_hierarchical' => true,
+		// ]);
 		// Location
 		create_custom_post_type(array(
 			'post_type' => CPT_PAGE['LOCATION'],
@@ -224,6 +225,7 @@ if (!function_exists('init_script_extra')) {
 			<script>
 				var siteUrl = "' . site_url() . '";
 				var ajaxUrl = "' . site_url() . '/wp-admin/admin-ajax.php?action=";
+				var adminPostUrl = "' . admin_url('admin-post.php') . '";
 			</script>
 			<style>
 				:root {
@@ -256,7 +258,8 @@ if (!function_exists('init_scripts')) {
 		//custom js
 		wp_enqueue_script('def-libs', DEF_SCRIPTS . '/libs.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-ajax', DEF_SCRIPTS . '/ajax.js', array(), DEF_VERSION, true);
-		
+
+
 		// load js
 		wp_enqueue_script('def-jquery', DEF_VENDOR . '/jquery/jquery.min.js', array(), DEF_VERSION);
 		wp_enqueue_script('def-bootstrap-5.0.2', DEF_VENDOR . '/bootstrap-5.0.2/js/bootstrap.min.js', array(), DEF_VERSION, true);
@@ -264,9 +267,11 @@ if (!function_exists('init_scripts')) {
 		wp_enqueue_script('def-swiper-12.0.3', DEF_VENDOR . '/swiper-12.0.3/swiper-bundle.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-aos', DEF_VENDOR . '/aos/dist/aos.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-sweetalert2', DEF_VENDOR . '/sweetalert2/sweetalert2.min.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-ckeditor5', DEF_VENDOR . '/ckeditor5/ckeditor.min.js', array(), DEF_VERSION, true);
 
 		// custom js
 		wp_enqueue_script('def-main', DEF_SCRIPTS . '/main.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-js-swal', DEF_SCRIPTS . '/swal.js', array(), DEF_VERSION, true);
 
 	}
 	add_action('wp_enqueue_scripts', 'init_scripts');
@@ -316,3 +321,5 @@ if (!function_exists('get_url_information')) {
 	}
 	$GLOBALS['infor'] = get_url_information();
 }
+
+?>
