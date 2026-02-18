@@ -6,51 +6,83 @@
     'use strict';
     var Ajax = {};
     var AjaxConfig = {
-        initialize: function (url, formid, params, type, isLoading) {
-            var parameters = Libs.getParamString(formid);
-            if (!Libs.isBlank(params)) {
-                parameters += (parameters ? '&' : '') + params;
-            }
+        initialize: function (url, formid, params, type, isLoading, isUpload) {
             var deferred = $.Deferred();
             var promise = deferred.promise();
+
             promise.success = function (fn) {
-                promise.then(function (data) {
-                    fn(data);
-                });
+                promise.then(fn);
                 return promise;
             };
+
             promise.error = function (fn) {
                 promise.then(null, function (status, err) {
                     fn(status, err);
                 });
                 return promise;
             };
+
+            // ===== Build data =====
+            var data;
+            var ajaxOptions = {
+                url: url,
+                type: type,
+                dataType: "json"
+            };
+
+            if (isUpload) {
+                var form = document.getElementById(formid);
+                data = new FormData(form);
+
+                if (params) {
+                    params.split('&').forEach(function (item) {
+                        var pair = item.split('=');
+                        data.append(pair[0], pair[1]);
+                    });
+                }
+
+                ajaxOptions.data = data;
+                ajaxOptions.processData = false;
+                ajaxOptions.contentType = false;
+
+            } else {
+                data = Libs.getParamString(formid);
+
+                if (!Libs.isBlank(params)) {
+                    data += (data ? '&' : '') + params;
+                }
+
+                ajaxOptions.data = data;
+                ajaxOptions.headers = {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                };
+            }
+
+            // ===== Loading =====
             if (Libs.isBlank(isLoading) || isLoading) {
                 isLoading = true;
                 $('body').append(AjaxConfig.showLoading());
             }
+
+            // ===== Call ajax =====
             $.ajax({
-                url: url,
-                type: type,
-                dataType: "json",
-                data: parameters,
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-                success: function (res, textStatus, jqXHR) {
+                ...ajaxOptions,
+                success: function (res) {
                     if (isLoading) AjaxConfig.removeLoading();
+
                     if (res && res.status === false) {
-                        deferred.reject(400, res.mess || 'Có lỗi xảy ra.');
+                        deferred.reject(400, res.mess || 'An unexpected error occurred. Please try again.');
                         return;
                     }
+
                     deferred.resolve(res);
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    if (isLoading) {
-                        AjaxConfig.removeLoading();
-                    }
+                    if (isLoading) AjaxConfig.removeLoading();
                     deferred.reject(jqXHR.status, errorThrown);
-                    // AjaxConfig.showErrorMessage(jqXHR.status);
                 }
             });
+
             return promise;
         },
         showLoading: function () {
@@ -179,5 +211,9 @@
     Ajax.delete = function (url, formid, params) {
         return AjaxConfig.initialize(url, formid, params, "DELETE");
     }
+    Ajax.postMultipart = function (url, formid, params) {
+        return AjaxConfig.initialize(url, formid, params, "POST", true, true);
+    };
+
     return Ajax;
 }));

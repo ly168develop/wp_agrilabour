@@ -5,6 +5,7 @@ $employer_profile_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-emplo
 
 $employer_list_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-list-job.php', true, $employer_page?->ID ?? 0);
 $employer_edit_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-edit-job.php', true, $employer_page?->ID ?? 0);
+$employer_apply_list_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-list-apply.php', true, $employer_page?->ID ?? 0);
 
 $candidate_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate.php');
 $candidate_profile_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate-profile.php', true, $candidate_page?->ID ?? 0);
@@ -48,13 +49,19 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
             <li class="nav-item">
                 <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="nav-link">
                     <i class="fa-solid fa-chess-queen"></i>
-                    <?php _e('Post Jobs', TEXTDOMAIN); ?>
+                    <?php _e('Add New Job', TEXTDOMAIN); ?>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="<?php echo esc_url($employer_list_job_page?->url); ?>" class="nav-link">
                     <i class="fa-solid fa-list-check"></i>
-                    <?php _e('List Jobs', TEXTDOMAIN); ?>
+                    <?php _e('List of Jobs', TEXTDOMAIN); ?>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="<?php echo esc_url($employer_apply_list_page?->url); ?>" class="nav-link">
+                    <i class="fa-solid fa-check-to-slot"></i>
+                    <?php _e('List of Applicants', TEXTDOMAIN); ?>
                 </a>
             </li>
             <?php
@@ -62,7 +69,7 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
             <li class="nav-item">
                 <a href="" class="nav-link">
                     <i class="fa-solid fa-check-to-slot"></i>
-                    <?php _e('Applied Jobs', TEXTDOMAIN); ?>
+                    <?php _e('Applied Candidates List', TEXTDOMAIN); ?>
                 </a>
             </li>
             <?php

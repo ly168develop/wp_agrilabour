@@ -73,10 +73,6 @@
     }
 }
 
-
-
-
-
 .banner {
     background-position: center bottom;
     background-repeat: no-repeat;
@@ -89,7 +85,7 @@
     padding: 0;
 
     &::after {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         background: rgba(9, 9, 9, 0.1);
@@ -157,7 +153,6 @@
             padding: 0 20px;
             height: 40px;
             box-shadow: $box-shadow;
-
         }
     }
 
@@ -227,9 +222,7 @@
         bottom: 0;
         left: 0;
         right: 0;
-        background-color: color-mix(in srgb,
-                var(--color-primary) 80%,
-                transparent);
+        background-color: color-mix(in srgb, var(--color-primary) 80%, transparent);
         padding: 20px 30px;
         transition: all 0.3s ease-in;
     }
@@ -441,7 +434,7 @@
         align-items: center;
 
         &::before {
-            content: '';
+            content: "";
             position: absolute;
             inset: 0;
             background: linear-gradient(135deg,
@@ -495,7 +488,6 @@
             align-self: flex-start;
         }
     }
-
 }
 
 .categories__job_swiper {
@@ -575,8 +567,6 @@
     }
 }
 
-
-
 .employer-cta {
     position: relative;
     padding: 90px 20px;
@@ -643,7 +633,6 @@
     }
 }
 
-
 .brands {
     padding: 60px 20px;
     background: #f8fafc;
@@ -704,7 +693,6 @@
             transform: translateY(-6px);
             box-shadow: $box-shadow-hover;
         }
-
     }
 
     &__view-all {
@@ -788,24 +776,10 @@
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .form-wrapper {
     margin-bottom: 25px;
     box-shadow: $box-shadow;
+    position: relative;
 
     h2 {
         font-size: 18px;
@@ -832,11 +806,12 @@
         font-size: 14px;
         width: 100%;
         color: $color-text;
+        height: 44.4px;
 
         &:focus {
             outline: none;
             border-color: $color-primary;
-            box-shadow: 0 0 0 2px rgba($color-primary, .15);
+            box-shadow: 0 0 0 2px rgba($color-primary, 0.15);
         }
     }
 
@@ -844,37 +819,19 @@
         background-color: $color-border;
         cursor: not-allowed;
     }
-
+    
     textarea {
         min-height: 100px;
         resize: vertical;
     }
-
+    
     .form-group {
         margin-bottom: 10px;
+        .required{
+            color: $color-danger;
+        }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .template-single-page {
     .template-header {
@@ -905,7 +862,6 @@
                 line-height: 1.3;
                 margin: 20px 0;
                 color: $color-white;
-
             }
         }
     }
@@ -959,7 +915,6 @@
     }
 }
 
-
 .team {
     &__inner {
         height: 100%;
@@ -1003,7 +958,7 @@
         height: 340px;
 
         &::after {
-            content: '';
+            content: "";
             position: absolute;
             inset: 0;
             background: rgba(0, 0, 0, 0.35);
@@ -1048,7 +1003,9 @@
                 background: rgba(0, 0, 0, 0.6);
                 color: $color-white;
                 border-radius: 50%;
-                transition: background 0.3s ease, transform 0.3s ease;
+                transition:
+                    background 0.3s ease,
+                    transform 0.3s ease;
 
                 svg,
                 i {
@@ -1081,7 +1038,7 @@
             margin: 6px 0;
 
             &:hover {
-                color: $color-secondary
+                color: $color-secondary;
             }
         }
     }
@@ -1135,7 +1092,7 @@
         height: 240px;
 
         &::after {
-            content: '';
+            content: "";
             position: absolute;
             inset: 0;
             background: rgba(0, 0, 0, 0.35);
@@ -1177,11 +1134,6 @@
         }
     }
 }
-
-
-
-
-
 
 .office__swiper {
     padding-bottom: 40px;
@@ -1261,7 +1213,6 @@
     }
 }
 
-
 .contact {
     &__map {
         margin-top: 40px;
@@ -1317,7 +1268,6 @@
         padding: 0 0 0 20px;
     }
 }
-
 
 .employer-box__title {
     font-size: 18px;
@@ -1393,14 +1343,6 @@
     text-decoration: underline;
 }
 
-
-
-
-
-
-
-
-
 .my-account {
     display: flex;
     min-height: 100vh;
@@ -1462,7 +1404,7 @@
                     border-radius: 0;
                     color: $color-text;
                     text-decoration: none;
-                    transition: all .25s ease;
+                    transition: all 0.25s ease;
                     background: none;
                     font-weight: 500;
 
@@ -1476,7 +1418,6 @@
                         background-color: $color-primary;
                     }
                 }
-
 
                 &.logout a {
                     color: $color-danger;
@@ -1627,56 +1568,21 @@
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .form-step {
     display: none;
+
+    &.active {
+        display: block;
+    }
 }
 
-.form-step.active {
-    display: block;
+.btn-submit {
+    &.loading {
+        opacity: 0.6;
+        pointer-events: none;
+    }
 }
 
-.progress-bar {
-    height: 6px;
-    background: #eee;
-    margin-bottom: 20px;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    width: 25%;
-    background: #0073aa;
-    transition: 0.3s ease;
-}
-
-.error {
-    border: 1px solid red;
-}
-
-.btn-submit.loading {
-    opacity: 0.6;
-    pointer-events: none;
-}
 .form-hidden {
     visibility: hidden;
 }
@@ -1685,18 +1591,105 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 200px;
-}
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 
-.spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid #eee;
-    border-top: 4px solid #0073aa;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #eee;
+        border-top: 4px solid #0073aa;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
 }
 
 @keyframes spin {
-    100% { transform: rotate(360deg); }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.step-indicator {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 50px;
+
+    .progress-line {
+        position: absolute;
+        top: 20px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: $color-border;
+        z-index: 0;
+
+        &-fill {
+            height: 100%;
+            width: 25%;
+            background: $color-primary;
+            transition: width 0.35s ease;
+        }
+    }
+
+    .step-item {
+        position: relative;
+        flex: 1;
+        text-align: center;
+        z-index: 1;
+
+        .step-circle {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: $color-border;
+            color: $color-text;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .step-label {
+            margin-top: 10px;
+            font-size: 14px;
+            color: $color-text;
+            transition: all 0.3s ease;
+        }
+
+        /* ACTIVE */
+        &.active {
+            .step-circle {
+                background: $color-primary;
+                color: $color-white;
+                transform: scale(1.05);
+            }
+
+            .step-label {
+                color: $color-primary;
+                font-weight: 600;
+            }
+        }
+
+        /* COMPLETED */
+        &.completed {
+            .step-circle {
+                background: $color-primary;
+                color: $color-white;
+            }
+
+            .step-label {
+                color: $color-primary;
+            }
+        }
+    }
 }

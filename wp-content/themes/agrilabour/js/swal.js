@@ -68,6 +68,24 @@
                 });
 
             });
+        },
+        showErrorMessage: function (message) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: message,
+                confirmButtonText: 'OK'
+            });
+            return;
+        },
+        showSuccessMessage: function (message) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: message,
+                confirmButtonText: 'OK'
+            });
+            return;
         }
     }
 

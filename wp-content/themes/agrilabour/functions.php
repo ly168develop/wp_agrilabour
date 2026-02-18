@@ -25,6 +25,8 @@ require get_template_directory() . '/inc/seo-meta.php';
 
 add_action('wp_head', 'init_script_extra');
 
+// Create custom tables
+require get_template_directory() . '/inc/create-tables.php';
 
 
 if (!function_exists('init_theme')) {

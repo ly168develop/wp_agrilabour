@@ -4,7 +4,7 @@
  */
 global $post;
 $post_id = $post?->ID ?? 0;
-$employer_id = $post?->post_author ?? 0;
+
 
 $banner_url = get_the_post_thumbnail_url($post_id, 'full') ?? '';
 $banner_attr = $banner_url != '' ? 'style="background-image: url(' . esc_url($banner_url) . '); "' : '';
@@ -16,9 +16,6 @@ $job_detail = get_job_detail($job_id);
 // require_page_access('profile', ['candidate']);
 
 $user = get_current_user_information();
-echo "<pre>";
-print_r($user);
-echo "</pre>";
 
 ?>
 <?php get_header(); ?>
@@ -37,283 +34,281 @@ echo "</pre>";
     <section class="section-wrapper">
         <div class="container">
             <div class="form-wrapper p-5 bg-white">
-                <form id="recruitmentForm" class="form-hidden">
-
-                    <input type="hidden" name="action" value="apply_job_ajax">
+                <form id="applyJobForm" class="form-hidden" enctype="multipart/form-data">
                     <input type="hidden" name="job_id" value="<?php echo esc_attr($job_id); ?>">
-                    <?php wp_nonce_field('apply_job_nonce', 'security'); ?>
-
-                    <div class="progress-bar">
-                        <div class="progress"></div>
-                    </div>
                     <div class="form-loading">
                         <div class="spinner"></div>
                     </div>
-
+                    <div class="step-indicator mb-5">
+                        <div class="progress-line">
+                            <div class="progress-line-fill"></div>
+                        </div>
+                        <div class="step-item active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">
+                                <?php _e('Basic Information', TEXTDOMAIN); ?>
+                            </div>
+                        </div>
+                        <div class="step-item" data-step="2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">
+                                <?php _e('Work Experience', TEXTDOMAIN); ?>
+                            </div>
+                        </div>
+                        <div class="step-item" data-step="3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">
+                                <?php _e('Availability & Work Conditions', TEXTDOMAIN); ?>
+                            </div>
+                        </div>
+                        <div class="step-item" data-step="4">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">
+                                <?php _e('Confirmation', TEXTDOMAIN); ?>
+                            </div>
+                        </div>
+                    </div>
                     <!-- STEP 1 -->
                     <div class="form-step active" data-step="1">
-                        <h3>Step 1: Personal Detail</h3>
-
-
-                        <div class="form-group">
-                            <label for="">
-                                <?php _e('Full name', TEXTDOMAIN); ?>
-                            </label>
-                            <input type="text" class="form-control" name="user_full_name"
-                                value="<?php echo esc_attr($user['display_name'] ?? ''); ?>" />
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('Full Name', TEXTDOMAIN); ?> <span
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control" name="apply_full_name" required
+                                        value="<?php echo esc_attr($user['display_name'] ?? ''); ?>"
+                                        data-label="<?php _e('Full Name', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('Phone Number', TEXTDOMAIN); ?> <span
+                                            class="required">*</span></label>
+                                    <input type="tel" class="form-control" name="apply_phone_number" required
+                                        value="<?php echo esc_attr($user['phone'] ?? ''); ?>"
+                                        data-label="<?php _e('Phone Number', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('Date of Birth', TEXTDOMAIN); ?> <span
+                                            class="required">*</span></label>
+                                    <input type="date" class="form-control" name="apply_date_of_birth" required
+                                        data-label="<?php _e('Date of Birth', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('Gender', TEXTDOMAIN); ?> <span
+                                            class="required">*</span></label>
+                                    <select class="form-select" name="gender" required
+                                        data-label="<?php _e('Gender', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                        <option value="">Select gender</option>
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"><?php _e('Current Location (City/Province)', TEXTDOMAIN); ?>
+                                        <span class="required">*</span></label>
+                                    <input type="text" class="form-control" name="apply_location" required
+                                        value="<?php echo esc_attr($user['address'] ?? ''); ?>"
+                                        data-label="<?php _e('Current Location (City/Province)', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for=""><?php _e('Email', TEXTDOMAIN); ?></label>
-                            <input type="text" class="form-control" name="user_email"
-                                value="<?php echo esc_attr($user['email'] ?? ''); ?>" />
-                        </div>
-                        <div class="form-group">
-                            <label for=""><?php _e('Phone', TEXTDOMAIN); ?></label>
-                            <input type="text" class="form-control" name="user_phone_number"
-                                value="<?php echo esc_attr($user['phone'] ?? ''); ?>" />
-                        </div>
-                        <div class="form-group">
-                            <label for=""><?php _e('Date of birth', TEXTDOMAIN); ?></label>
-                            <input type="date" class="form-control" name="user_date_of_birth" value="" />
-                        </div>
-                        <div class="form-group">
-                            <label for=""><?php _e('Address', TEXTDOMAIN); ?></label>
-                            <input type="text" class="form-control" name="user_address"
-                                value="<?php echo esc_attr($user['address'] ?? ''); ?>" />
-                        </div>
-
-
-                        <!-- <input type="text" name="fullname" placeholder="Họ và tên" required>
-                        <input type="email" name="email" placeholder="Email" required>
-                        <input type="text" name="phone" placeholder="Số điện thoại" required> -->
                         <div class="d-flex justify-content-end">
-                            <button type="button" class="btn btn-success btn-next">
+                            <button type="button" class="btn btn-success btn-move-step" data-type="btn-next">
                                 <?php _e('Next', TEXTDOMAIN); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </button>
                         </div>
                     </div>
-
                     <!-- STEP 2 -->
                     <div class="form-step" data-step="2">
-                        <h3>Bước 2: Kinh nghiệm</h3>
-
-                        <textarea name="experience" placeholder="Mô tả kinh nghiệm" required></textarea>
-
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"><?php _e('Do you have experience in this type of job?', TEXTDOMAIN); ?>
+                                        <span class="required">*</span></label>
+                                    <select class="form-select" name="apply_experience_level" required
+                                        data-label="<?php _e('Do you have experience in this type of job?', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                        <option value="">Select</option>
+                                        <option>No experience</option>
+                                        <option>Less than 1 year</option>
+                                        <option>1 - 3 years</option>
+                                        <option>More than 3 years</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('Resume (CV)', TEXTDOMAIN); ?></label>
+                                    <input type="file" class="form-control" name="apply_resume"
+                                        data-label="<?php _e('Resume (CV)', TEXTDOMAIN); ?>">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('Most Recent Job', TEXTDOMAIN); ?></label>
+                                    <input type="text" class="form-control" name="apply_recent_job"
+                                        data-label="<?php _e('Most Recent Job', TEXTDOMAIN); ?>">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"><?php _e('Do you have any license?', TEXTDOMAIN); ?></label>
+                                    <input type="text" class="form-control" name="apply_license"
+                                        placeholder="Licence 1, Licence 2,.."
+                                        data-label="<?php _e('Do you have any license?', TEXTDOMAIN); ?>">
+                                </div>
+                            </div>
+                        </div>
                         <div class="d-flex justify-content-end">
-                            <button type="button" class="btn btn-prev me-2">
+                            <button type="button" class="btn btn-danger btn-move-step me-2" data-type="btn-prev">
                                 <i class="fa-solid fa-arrow-left-long"></i>
                                 <?php _e('Back', TEXTDOMAIN); ?>
                             </button>
-                            <button type="button" class="btn btn-success btn-next">
+                            <button type="button" class="btn btn-success btn-move-step" data-type="btn-next">
                                 <?php _e('Next', TEXTDOMAIN); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </button>
                         </div>
                     </div>
-
                     <!-- STEP 3 -->
                     <div class="form-step" data-step="3">
-                        <h3>Bước 3: Sức khỏe</h3>
-
-                        <select name="health" required>
-                            <option value="">Chọn tình trạng sức khỏe</option>
-                            <option value="good">Tốt</option>
-                            <option value="normal">Bình thường</option>
-                            <option value="weak">Yếu</option>
-                        </select>
-                        <div class="d-flex justify-content-end">
-                            <button type="button" class="btn btn-prev me-2">
-                                <i class="fa-solid fa-arrow-left-long"></i>
-                                <?php _e('Back', TEXTDOMAIN); ?>
-                            </button>
-                            <button type="button" class="btn btn-success btn-next">
-                                <?php _e('Next', TEXTDOMAIN); ?>
-                                <i class="fa-solid fa-arrow-right-long"></i>
-                            </button>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"><?php _e('Are you physically fit for this job?', TEXTDOMAIN); ?>
+                                        <span class="required">*</span></label>
+                                    <select class="form-select" name="apply_physical_fitness" required
+                                        data-label="<?php _e('Are you physically fit for this job?', TEXTDOMAIN); ?> <span class='required'>*</span>">
+                                        <option value="">Select</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label"><?php _e('When can you start working?', TEXTDOMAIN); ?>
+                                        <span class="required">*</span></label>
+                                    <select class="form-select" name="apply_start_date"
+                                        data-label="<?php _e('When can you start working?', TEXTDOMAIN); ?> <span class='required'>*</span>"
+                                        required>
+                                        <option value="">Select</option>
+                                        <option>Immediately</option>
+                                        <option>Within 1 week</option>
+                                        <option>Within 1 month</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"><?php _e('Can you work in shifts?', TEXTDOMAIN); ?></label>
+                                    <select class="form-select" name="apply_shift_work"
+                                        data-label="<?php _e('Can you work in shifts?', TEXTDOMAIN); ?>">
+                                        <option value="">Select</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"><?php _e('Are you willing to work overtime?', TEXTDOMAIN); ?></label>
+                                    <select class="form-select" name="apply_overtime"
+                                        data-label="<?php echo _e('Are you willing to work overtime?', TEXTDOMAIN); ?>">
+                                        <option value="">Select</option>
+                                        <option>Yes</option>
+                                        <option>No</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
-
+                        <div class="d-flex justify-content-end">
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-danger btn-move-step me-2" data-type="btn-prev">
+                                    <i class="fa-solid fa-arrow-left-long"></i>
+                                    <?php _e('Back', TEXTDOMAIN); ?>
+                                </button>
+                                <button type="button" class="btn btn-success btn-move-step" data-type="btn-next">
+                                    <?php _e('Next', TEXTDOMAIN); ?>
+                                    <i class="fa-solid fa-arrow-right-long"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-
                     <!-- STEP 4 -->
                     <div class="form-step" data-step="4">
-                        <h3>Bước 4: Xác nhận</h3>
-
-                        <div class="review-box"></div>
-
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="row review-box"></div>
+                            </div>
+                            <div class="privacy bg-dark text-white p-5 mb-4 rounded">
+                                <p>
+                                    Agri Labour Australia collects and stores the information you are providing here for
+                                    the purpose of finding you suitable employment and is collected in accordance with
+                                    our privacy policy.
+                                </p>
+                                <p>
+                                    By submitting this application, you warrant that all information provided by you is
+                                    true and correct. You agree that providing false or misleading information is
+                                    sufficient grounds for the immediate termination of your employment or the
+                                    withdrawal of any offer of employment made to you.
+                                </p>
+                                <p>
+                                    Once you submit your application it will be assessed by one of our consultants. If
+                                    you are shortlisted for a role, a consultant will call you. If you are unsuccessful
+                                    in your application, you will be advised by email.
+                                </p>
+                                <p>
+                                    Successful teams keep each other informed; join the Agri Labour community for
+                                    important updates on our farm projects all around Australia, share your photos,
+                                    leave a review of your experience and stay informed of new jobs before they are
+                                    advertised anywhere else. Join today by following the link:
+                                    <a href="www.facebook.com/AgrilabourAus">www.facebook.com/AgrilabourAus</a>
+                                </p>
+                                <div class="form-group">
+                                    <input class="form-check-input w-auto h-auto p-3 mt-1" type="checkbox"
+                                        name="apply_confirm_information" required>
+                                    <label class="form-check-label">
+                                        I have read and accept the Terms & Conditions
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                         <div class="d-flex justify-content-end">
-                            <button type="button" class="btn btn-prev me-2">
+                            <button type="button" class="btn btn-danger btn-move-step me-2" data-type="btn-prev">
                                 <i class="fa-solid fa-arrow-left-long"></i>
                                 <?php _e('Back', TEXTDOMAIN); ?>
                             </button>
                             <button type="button" class="btn btn-success btn-submit">
-                                <i class="fa-regular fa-floppy-disk"></i>
                                 <?php _e('Submit', TEXTDOMAIN); ?>
+                                <i class="fa-regular fa-floppy-disk"></i>
                             </button>
                         </div>
                     </div>
-
                 </form>
             </div>
         </div>
     </section>
 </div>
+<?php
+wp_enqueue_script('def-apply-job', DEF_SCRIPTS . '/pages/apply-job.js', array(), DEF_VERSION, true); ?>
 <script>
-    jQuery(document).ready(function ($) {
-
-        const totalSteps = 4;
-        let currentStep = 1;
-
-        /* ===============================
-           STEP CONTROL
-        =============================== */
-
-        function showStep(step) {
-            if (step < 1 || step > totalSteps) return;
-
-            $('.form-step').removeClass('active');
-            $('.form-step[data-step="' + step + '"]').addClass('active');
-
-            currentStep = step;
-            $('.progress').css('width', (step / totalSteps) * 100 + '%');
-
-            localStorage.setItem('apply_step', step);
-
-            if (step === 4) {
-                renderReview();
-            }
-        }
-
-        /* ===============================
-           VALIDATE
-        =============================== */
-
-        function validateStep(step) {
-            let isValid = true;
-            return true;
-            const box = $('.form-step[data-step="' + step + '"]');
-
-            box.find('[required]').each(function () {
-                const val = $(this).val().trim();
-
-                if (val === '') {
-                    $(this).addClass('error');
-                    isValid = false;
-                } else {
-                    $(this).removeClass('error');
-                }
-            });
-
-            if (step === 1) {
-                const email = $('input[name="email"]').val();
-                const phone = $('input[name="phone"]').val();
-
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                const phoneRegex = /^[0-9]{9,11}$/;
-
-                if (!emailRegex.test(email)) {
-                    alert('Email không hợp lệ');
-                    isValid = false;
-                }
-
-                if (!phoneRegex.test(phone)) {
-                    alert('Số điện thoại không hợp lệ');
-                    isValid = false;
-                }
-            }
-
-            return isValid;
-        }
-
-        /* ===============================
-           LOCAL STORAGE SAVE
-        =============================== */
-
-        function saveForm() {
-            const data = $('#recruitmentForm').serializeArray();
-            localStorage.setItem('apply_form', JSON.stringify(data));
-        }
-
-        function loadForm() {
-            const savedData = localStorage.getItem('apply_form');
-            const savedStep = localStorage.getItem('apply_step');
-
-            if (savedData) {
-                const data = JSON.parse(savedData);
-                data.forEach(function (item) {
-                    $('[name="' + item.name + '"]').val(item.value);
-                });
-            }
-
-            if (savedStep) {
-                currentStep = parseInt(savedStep);
-            }
-
-            showStep(currentStep);
-
-            // Sau khi restore xong mới show form
-            setTimeout(function () {
-                $('.form-loading').fadeOut(150);
-                $('#recruitmentForm').removeClass('form-hidden');
-            }, 150);
-        }
-
-        /* ===============================
-           REVIEW STEP
-        =============================== */
-
-        function renderReview() {
-            let html = '';
-            $('#recruitmentForm').serializeArray().forEach(function (item) {
-                if (item.name !== 'job_id') {
-                    html += '<p><strong>' + item.name + ':</strong> ' + item.value + '</p>';
-                }
-            });
-            $('.review-box').html(html);
-        }
-
-        /* ===============================
-           EVENTS
-        =============================== */
-
-        loadForm();
-
-        $('#recruitmentForm').on('input change', 'input, textarea, select', function () {
-            saveForm();
-        });
-
-        $('.btn-next').on('click', function () {
-            if (!validateStep(currentStep)) return;
-            showStep(currentStep + 1);
-        });
-
-        $('.btn-prev').on('click', function () {
-            showStep(currentStep - 1);
-        });
-
-        $('#recruitmentForm').on('submit', function (e) {
-            e.preventDefault();
-
-            if (!validateStep(currentStep)) return;
-
-            const $btn = $('.btn-submit');
-            $btn.addClass('loading').text('Đang gửi...');
-
-            setTimeout(function () {
-                alert('Ứng tuyển thành công!');
-
-                localStorage.removeItem('apply_form');
-                localStorage.removeItem('apply_step');
-
-                $('#recruitmentForm')[0].reset();
-                showStep(1);
-
-                $btn.removeClass('loading').text('Xác nhận ứng tuyển');
-
-            }, 1000);
-        });
-
+    $(document).ready(function () {
+        apply.init('<?php echo $job_detail?->employer_id ?? 0; ?>', '<?php echo $user['ID'] ?? 0; ?>', '<?php echo $job_id; ?>');
     });
 </script>
-
 <?php get_footer(); ?>

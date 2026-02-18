@@ -4,6 +4,7 @@
  */
 require_page_access('employer', ['employer', 'administrator']);
 
+
 ?>
 <?php get_header(); ?>
 <section class="section-wrapper p-0">

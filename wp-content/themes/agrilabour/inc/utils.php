@@ -375,6 +375,7 @@ if (!function_exists('get_job_detail')) {
         }
 
         $post = get_post($post_id);
+
         if (!$post) {
             return null;
         }
@@ -393,6 +394,7 @@ if (!function_exists('get_job_detail')) {
 
         return (object) [
             'id' => $post_id,
+            'employer_id' => $post->post_author,
             'post_title' => get_the_title($post_id),
             'content' => apply_filters('the_content', $post->post_content),
             'job_salary' => get_custom_field_by_post_id('job_salary', $post_id),
@@ -881,7 +883,87 @@ if (!function_exists('require_page_access')) {
         wp_redirect(home_url('/'));
         exit;
     }
+}
+if (!function_exists('create_apply_the_job')) {
+    add_action('wp_ajax_apply_the_job', 'create_apply_the_job');
+    add_action('wp_ajax_nopriv_apply_the_job', 'create_apply_the_job');
+    function create_apply_the_job()
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'apply_jobs';
 
+        $candidate_id = intval($_POST['candidate_id'] ?? 0);
+        $employer_id = intval($_POST['employer_id'] ?? 0);
+        $job_id = intval($_POST['job_id'] ?? 0);
+
+        if ($candidate_id === $employer_id) {
+            echo return_json_result(false, 'Application failed. You are the employer of this job.');
+            wp_die();
+        }
+
+        $inserted = $wpdb->insert(
+            $table_name,
+            [
+                'candidate_id' => $candidate_id,
+                'employer_id' => $employer_id,
+                'job_id' => $job_id,
+                'status' => 'pending',
+                'experience' => sanitize_text_field($_POST['apply_experience_level'] ?? ''),
+                'resume_url' => esc_url_raw($_POST['apply_resume'] ?? ''),
+                'most_recent_job' => sanitize_text_field($_POST['apply_recent_job'] ?? ''),
+                'has_license' => sanitize_text_field($_POST['apply_license'] ?? ''),
+                'physically_fit' => !empty($_POST['apply_physical_fitness']) ? 1 : 0,
+                'start_work_date' => sanitize_text_field($_POST['apply_start_date'] ?? ''),
+                'can_work_shifts' => !empty($_POST['apply_shift_work']) ? 1 : 0,
+                'willing_overtime' => !empty($_POST['apply_overtime']) ? 1 : 0,
+                'created_at' => current_time('mysql')
+            ],
+            [
+                '%d',
+                '%d',
+                '%d',
+                '%s',
+                '%s',
+                '%s',
+                '%s',
+                '%s',
+                '%d',
+                '%s',
+                '%d',
+                '%d',
+                '%s'
+            ]
+        );
+
+        if ($inserted === false) {
+            // Nếu bị duplicate (đã apply rồi)
+            if (strpos($wpdb->last_error, 'Duplicate entry') !== false) {
+                echo return_json_result(false, 'You have already applied for this job.');
+                wp_die();
+            }
+            echo return_json_result(false, $wpdb->last_error);
+            wp_die();
+        }
+        echo return_json_result(true, 'You have successfully applied for this position.');
+        wp_die();
+    }
 }
 
+if(!function_exists('get_employer_applications')){
+    function get_employer_applications($employer_id)
+    {
+        global $wpdb;
+    
+        $table_name = $wpdb->prefix . 'apply_jobs';
+    
+        return $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT * FROM $table_name 
+                 WHERE employer_id = %d
+                 ORDER BY created_at DESC",
+                $employer_id
+            )
+        );
+    }
+}
 ?>
