@@ -9,6 +9,8 @@ $employer_apply_list_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-em
 
 $candidate_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate.php');
 $candidate_profile_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate-profile.php', true, $candidate_page?->ID ?? 0);
+$candidate_apply_list_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate-list-apply.php', true, $candidate_page?->ID ?? 0);
+
 
 $is_employer = current_user_can('administrator') || current_user_can('employer');
 $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
@@ -39,7 +41,7 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
             </a>
         </li>
         <li class="nav-item">
-            <a href="<?php echo esc_url($profile_url); ?>" class="nav-link">
+            <a href="<?php echo esc_url($profile_url); ?>" class="nav-link <?= menu_active('/profile/') ?>">
                 <i class="fa-solid fa-user"></i>
                 <?php _e('My Profile', TEXTDOMAIN); ?>
             </a>
@@ -47,19 +49,19 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
         <?php
         if ($is_employer) { ?>
             <li class="nav-item">
-                <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="nav-link">
+                <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="nav-link <?= menu_active('/edit-job/') ?>">
                     <i class="fa-solid fa-chess-queen"></i>
                     <?php _e('Add New Job', TEXTDOMAIN); ?>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="<?php echo esc_url($employer_list_job_page?->url); ?>" class="nav-link">
+                <a href="<?php echo esc_url($employer_list_job_page?->url); ?>" class="nav-link <?= menu_active('/list-jobs/') ?>">
                     <i class="fa-solid fa-list-check"></i>
                     <?php _e('List of Jobs', TEXTDOMAIN); ?>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="<?php echo esc_url($employer_apply_list_page?->url); ?>" class="nav-link">
+                <a href="<?php echo esc_url($employer_apply_list_page?->url); ?>" class="nav-link <?= menu_active('/list-application/') ?>">
                     <i class="fa-solid fa-check-to-slot"></i>
                     <?php _e('List of Applicants', TEXTDOMAIN); ?>
                 </a>
@@ -67,9 +69,9 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
             <?php
         } else { ?>
             <li class="nav-item">
-                <a href="" class="nav-link">
+                <a href="<?php echo esc_url($candidate_apply_list_page?->url); ?>" class="nav-link <?= menu_active('/list-application/') ?>">
                     <i class="fa-solid fa-check-to-slot"></i>
-                    <?php _e('Applied Candidates List', TEXTDOMAIN); ?>
+                    <?php _e('List of Applied Jobs', TEXTDOMAIN); ?>
                 </a>
             </li>
             <?php

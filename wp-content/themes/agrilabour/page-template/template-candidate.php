@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template Name: Candidate
  */
@@ -78,4 +79,12 @@ require_page_access('candidate', 'candidate');
         </main>
     </div>
 </section>
+<script>
+    $(document).ready(function() {
+        var $items = $(".account-menu .nav-link");
+        if ($items.filter('.active').length === 0) {
+            $items.first().addClass('active');
+        }
+    })
+</script>
 <?php get_footer(); ?>

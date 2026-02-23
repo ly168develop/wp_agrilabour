@@ -344,13 +344,13 @@
                 throw new Error('Unsupported output format: ' + format);
         }
     };
-    Libs.showLoading = function(){
+    Libs.showLoading = function () {
         $(".loader.js-preloader").css("display", "flex");
     };
-    Libs.hideLoading = function(){
+    Libs.hideLoading = function () {
         $(".loader.js-preloader").css("display", "none");
     };
-    Libs.bindHideErrorOnInput = function(formSelector) {
+    Libs.bindHideErrorOnInput = function (formSelector) {
         $(formSelector).find('input, textarea, select')
             .on('input change', function () {
                 const value = $(this).val()?.trim();
@@ -361,6 +361,11 @@
     };
     Libs.showErrorText = function (ele, msg = 'Vui lòng nhập trường này.') {
         ele.siblings('.error').text(msg).slideDown(300);
+    };
+    Libs.reIndexTable = function (tableId) {
+        $(tableId + ' tbody tr').each(function (i) {
+            $(this).find('.col-index').text(i + 1);
+        });
     };
     return Libs;
 }))

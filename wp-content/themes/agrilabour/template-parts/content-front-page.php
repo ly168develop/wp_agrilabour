@@ -22,6 +22,7 @@ $featured_job_page = get_introduce_template_page(TEMPLATES_PAGE . '-job.php');
 $job_categories_page = get_introduce_template_page(TEMPLATES_PAGE . '-job-categories.php');
 
 $employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php');
+$employer_edit_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-edit-job.php', true, $employer_page?->ID ?? 0);
 
 $locations = get_location_list();
 ?>
@@ -36,7 +37,7 @@ $locations = get_location_list();
                     <source src="<?php echo esc_url($banner[0]['banner_video_url']); ?>" type="video/mp4">
                 </video>
                 <div class="banner__overlay"></div>
-                <?php
+            <?php
             } ?>
 
             <div class="banner__content">
@@ -63,7 +64,7 @@ $locations = get_location_list();
                                         <option value="<?php echo esc_attr($item->term_id); ?>">
                                             <?php echo esc_html($item->name); ?>
                                         </option>
-                                        <?php
+                                <?php
                                     }
                                 } ?>
                             </select>
@@ -78,7 +79,7 @@ $locations = get_location_list();
                                     foreach ($locations as $item) { ?>
                                         <option value="<?php echo esc_attr($item['id']); ?>"><?php echo esc_html($item['title']); ?>
                                         </option>
-                                        <?php
+                                <?php
                                     }
                                 } ?>
                             </select>
@@ -93,7 +94,7 @@ $locations = get_location_list();
                 </form>
             </div>
         </section>
-        <?php
+    <?php
     } ?>
     <section class="section-wrapper action">
         <div class="container">
@@ -113,14 +114,8 @@ $locations = get_location_list();
                                 </div>
                                 <div class="action__btns">
                                     <div class="action__btn action__left">
-                                        <a href="javascript: void(0);" class="btn btn-thirt">
-                                            <?php _e('Upload Your CV', TEXTDOMAIN); ?>
-                                            <i class="fa-solid fa-arrow-right-long"></i>
-                                        </a>
-                                    </div>
-                                    <div class="action__btn action__left">
                                         <a href="<?php echo esc_url($featured_job_page?->page_url); ?>"
-                                            class="btn btn-secondary">
+                                            class="btn btn-thirt">
                                             <?php _e('Browse Jobs', TEXTDOMAIN); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
@@ -140,16 +135,10 @@ $locations = get_location_list();
                             <div class="action__content">
                                 <div class="action__title">
                                     <h4 class="line-1">
-                                        <?php echo esc_html($recruitment_page->recruitment_left['recruitment_right_title'] ?? ''); ?>
+                                        <?php echo esc_html($recruitment_page->recruitment_right['recruitment_right_title'] ?? ''); ?>
                                     </h4>
                                 </div>
                                 <div class="action__btns">
-                                    <div class="action__btn action__left">
-                                        <a href="<?php echo esc_url($employer_page?->url); ?>" class="btn btn-thirt">
-                                            <?php _e('Post a Job', TEXTDOMAIN); ?>
-                                            <i class="fa-solid fa-arrow-right-long"></i>
-                                        </a>
-                                    </div>
                                     <div class="action__btn action__left">
                                         <a href="javascript: void(0);" class="btn btn-secondary">
                                             <?php _e('Find Candidates', TEXTDOMAIN); ?>
@@ -181,19 +170,23 @@ $locations = get_location_list();
                     <div class="swiper-wrapper job-categories__list">
                         <?php
                         if (!empty($job_cat) && is_array($job_cat)) {
-                            foreach ($job_cat as $item) { ?>
+                            foreach ($job_cat as $item) {
+                                $thumb_job_cat = get_custom_field_by_taxonomy('thumbnail', 'job_category', $item->term_id);
+                                $thumb_job_cat_url = $thumb_job_cat['sizes']['medium'] ?? ''; ?>
                                 <div class="swiper-slide" data-aos="fade-up" data-aos-delay="100">
                                     <a href="<?php echo get_term_url_by_id($item->term_id, $taxonomy = 'job_category'); ?>"
                                         class="job-category">
                                         <div class="job-category__icon">
-                                            <i class="fa-solid fa-code"></i>
+                                            <?php if ($thumb_job_cat_url): ?>
+                                                <img src="<?php echo esc_url($thumb_job_cat_url); ?>" alt="">
+                                            <?php endif ?>
                                         </div>
                                         <h3 class="job-category__title line-1"><?php echo esc_html($item->name); ?></h3>
                                         <span class="job-category__count line-1"><?php echo esc_html($item->count); ?>
                                             <?php _e('Jobs', TEXTDOMAIN); ?></span>
                                     </a>
                                 </div>
-                                <?php
+                        <?php
                             }
                         } ?>
                     </div>
@@ -222,7 +215,7 @@ $locations = get_location_list();
                             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
                                 <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-job', ['item' => $item, 'key' => $key]); ?>
                             </div>
-                            <?php
+                    <?php
                         }
                     } ?>
                 </div>
@@ -267,7 +260,7 @@ $locations = get_location_list();
                                     </div>
                                 </div>
                             </div>
-                            <?php
+                    <?php
                         }
                     } ?>
                 </div>
@@ -302,15 +295,15 @@ $locations = get_location_list();
                             <?php _e('Find a Job', TEXTDOMAIN); ?>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
-                        <?php
+                    <?php
                     } else { ?>
                         <div class="employer-cta__actions">
-                            <a href="#" class="btn btn-secondary">
+                            <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="btn btn-secondary">
                                 <?php _e('Post a Job', TEXTDOMAIN); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
                         </div>
-                        <?php
+                <?php
                     }
                 } ?>
             </div>
@@ -336,7 +329,7 @@ $locations = get_location_list();
                                         $testimonial_thumbnail = $item['testimonial_thumbnail']['sizes']['thumbnail'];
                                     }
 
-                                    ?>
+                            ?>
                                     <div class="swiper-slide">
                                         <div class="testimonial__left">
                                             <div class="testimonial__content">
@@ -362,7 +355,7 @@ $locations = get_location_list();
                                             </div>
                                         </div>
                                     </div>
-                                    <?php
+                            <?php
                                 }
                             } ?>
                         </div>
@@ -412,7 +405,7 @@ $locations = get_location_list();
                                         alt="Brand <?php echo esc_attr($key + 1); ?>">
                                 </a>
                             </div>
-                            <?php
+                    <?php
                         }
                     } ?>
                 </div>
@@ -448,7 +441,7 @@ $locations = get_location_list();
                         <div class="col-lg-3 col-md-6 col-sm-12">
                             <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-news', ['item' => $item, 'key' => $key]); ?>
                         </div>
-                        <?php
+                <?php
                     }
                 } ?>
             </div>

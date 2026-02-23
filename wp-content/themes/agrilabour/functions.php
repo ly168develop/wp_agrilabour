@@ -173,14 +173,6 @@ if (!function_exists('init_theme')) {
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
 		]);
-		// create_custom_taxonomy([
-		// 	'taxonomy' => 'job_location',
-		// 	'taxonomy_name' => 'Location',
-		// 	'taxonomy_singular_name' => 'Location',
-		// 	'taxonomy_slug' => 'job-location',
-		// 	'post_type' => CPT_PAGE['JOB'],
-		// 	'is_hierarchical' => true,
-		// ]);
 		// Location
 		create_custom_post_type(array(
 			'post_type' => CPT_PAGE['LOCATION'],

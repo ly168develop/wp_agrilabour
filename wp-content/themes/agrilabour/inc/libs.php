@@ -1179,10 +1179,8 @@ if (!function_exists('format_date')) {
 
         if (preg_match('/^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}$/', $normalized)) {
             $dt = DateTime::createFromFormat('Y-m-d H:i:s', $normalized);
-
         } elseif (preg_match('/^\d{4}-\d{2}-\d{2}$/', $normalized)) {
             $dt = DateTime::createFromFormat('Y-m-d', $normalized);
-
         } elseif (preg_match('/^\d{2}-\d{2}-\d{4}$/', $normalized)) {
 
             // ưu tiên m-d-Y vì dữ liệu bạn đang là MM/DD/YYYY
@@ -1191,10 +1189,8 @@ if (!function_exists('format_date')) {
             if (!$dt) {
                 $dt = DateTime::createFromFormat('d-m-Y', $normalized);
             }
-
         } elseif (preg_match('/^\d{2}-\d{2}-\d{2}$/', $normalized)) {
             $dt = DateTime::createFromFormat('d-m-y', $normalized);
-
         } else {
             return '';
         }
@@ -1205,7 +1201,6 @@ if (!function_exists('format_date')) {
 
         return $dt->format($format);
     }
-
 }
 
 if (!function_exists('get_taxonomies_of_cpt')) {
@@ -1404,8 +1399,8 @@ if (!function_exists('format_phone')) {
 
         $display = trim(
             substr($display_digits, 0, 4) . ' ' .
-            substr($display_digits, 4, 3) . ' ' .
-            substr($display_digits, 7)
+                substr($display_digits, 4, 3) . ' ' .
+                substr($display_digits, 7)
         );
 
         $tel = 'tel:+' . $digits;
@@ -1423,7 +1418,6 @@ if (!function_exists('format_phone')) {
 
         return $display;
     }
-
 }
 
 /**
@@ -1983,4 +1977,72 @@ if (!function_exists('pll_map_post_ids')) {
     }
 }
 
-?>
+if (!function_exists('update_acf_if_exists')) {
+    function update_acf_if_exists($field, $post_key, $object_id, $sanitize_callback = 'sanitize_text_field')
+    {
+
+        if (isset($_POST[$post_key]) && $_POST[$post_key] !== '') {
+
+            $value = $_POST[$post_key];
+
+            if (is_callable($sanitize_callback)) {
+                $value = call_user_func($sanitize_callback, $value);
+            }
+
+            update_field($field, $value, $object_id);
+        }
+    }
+}
+
+/**
+ * Upload file và lưu vào ACF user field
+ *
+ * @param string $file_input_name  Name của input file (ví dụ: user_cv_file)
+ * @param int    $user_id          ID user
+ * @param string $acf_field_name   Tên field ACF
+ * @return int|false               Attachment ID hoặc false nếu lỗi
+ */
+function upload_user_file_to_acf($file_input_name, $user_id, $acf_field_name)
+{
+    if (empty($_FILES[$file_input_name]['name'])) {
+        return false;
+    }
+
+    if (!function_exists('wp_handle_upload')) {
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+    }
+
+    $uploadedfile = $_FILES[$file_input_name];
+
+    $upload_overrides = [
+        'test_form' => false
+    ];
+
+    $movefile = wp_handle_upload($uploadedfile, $upload_overrides);
+
+    if (!$movefile || isset($movefile['error'])) {
+        return false;
+    }
+
+    // Tạo attachment
+    $attachment = [
+        'post_mime_type' => $movefile['type'],
+        'post_title'     => sanitize_file_name($uploadedfile['name']),
+        'post_content'   => '',
+        'post_status'    => 'inherit'
+    ];
+
+    $attach_id = wp_insert_attachment($attachment, $movefile['file']);
+
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+
+    wp_update_attachment_metadata(
+        $attach_id,
+        wp_generate_attachment_metadata($attach_id, $movefile['file'])
+    );
+
+    // Lưu vào ACF user field
+    update_field($acf_field_name, $attach_id, 'user_' . $user_id);
+
+    return $attach_id;
+}

@@ -69,21 +69,29 @@
 
             });
         },
-        showErrorMessage: function (message) {
+        showErrorMessage: function (message, redirectUrl = null) {
             Swal.fire({
                 icon: 'error',
                 title: 'Oops...',
                 text: message,
                 confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed && redirectUrl) {
+                    window.location.href = redirectUrl;
+                }
             });
             return;
         },
-        showSuccessMessage: function (message) {
+        showSuccessMessage: function (message, redirectUrl = null) {
             Swal.fire({
                 icon: 'success',
                 title: 'Success',
                 text: message,
                 confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed && redirectUrl) {
+                    window.location.href = redirectUrl;
+                }
             });
             return;
         }

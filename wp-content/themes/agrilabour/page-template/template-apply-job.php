@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template Name: Apply Jobs
  */
@@ -93,7 +94,7 @@ $user = get_current_user_information();
                                 <div class="form-group">
                                     <label class="form-label"><?php _e('Date of Birth', TEXTDOMAIN); ?> <span
                                             class="required">*</span></label>
-                                    <input type="date" class="form-control" name="apply_date_of_birth" required
+                                    <input type="date" class="form-control" value="<?php echo esc_attr(format_date($user['birth'] ?? '', 'Y-m-d')); ?>" name="apply_date_of_birth" required
                                         data-label="<?php _e('Date of Birth', TEXTDOMAIN); ?> <span class='required'>*</span>">
                                 </div>
                             </div>
@@ -104,9 +105,9 @@ $user = get_current_user_information();
                                     <select class="form-select" name="gender" required
                                         data-label="<?php _e('Gender', TEXTDOMAIN); ?> <span class='required'>*</span>">
                                         <option value="">Select gender</option>
-                                        <option>Male</option>
-                                        <option>Female</option>
-                                        <option>Other</option>
+                                        <option <?= $user['gender'] == 'male' ? 'selected' : '' ?>>Male</option>
+                                        <option <?= $user['gender'] == 'female' ? 'selected' : '' ?>>Female</option>
+                                        <option <?= $user['gender'] == 'other' ? 'selected' : '' ?>>Other</option>
                                     </select>
                                 </div>
                             </div>
@@ -144,13 +145,6 @@ $user = get_current_user_information();
                                         <option>1 - 3 years</option>
                                         <option>More than 3 years</option>
                                     </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <div class="form-group">
-                                    <label class="form-label"><?php _e('Resume (CV)', TEXTDOMAIN); ?></label>
-                                    <input type="file" class="form-control" name="apply_resume"
-                                        data-label="<?php _e('Resume (CV)', TEXTDOMAIN); ?>">
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -307,7 +301,7 @@ $user = get_current_user_information();
 <?php
 wp_enqueue_script('def-apply-job', DEF_SCRIPTS . '/pages/apply-job.js', array(), DEF_VERSION, true); ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         apply.init('<?php echo $job_detail?->employer_id ?? 0; ?>', '<?php echo $user['ID'] ?? 0; ?>', '<?php echo $job_id; ?>');
     });
 </script>

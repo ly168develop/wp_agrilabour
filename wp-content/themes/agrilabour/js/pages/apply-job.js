@@ -124,7 +124,6 @@
                     </div>
                 `;
             });
-
             $('.review-box').html(html);
         },
         clearData: function () {

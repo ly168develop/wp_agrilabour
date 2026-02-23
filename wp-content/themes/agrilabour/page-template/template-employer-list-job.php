@@ -63,7 +63,7 @@ $edit_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-edit
                                                             <?= esc_html($job['application_end_date']) ?>
                                                         </td>
                                                         <td>
-                                                            <?= esc_html($job['job_status']) ?>
+                                                            <?= esc_html(ucfirst($job['job_status'])) ?>
                                                         </td>
                                                         <td>
                                                             <a href="<?= esc_url($job['url']) ?>" class="btn btn-success px-4 py-3">

@@ -311,7 +311,6 @@ if (!function_exists('get_job_list')) {
 
         return implode(', ', array_map('get_the_title', $ids));
     }
-
 }
 
 if (!function_exists('get_job_list_current_user')) {
@@ -363,6 +362,38 @@ if (!function_exists('get_job_list_current_user')) {
                 'total_pages' => (int) $query->max_num_pages,
             ],
         ];
+    }
+}
+
+if (!function_exists('get_total_job')) {
+    function get_total_job($user_id = 0)
+    {
+        $post_type = CPT_PAGE['JOB'] ?? 'post';
+        if (!empty($user_id)) {
+            return (int) count_user_posts($user_id, $post_type, true);
+        }
+        $counts = wp_count_posts($post_type);
+        if (!$counts) {
+            return 0;
+        }
+        return (int) array_sum((array) $counts);
+    }
+}
+
+if (!function_exists('get_total_apply_jobs')) {
+    function get_total_apply_jobs($employer_id = 0)
+    {
+        global $wpdb;
+        $table = $wpdb->prefix . 'apply_jobs';
+        if (!empty($employer_id)) {
+            $sql = $wpdb->prepare(
+                "SELECT COUNT(*) FROM {$table} WHERE employer_id = %d",
+                $employer_id
+            );
+        } else {
+            $sql = "SELECT COUNT(*) FROM {$table}";
+        }
+        return (int) $wpdb->get_var($sql);
     }
 }
 
@@ -750,8 +781,6 @@ if (!function_exists('update_infor_user')) {
         }
 
         $user_display_name = sanitize_text_field($_POST['user_display_name'] ?? '');
-        $user_phone_number = sanitize_text_field($_POST['user_phone_number'] ?? '');
-        $user_address = sanitize_text_field($_POST['user_address'] ?? '');
         $user_description = wp_kses_post($_POST['user_description'] ?? '');
 
         $user = get_current_user_information();
@@ -759,25 +788,17 @@ if (!function_exists('update_infor_user')) {
             $company = get_company_infor();
             $company_name = sanitize_text_field($_POST['employeer_company'] ?? '');
             $company_desc = sanitize_textarea_field($_POST['employeer_company_description'] ?? '');
+            $company_url = sanitize_textarea_field($_POST['employeer_company_url'] ?? '');
 
             if (empty($company)) {
                 wp_insert_post([
                     'post_type' => CPT_PAGE['COMPANY'],
                     'post_title' => $company_name,
                     'post_content' => $company_desc,
+                    'post_excerpt' => $company_url,
                     'post_status' => 'publish',
                     'post_author' => $current_user_id,
                 ]);
-
-                wp_update_user([
-                    'ID' => $current_user_id,
-                    'display_name' => $user_display_name,
-                    'description' => $user_description,
-                ]);
-
-                WP_Flash_Message::set('Company is created successfully.', 'success');
-                wp_safe_redirect(wp_get_referer());
-                exit;
             }
 
             if (!(int) $company->author !== $current_user_id) {
@@ -786,13 +807,22 @@ if (!function_exists('update_infor_user')) {
                     'post_title' => $company_name,
                     'post_name' => sanitize_title($company_name),
                     'post_content' => $company_desc,
+                    'post_excerpt' => $company_url,
                 ]);
             }
+        } else {
+            upload_user_file_to_acf(
+                'user_cv_file',
+                $current_user_id,
+                'cv_file'
+            );
         }
 
         // ACF
-        update_field('phone_number', $user_phone_number, 'user_' . $current_user_id);
-        update_field('address', $user_address, 'user_' . $current_user_id);
+        update_acf_if_exists('phone_number', 'user_phone_number', 'user_' . $current_user_id);
+        update_acf_if_exists('address', 'user_address', 'user_' . $current_user_id);
+        update_acf_if_exists('date_of_birth', 'user_birth', 'user_' . $current_user_id);
+        update_acf_if_exists('gender', 'user_gender', 'user_' . $current_user_id);
 
         wp_update_user([
             'ID' => $current_user_id,
@@ -832,6 +862,8 @@ if (!function_exists('get_current_user_information')) {
             'is_employer' => current_user_can('administrator') || current_user_can('employer'),
             'phone' => get_custom_field_by_post_id('phone_number', 'user_' . $user_id) ?? '',
             'address' => get_custom_field_by_post_id('address', 'user_' . $user_id) ?? '',
+            'birth' => get_custom_field_by_post_id('date_of_birth', 'user_' . $user_id) ?? '',
+            'gender' => get_custom_field_by_post_id('gender', 'user_' . $user_id) ?? '',
             'company' => get_company_infor() ?? '',
         ];
     }
@@ -884,9 +916,9 @@ if (!function_exists('require_page_access')) {
         exit;
     }
 }
+
 if (!function_exists('create_apply_the_job')) {
     add_action('wp_ajax_apply_the_job', 'create_apply_the_job');
-    add_action('wp_ajax_nopriv_apply_the_job', 'create_apply_the_job');
     function create_apply_the_job()
     {
         global $wpdb;
@@ -907,7 +939,7 @@ if (!function_exists('create_apply_the_job')) {
                 'candidate_id' => $candidate_id,
                 'employer_id' => $employer_id,
                 'job_id' => $job_id,
-                'status' => 'pending',
+                'status' => 'applied',
                 'experience' => sanitize_text_field($_POST['apply_experience_level'] ?? ''),
                 'resume_url' => esc_url_raw($_POST['apply_resume'] ?? ''),
                 'most_recent_job' => sanitize_text_field($_POST['apply_recent_job'] ?? ''),
@@ -949,21 +981,179 @@ if (!function_exists('create_apply_the_job')) {
     }
 }
 
-if(!function_exists('get_employer_applications')){
-    function get_employer_applications($employer_id)
+if (!function_exists('get_applications')) {
+    function get_applications($user_id, $type = 'employer', $id = 0)
     {
         global $wpdb;
-    
         $table_name = $wpdb->prefix . 'apply_jobs';
-    
-        return $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM $table_name 
-                 WHERE employer_id = %d
-                 ORDER BY created_at DESC",
-                $employer_id
-            )
+        $where = '';
+        $params = [];
+        if ($type === 'candidate') {
+            $where = 'candidate_id = %d';
+            $params[] = $user_id;
+        } else {
+            $where = 'employer_id = %d';
+            $params[] = $user_id;
+        }
+        if (!empty($id)) {
+            $where .= ' AND id = %d';
+            $params[] = $id;
+        }
+        $sql = "SELECT * FROM $table_name WHERE $where ORDER BY created_at DESC";
+        $results = $wpdb->get_results(
+            $wpdb->prepare($sql, ...$params)
         );
+        if (!$results) {
+            return [];
+        }
+        foreach ($results as &$row) {
+            $row->job_title = get_the_title($row->job_id ?? 0);
+            $candidate = get_userdata($row->candidate_id ?? 0);
+            $row->candidate_name  = ($candidate && $candidate->display_name) ? $candidate->display_name : '';
+            $row->candidate_email = ($candidate && $candidate->user_email) ? $candidate->user_email : '';
+            $row->candidate_phone = get_custom_field_by_post_id('phone_number', 'user_' . $row->candidate_id);
+            $row->candidate_address = get_custom_field_by_post_id('address', 'user_' . $row->candidate_id);
+            $row->candidate_birth = get_custom_field_by_post_id('date_of_birth', 'user_' . $row->candidate_id);
+            $row->cv_file = get_custom_field_by_post_id('cv_file', 'user_' . $row->candidate_id);
+            $employer = get_userdata($row->employer_id ?? 0);
+            $row->employer_name  = ($employer && $employer->display_name) ? $employer->display_name : '';
+            $row->employer_email = ($employer && $employer->user_email) ? $employer->user_email : '';
+            $row->employer_phone = get_custom_field_by_post_id('phone_number', 'user_' . $row->employer_id);
+            $row->employer_address = get_custom_field_by_post_id('address', 'user_' . $row->employer_id);
+            $row->company = get_company_infor($row->employer_id ?? 0);
+        }
+        return $results;
     }
 }
-?>
+
+if (!function_exists('handle_delete_application')) {
+    add_action('wp_ajax_delete_the_application', 'handle_delete_application');
+    function handle_delete_application()
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'apply_jobs';
+
+        if (!is_user_logged_in()) {
+            echo return_json_result(false, 'You have to login first.');
+            wp_die();
+        }
+
+        $inp_application_id = intval($_POST['id'] ?? 0);
+        if ($inp_application_id <= 0) {
+            echo return_json_result(false, 'Invalid application id.');
+            wp_die();
+        }
+
+        $user = get_userdata(get_current_user_id());
+        if (!$user) {
+            echo return_json_result(false, 'User not found.');
+            wp_die();
+        }
+
+        $roles = (array) $user->roles;
+
+        $where_sql = '';
+        if (in_array('candidate', $roles, true)) {
+            $where_sql = 'candidate_id = %d';
+        } elseif (in_array('administrator', $roles, true)) {
+            $where_sql = 'employer_id = %d';
+        } elseif (in_array('employer', $roles, true)) {
+            $where_sql = 'employer_id = %d';
+        } else {
+            echo return_json_result(false, 'Permission denied.');
+            wp_die();
+        }
+
+        $deleted = $wpdb->query(
+            $wpdb->prepare(
+                "DELETE FROM {$table_name}
+             WHERE id = %d AND {$where_sql}
+             LIMIT 1",
+                $inp_application_id,
+                get_current_user_id()
+            )
+        );
+
+        if (!$deleted) {
+            echo return_json_result(false, 'Delete failed or permission denied.');
+            wp_die();
+        }
+        echo return_json_result(true, 'Deleted successfully.');
+        wp_die();
+    }
+}
+
+if (!function_exists('handle_update_status_application')) {
+    add_action('wp_ajax_update_status_application', 'handle_update_status_application');
+    function handle_update_status_application()
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'apply_jobs';
+
+        if (!is_user_logged_in()) {
+            echo return_json_result(false, 'You have to login first.');
+            wp_die();
+        }
+
+        $inp_application_id = intval($_POST['id'] ?? 0);
+        if ($inp_application_id <= 0) {
+            echo return_json_result(false, 'Invalid application id.');
+            wp_die();
+        }
+
+        // ===== Validate status =====
+        $status = sanitize_text_field($_POST['status'] ?? '');
+
+        if (!in_array($status, APP_STATUS, true)) {
+            echo return_json_result(false, 'Invalid application status.');
+            wp_die();
+        }
+
+        // ===== Check user =====
+        $user_id = get_current_user_id();
+        $user = get_userdata($user_id);
+
+        if (!$user) {
+            echo return_json_result(false, 'User not found.');
+            wp_die();
+        }
+
+        $roles = (array) $user->roles;
+
+        // ===== Permission condition =====
+        $where_sql = '';
+        if (in_array('candidate', $roles, true)) {
+            $where_sql = 'candidate_id = %d';
+        } elseif (in_array('administrator', $roles, true) || in_array('employer', $roles, true)) {
+            $where_sql = 'employer_id = %d';
+        } else {
+            echo return_json_result(false, 'Permission denied.');
+            wp_die();
+        }
+
+        // ===== Update status =====
+        $updated = $wpdb->query(
+            $wpdb->prepare(
+                "UPDATE {$table_name}
+             SET status = %s
+             WHERE id = %d AND {$where_sql}
+             LIMIT 1",
+                $status,
+                $inp_application_id,
+                $user_id
+            )
+        );
+
+        if ($updated === false) {
+            echo return_json_result(false, 'Update failed or permission denied.');
+            wp_die();
+        }
+
+        echo return_json_result(true, 'Status updated successfully.');
+        wp_die();
+    }
+}
+function menu_active($slug)
+{
+    return strpos($_SERVER['REQUEST_URI'], $slug) !== false ? 'active' : '';
+}
