@@ -24,7 +24,7 @@ $edit_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-edit
                 <div class="tab-content js-tab-init">
                     <div class="account-tab-content">
                         <div class="account-tab-title">
-                            <h3><?php _e('List Jobs', TEXTDOMAIN); ?></h3>
+                            <h3><?php _e('List Jobs', 'damigoo-team'); ?></h3>
                         </div>
                         <div class="account-tab-body">
                             <div class="container-fluid">
@@ -84,7 +84,7 @@ $edit_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-edit
                                             <?php else: ?>
                                                 <tr>
                                                     <td colspan="7" class="text-center text-muted">
-                                                        <?php _e('No data...', TEXTDOMAIN); ?>
+                                                        <?php _e('No data...', 'damigoo-team'); ?>
                                                     </td>
                                                 </tr>
                                             <?php endif; ?>

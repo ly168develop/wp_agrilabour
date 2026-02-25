@@ -16,7 +16,7 @@ $user = get_current_user_information();
                 <div class="tab-content js-tab-init">
                     <div class="account-tab-content">
                         <div class="account-tab-title">
-                            <h3><?php _e('Profile', TEXTDOMAIN); ?></h3>
+                            <h3><?php _e('Profile', 'damigoo-team'); ?></h3>
                         </div>
                         <div class="account-tab-body">
                             <div class="container-fluid">
@@ -30,21 +30,21 @@ $user = get_current_user_information();
                                         <div class="row">
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Name', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Name', 'damigoo-team'); ?></label>
                                                     <input type="text" class="form-control" name="user_display_name"
                                                         value="<?php echo esc_attr($user['display_name'] ?? ''); ?>" />
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Phone', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Phone', 'damigoo-team'); ?></label>
                                                     <input type="text" class="form-control" name="user_phone_number"
                                                         value="<?php echo esc_attr($user['phone'] ?? ''); ?>" />
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Email', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Email', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($user['email'] ?? ''); ?>
                                                     </p>
@@ -52,14 +52,14 @@ $user = get_current_user_information();
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Date of Birth', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Date of Birth', 'damigoo-team'); ?></label>
                                                     <input type="date" class="form-control" name="user_birth"
                                                         value="<?php echo esc_attr(format_date($user['birth'] ?? '', 'Y-m-d')); ?>" />
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Gender', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Gender', 'damigoo-team'); ?></label>
                                                     <select class="form-select" name="user_gender">
                                                         <option value="">Select gender</option>
                                                         <option value="male" <?= $user['gender'] == 'male' ? 'selected' : '' ?>>Male</option>
@@ -74,7 +74,7 @@ $user = get_current_user_information();
                                                 $has_file = $cv_file != '' ? true : false;
                                                 ?>
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('CV File', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('CV File', 'damigoo-team'); ?></label>
                                                     <div class="cv-upload mb-4 <?php echo $has_file ? 'has-file' : ''; ?>">
                                                         <input type="file" id="cv_file" name="user_cv_file" accept=".pdf,.doc,.docx" hidden>
                                                         <div class="cv-upload__inner" id="cvUploadTrigger">
@@ -117,12 +117,12 @@ $user = get_current_user_information();
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label for=""><?php _e('Address', TEXTDOMAIN); ?></label>
+                                            <label for=""><?php _e('Address', 'damigoo-team'); ?></label>
                                             <input type="text" class="form-control" name="user_address"
                                                 value="<?php echo esc_attr($user['address'] ?? ''); ?>" />
                                         </div>
                                         <div class="form-group">
-                                            <label for=""><?php _e('Biographical', TEXTDOMAIN); ?></label>
+                                            <label for=""><?php _e('Biographical', 'damigoo-team'); ?></label>
                                             <textarea name="user_description" class="ckeditor"><?php echo $user['description'] ?? ''; ?></textarea>
                                         </div>
                                         <div class="form-group">

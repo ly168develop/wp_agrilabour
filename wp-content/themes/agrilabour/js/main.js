@@ -15,12 +15,20 @@
         setContentHeight: function () {
             // News
             Libs.setContentHeight({
-                elem: '.news .news__item .news__title',
+                elem: '.front-page .news .news__item .news__title',
                 rowNumber: 4
             });
             Libs.setContentHeight({
-                elem: '.news .news__item .news__excerpt',
+                elem: '.front-page .news .news__item .news__excerpt',
                 rowNumber: 4
+            });
+            Libs.setContentHeight({
+                elem: '.template-single-page .news .news__item .news__title',
+                rowNumber: 3
+            });
+            Libs.setContentHeight({
+                elem: '.template-single-page .news .news__item .news__excerpt',
+                rowNumber: 3
             });
 
             // Featured

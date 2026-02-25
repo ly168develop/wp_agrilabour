@@ -19,7 +19,7 @@ if (empty($item)) {
             <?php
         } ?>
         <h4 class="news__title">
-            <a href="<?php echo esc_url($item['url']); ?>" class="line-2">
+            <a href="<?php echo esc_url($item['url']); ?>" class="line-3">
                 <?php echo esc_html($item['post_title']); ?>
             </a>
         </h4>

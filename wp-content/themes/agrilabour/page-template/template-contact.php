@@ -59,7 +59,7 @@ $offices = get_custom_field_by_post_id('offices', $post_id) ?? [];
                             </div>
                             <div class="col-md-6 col-sm-12">
                                 <div class="contact__form">
-                                    <h3 class="text-center text-primary"><?php _e('SEND US AN ENQUIRY', TEXTDOMAIN); ?>
+                                    <h3 class="text-center text-primary"><?php _e('SEND US AN ENQUIRY', 'damigoo-team'); ?>
                                     </h3>
                                     <?php echo do_shortcode($GLOBALS['infor']['form_id']); ?>
                                 </div>

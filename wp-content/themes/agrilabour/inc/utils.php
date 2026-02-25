@@ -134,6 +134,14 @@ if (!function_exists('get_job_tax_list')) {
             return [];
         }
 
+        if (function_exists('pll_current_language')) {
+            $current_lang = pll_current_language();
+
+            $data[$tax_name] = array_filter($data[$tax_name], function ($term) use ($current_lang) {
+                return pll_get_term_language($term->term_id) === $current_lang;
+            });
+        }
+
         return $data[$tax_name];
     }
 }
@@ -143,7 +151,7 @@ if (!function_exists('get_job_list')) {
     {
         $args = [
             'post_type' => CPT_PAGE['JOB'],
-            'post_status' => ['publish', 'pending'],
+            'post_status' => 'publish',
             'posts_per_page' => max(1, (int) $limit),
             'paged' => max(1, (int) $paged),
             'orderby' => 'date',
@@ -230,6 +238,20 @@ if (!function_exists('get_job_list')) {
                 $args['meta_query'] = $meta_query;
             }
         }
+        /**
+         * =========================
+         * FORCE FILTER job_status = open
+         * =========================
+         */
+        if (empty($args['meta_query'])) {
+            $args['meta_query'] = [];
+        }
+
+        $args['meta_query'][] = [
+            'key' => 'job_status',
+            'value' => 'open',
+            'compare' => '=',
+        ];
 
         /**
          * =========================
@@ -241,19 +263,11 @@ if (!function_exists('get_job_list')) {
 
         foreach ($query->posts as $post_id) {
             $author_id = get_post_field('post_author', $post_id);
-
             $job_category = get_categories_by_post_id($post_id, 'job_category');
             $job_type = get_categories_by_post_id($post_id, 'job_type');
-
-            $job_type_name = $job_type[0]['name'] ?? '';
-            $job_type_name = $job_type_name === 'Full-time' ? 'RPO' : 'Casual';
-
-            $company_id = get_custom_field_by_post_id('job_company', $post_id) ?? 0;
-            $company_name = $company_id ? get_the_title($company_id) : '';
-
+            $company_name = get_custom_field_by_post_id('company', 'user_' . $author_id) ?? '';
             $location_id = get_custom_field_by_post_id('job_location', $post_id) ?? 0;
             $location_name = get_acf_post_titles($location_id);
-
             $results[] = [
                 'id' => $post_id,
                 'url' => get_permalink($post_id),
@@ -271,7 +285,7 @@ if (!function_exists('get_job_list')) {
                 'job_start_date' => get_custom_field_by_post_id('job_start_date', $post_id),
 
                 'job_category' => $job_category[0]['name'] ?? '',
-                'job_type' => $job_type_name,
+                'job_type' => $job_type,
                 'company_name' => $company_name,
                 'location_name' => $location_name,
             ];
@@ -885,7 +899,8 @@ if (!function_exists('get_employer_infor')) {
             'email' => $user->user_email,
             'phone' => get_custom_field_by_post_id('phone_number', 'user_' . $user_id),
             'address' => get_custom_field_by_post_id('address', 'user_' . $user_id),
-            'company' => get_company_infor($user_id) ?? null,
+            'company' => get_custom_field_by_post_id('company', 'user_' . $user_id),
+            'company_url' => get_custom_field_by_post_id('company_url', 'user_' . $user_id),
         ];
     }
 }
@@ -1008,19 +1023,22 @@ if (!function_exists('get_applications')) {
         }
         foreach ($results as &$row) {
             $row->job_title = get_the_title($row->job_id ?? 0);
+            
             $candidate = get_userdata($row->candidate_id ?? 0);
-            $row->candidate_name  = ($candidate && $candidate->display_name) ? $candidate->display_name : '';
+            $row->candidate_name = ($candidate && $candidate->display_name) ? $candidate->display_name : '';
             $row->candidate_email = ($candidate && $candidate->user_email) ? $candidate->user_email : '';
             $row->candidate_phone = get_custom_field_by_post_id('phone_number', 'user_' . $row->candidate_id);
             $row->candidate_address = get_custom_field_by_post_id('address', 'user_' . $row->candidate_id);
             $row->candidate_birth = get_custom_field_by_post_id('date_of_birth', 'user_' . $row->candidate_id);
             $row->cv_file = get_custom_field_by_post_id('cv_file', 'user_' . $row->candidate_id);
+
             $employer = get_userdata($row->employer_id ?? 0);
-            $row->employer_name  = ($employer && $employer->display_name) ? $employer->display_name : '';
+            $row->employer_name = ($employer && $employer->display_name) ? $employer->display_name : '';
             $row->employer_email = ($employer && $employer->user_email) ? $employer->user_email : '';
             $row->employer_phone = get_custom_field_by_post_id('phone_number', 'user_' . $row->employer_id);
             $row->employer_address = get_custom_field_by_post_id('address', 'user_' . $row->employer_id);
-            $row->company = get_company_infor($row->employer_id ?? 0);
+            $row->company = get_custom_field_by_post_id('company', 'user_' . $row->employer_id);
+            $row->company_url = get_custom_field_by_post_id('company_url', 'user_' . $row->employer_id);
         }
         return $results;
     }
@@ -1156,4 +1174,37 @@ if (!function_exists('handle_update_status_application')) {
 function menu_active($slug)
 {
     return strpos($_SERVER['REQUEST_URI'], $slug) !== false ? 'active' : '';
+}
+
+if (!function_exists('is_user_candidate')) {
+    function is_user_candidate($user_id = 0)
+    {
+        if (!$user_id) {
+            $user_id = get_current_user_id();
+        }
+        if (!$user_id) {
+            return false;
+        }
+        $user = get_userdata($user_id);
+        if (!$user) {
+            return false;
+        }
+        return in_array('candidate', (array) $user->roles, true);
+    }
+}
+
+if (!function_exists('is_user_employer')) {
+    function is_user_employer($user_id = 0)
+    {
+        if (!$user_id) {
+            $user_id = get_current_user_id();
+        }
+        if (!$user_id) {
+            return false;
+        }
+        $user = wp_get_current_user();
+
+        return in_array('employer', $user->roles, true)
+            || in_array('administrator', $user->roles, true);
+    }
 }

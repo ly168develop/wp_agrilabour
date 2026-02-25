@@ -28,6 +28,11 @@ add_action('wp_head', 'init_script_extra');
 // Create custom tables
 require get_template_directory() . '/inc/create-tables.php';
 
+// Loading candidate admin
+require get_template_directory() . '/inc/auth/candidate.php';
+require get_template_directory() . '/inc/auth/employer.php';
+
+
 
 if (!function_exists('init_theme')) {
 	function init_theme()
@@ -36,7 +41,7 @@ if (!function_exists('init_theme')) {
 		 * Make theme available for translation.
 		 * Translations can be filed in the /languages/ directory.
 		 */
-		load_theme_textdomain(TEXTDOMAIN, get_template_directory() . '/languages');
+		load_theme_textdomain('damigoo-team', get_template_directory() . '/languages');
 		/*
 		 * Let WordPress manage the document title.
 		 * By adding theme support, we declare that this theme does not use a
@@ -156,6 +161,17 @@ if (!function_exists('init_theme')) {
 			'menu_icon' => 'dashicons-images-alt2',
 			'is_public' => true,
 			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
+			'capability_type' => ['job', 'jobs'],
+			'capabilities' => [
+				'edit_post' => 'edit_job',
+				'read_post' => 'read_job',
+				'delete_post' => 'delete_job',
+				'edit_posts' => 'edit_jobs',
+				'publish_posts' => 'publish_jobs',
+				'read_private_posts' => 'read_private_jobs',
+				'delete_posts' => 'delete_jobs',
+				'delete_published_posts' => 'delete_published_jobs',
+			],
 		));
 		create_custom_taxonomy([
 			'taxonomy' => 'job_category',
@@ -164,6 +180,12 @@ if (!function_exists('init_theme')) {
 			'taxonomy_slug' => 'job-category',
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
+			'capabilities' => [
+				'manage_terms' => 'manage_job_terms',
+				'edit_terms' => 'edit_job_terms',
+				'delete_terms' => 'delete_job_terms',
+				'assign_terms' => 'assign_job_terms',
+			],
 		]);
 		create_custom_taxonomy([
 			'taxonomy' => 'job_type',
@@ -172,6 +194,12 @@ if (!function_exists('init_theme')) {
 			'taxonomy_slug' => 'job-type',
 			'post_type' => CPT_PAGE['JOB'],
 			'is_hierarchical' => true,
+			'capabilities' => [
+				'manage_terms' => 'manage_job_terms',
+				'edit_terms' => 'edit_job_terms',
+				'delete_terms' => 'delete_job_terms',
+				'assign_terms' => 'assign_job_terms',
+			],
 		]);
 		// Location
 		create_custom_post_type(array(

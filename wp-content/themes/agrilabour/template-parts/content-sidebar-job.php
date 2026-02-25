@@ -13,7 +13,6 @@ $location_ids_checked = get_query_var('location_ids_checked');
 
 $job_id = get_query_var('job_id');
 $employer_infor = get_query_var('employer_infor');
-
 ?>
 <aside class="sidebar">
     <!-- <?php echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?> -->
@@ -21,27 +20,27 @@ $employer_infor = get_query_var('employer_infor');
     if ($employer_infor) { ?>
         <div class="sidebar-box sidebar-category">
             <h3 class="sidebar-title">
-                <?php _e('Employer Information', TEXTDOMAIN); ?>
+                <?php _e('Employer Information', 'damigoo-team'); ?>
             </h3>
             <ul class="employer-box__list">
                 <li>
                     <span class="label">
                         <i class="fa-solid fa-user"></i>
-                        <?php _e('Name', TEXTDOMAIN); ?>:
+                        <?php _e('Name', 'damigoo-team'); ?>:
                     </span>
                     <span class="value"><?php echo esc_html($employer_infor['name']); ?></span>
                 </li>
                 <li>
                     <span class="label">
                         <i class="fa-regular fa-building"></i>
-                        <?php _e('Company', TEXTDOMAIN); ?>:
+                        <?php _e('Company', 'damigoo-team'); ?>:
                     </span>
-                    <span class="value"><?php echo esc_html($employer_infor['company']->title ?? ''); ?></span>
+                    <span class="value"><?php echo esc_html($employer_infor['company'] ?? ''); ?></span>
                 </li>
                 <li>
                     <span class="label">
                         <i class="fa-regular fa-envelope"></i>
-                        <?php _e('Email', TEXTDOMAIN); ?>:
+                        <?php _e('Email', 'damigoo-team'); ?>:
                     </span>
                     <span class="value">
                         <a
@@ -51,7 +50,7 @@ $employer_infor = get_query_var('employer_infor');
                 <li>
                     <span class="label">
                         <i class="fa-solid fa-phone"></i>
-                        <?php _e('Phone', TEXTDOMAIN); ?>:
+                        <?php _e('Phone', 'damigoo-team'); ?>:
                     </span>
                     <span class="value">
                         <a href="tel:<?php echo esc_attr($employer_infor['phone']); ?>">
@@ -60,31 +59,39 @@ $employer_infor = get_query_var('employer_infor');
                     </span>
                 </li>
                 <?php
-                if ($employer_infor['company']->title !== '') { ?>
+                if ($employer_infor['company_url'] !== '') { ?>
                     <li>
                         <span class="label">
                             <i class="fa-solid fa-earth-americas"></i>
-                            <?php _e('Website', TEXTDOMAIN); ?>:
+                            <?php _e('Website', 'damigoo-team'); ?>:
                         </span>
                         <span class="value">
-                            <a href="<?php echo esc_url($employer_infor['company']->url); ?>"
-                                target="_blank"><?php echo esc_html($employer_infor['company']->url); ?></a>
+                            <a href="<?php echo esc_url($employer_infor['company_url']); ?>"
+                                target="_blank"><?php echo esc_html($employer_infor['company']); ?></a>
                         </span>
                     </li>
                     <?php
                 }
-                if (is_user_logged_in()) { ?>
-                    <li>
-                        <a href="<?php echo esc_url($apply_page?->url); ?>?job_id=<?php echo $job_id; ?>" class="btn btn-join-the-job">
-                            <?php _e('Aplly for this job', TEXTDOMAIN); ?>
-                            <i class="fa-solid fa-arrow-pointer"></i>
-                        </a>
-                    </li>
-                    <?php
+                if (is_user_logged_in()) {
+                    if (is_user_candidate()) { ?>
+                        <li>
+                            <a href="<?php echo esc_url($apply_page?->url); ?>?job_id=<?php echo $job_id; ?>"
+                                class="btn btn-join-the-job">
+                                <?php _e('Aplly for this job', 'damigoo-team'); ?>
+                                <i class="fa-solid fa-arrow-pointer"></i>
+                            </a>
+                        </li>
+                        <?php
+                    } else { ?>
+                        <li class="warning-text">
+                            <?php _e('You are currently logged in as an employer, so you cannot apply for this job.', 'damigoo-team'); ?>
+                        </li>
+                        <?php
+                    }
                 } else { ?>
                     <li>
                         <a href="<?php echo esc_url(wp_login_url()); ?>" class="btn btn-login-before-join">
-                            <?php _e('Login before aplly', TEXTDOMAIN); ?>
+                            <?php _e('Login before aplly', 'damigoo-team'); ?>
                             <i class="fa-solid fa-arrow-pointer"></i>
                         </a>
                     </li>
@@ -97,7 +104,7 @@ $employer_infor = get_query_var('employer_infor');
     } ?>
     <div class="sidebar-box sidebar-category">
         <h3 class="sidebar-title">
-            <?php _e('Locations', TEXTDOMAIN); ?>
+            <?php _e('Locations', 'damigoo-team'); ?>
         </h3>
         <ul class="sidebar-list">
             <?php
@@ -116,13 +123,13 @@ $employer_infor = get_query_var('employer_infor');
             } ?>
         </ul>
         <button type="button" class="btn btn-filter-job">
-            <?php _e('Filter', TEXTDOMAIN); ?>
+            <?php _e('Filter', 'damigoo-team'); ?>
             <i class="fa-solid fa-filter"></i>
         </button>
     </div>
     <div class="sidebar-box sidebar-category">
         <h3 class="sidebar-title">
-            <?php _e('Job Categories', TEXTDOMAIN); ?>
+            <?php _e('Job Categories', 'damigoo-team'); ?>
         </h3>
         <ul class="sidebar-list">
             <?php
@@ -141,13 +148,13 @@ $employer_infor = get_query_var('employer_infor');
             } ?>
         </ul>
         <button type="button" class="btn btn-filter-job">
-            <?php _e('Filter', TEXTDOMAIN); ?>
+            <?php _e('Filter', 'damigoo-team'); ?>
             <i class="fa-solid fa-filter"></i>
         </button>
     </div>
     <div class="sidebar-box sidebar-category mb-0">
         <h3 class="sidebar-title">
-            <?php _e('Job Types', TEXTDOMAIN); ?>
+            <?php _e('Job Types', 'damigoo-team'); ?>
         </h3>
         <ul class="sidebar-list">
             <?php
@@ -166,7 +173,7 @@ $employer_infor = get_query_var('employer_infor');
             } ?>
         </ul>
         <button type="button" class="btn btn-filter-job">
-            <?php _e('Filter', TEXTDOMAIN); ?>
+            <?php _e('Filter', 'damigoo-team'); ?>
             <i class="fa-solid fa-filter"></i>
         </button>
     </div>

@@ -16,7 +16,7 @@ $user = get_current_user_information();
                 <div class="tab-content js-tab-init">
                     <div class="account-tab-content">
                         <div class="account-tab-title">
-                            <h3><?php _e('Profile', TEXTDOMAIN); ?></h3>
+                            <h3><?php _e('Profile', 'damigoo-team'); ?></h3>
                         </div>
                         <div class="account-tab-body">
                             <div class="container-fluid">
@@ -30,21 +30,21 @@ $user = get_current_user_information();
                                         <div class="row">
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Name', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Name', 'damigoo-team'); ?></label>
                                                     <input type="text" class="form-control" name="user_display_name"
                                                         value="<?php echo esc_attr($user['display_name'] ?? ''); ?>" />
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Phone', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Phone', 'damigoo-team'); ?></label>
                                                     <input type="text" class="form-control" name="user_phone_number"
                                                         value="<?php echo esc_attr($user['phone'] ?? ''); ?>" />
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Email', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Email', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($user['email'] ?? ''); ?>
                                                     </p>
@@ -52,7 +52,7 @@ $user = get_current_user_information();
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Company', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Company', 'damigoo-team'); ?></label>
                                                     <input type="hidden" name="employeer_company_id"
                                                         value="<?php echo esc_attr($user['company']?->id ?? 0); ?>" />
                                                     <input type="text" class="form-control" name="employeer_company"
@@ -61,26 +61,26 @@ $user = get_current_user_information();
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Company URL', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Company URL', 'damigoo-team'); ?></label>
                                                     <input type="text" class="form-control" name="employeer_company_url"
                                                         value="<?php echo esc_attr($user['company']?->url ?? ''); ?>" />
                                                 </div>
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label for=""><?php _e('Company description', TEXTDOMAIN); ?></label>
+                                                    <label for=""><?php _e('Company description', 'damigoo-team'); ?></label>
                                                     <input type="text" class="form-control" name="employeer_company_description"
                                                         value="<?php echo esc_attr($user['company']?->content ?? ''); ?>" />
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label for=""><?php _e('Address', TEXTDOMAIN); ?></label>
+                                            <label for=""><?php _e('Address', 'damigoo-team'); ?></label>
                                             <input type="text" class="form-control" name="user_address"
                                                 value="<?php echo esc_attr($user['address'] ?? ''); ?>" />
                                         </div>
                                         <div class="form-group">
-                                            <label for=""><?php _e('Biographical', TEXTDOMAIN); ?></label>
+                                            <label for=""><?php _e('Biographical', 'damigoo-team'); ?></label>
                                             <textarea name="user_description" class="ckeditor"><?php echo $user['description'] ?? ''; ?></textarea>
                                         </div>
                                         <div class="form-group">

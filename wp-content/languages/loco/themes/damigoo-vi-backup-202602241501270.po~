@@ -1,0 +1,141 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Agrilabour\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-24 14:59+0000\n"
+"PO-Revision-Date: 2026-02-24 15:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.1; wp-6.9.1; php-8.3.16\n"
+"X-Domain: flyvisa"
+
+#. Name of the template
+#: page-template/template-none.php:2
+msgid "404"
+msgstr ""
+
+#. Name of the theme
+msgid "Agrilabour"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-apply-job.php:3
+msgid "Apply Jobs"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-brands.php:2
+msgid "Brands"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate.php:3
+msgid "Candidate"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate-list-apply.php:3
+msgid "Candidate List Application"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate-profile.php:3
+msgid "Candidate Profile"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-contact.php:2
+msgid "Contact"
+msgstr ""
+
+#. Author of the theme
+msgid "Damigoo team"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-page.php:2
+msgid "Default page"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer.php:2
+msgid "Employer"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-edit-job.php:2
+msgid "Employer Edit Job"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-list-apply.php:3
+msgid "Employer List Application"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-list-job.php:2
+msgid "Employer List Jobs"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-profile.php:3
+msgid "Employer Profile"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-job.php:2
+msgid "Featured Jobs"
+msgstr ""
+
+#: template-parts/content-front-page.php:100
+msgid "Hello"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-workflow.php:2
+msgid "How It Works"
+msgstr ""
+
+#. Author URI of the theme
+msgid "https://damigoo.com/"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-job-categories.php:2
+msgid "Job Categories"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-location.php:2
+msgid "Location"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-news.php:2
+msgid "News"
+msgstr ""
+
+#: template-parts/content-front-page.php:101
+msgid "Quit"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-recruitment.php:2
+msgid "Recruitment"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-team.php:2
+msgid "Teams"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-testimonial.php:2
+msgid "Testimonial"
+msgstr ""

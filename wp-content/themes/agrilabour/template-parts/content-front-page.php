@@ -11,7 +11,7 @@ $brand_page = get_introduce_template_page(TEMPLATES_PAGE . '-brands.php', ['bran
 $brands = $brand_page?->brands ?? [];
 
 $news_page = get_introduce_template_page(TEMPLATES_PAGE . '-news.php');
-$news_obj = get_news_list(3);
+$news_obj = get_news_list(4);
 $news = $news_obj?->data ?? [];
 
 $testimonial_page = get_introduce_template_page(TEMPLATES_PAGE . '-testimonial.php', ['testimonials']);
@@ -86,7 +86,7 @@ $locations = get_location_list();
                         </div>
                         <div class="banner__input">
                             <button class="btn" id="btn_search_job">
-                                <?php _e('Search Jobs', TEXTDOMAIN); ?>
+                                <?php _e('Search Jobs', 'damigoo-team'); ?>
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
@@ -116,7 +116,7 @@ $locations = get_location_list();
                                     <div class="action__btn action__left">
                                         <a href="<?php echo esc_url($featured_job_page?->page_url); ?>"
                                             class="btn btn-thirt">
-                                            <?php _e('Browse Jobs', TEXTDOMAIN); ?>
+                                            <?php _e('Browse Jobs', 'damigoo-team'); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
                                     </div>
@@ -141,7 +141,7 @@ $locations = get_location_list();
                                 <div class="action__btns">
                                     <div class="action__btn action__left">
                                         <a href="javascript: void(0);" class="btn btn-secondary">
-                                            <?php _e('Find Candidates', TEXTDOMAIN); ?>
+                                            <?php _e('Find Candidates', 'damigoo-team'); ?>
                                             <i class="fa-solid fa-arrow-right-long"></i>
                                         </a>
                                     </div>
@@ -183,7 +183,7 @@ $locations = get_location_list();
                                         </div>
                                         <h3 class="job-category__title line-1"><?php echo esc_html($item->name); ?></h3>
                                         <span class="job-category__count line-1"><?php echo esc_html($item->count); ?>
-                                            <?php _e('Jobs', TEXTDOMAIN); ?></span>
+                                            <?php _e('Jobs', 'damigoo-team'); ?></span>
                                     </a>
                                 </div>
                         <?php
@@ -281,7 +281,7 @@ $locations = get_location_list();
                 <?php
                 if (!is_user_logged_in()) { ?>
                     <a href="#" class="btn btn-thirt">
-                        <?php _e('Create a new Account', TEXTDOMAIN); ?>
+                        <?php _e('Create a new Account', 'damigoo-team'); ?>
                         <i class="fa-solid fa-arrow-right-long"></i>
                     </a>
                     <?php
@@ -292,14 +292,14 @@ $locations = get_location_list();
                         !in_array('employer', $user->roles, true)
                     ) { ?>
                         <a href="#" class="btn btn-secondary">
-                            <?php _e('Find a Job', TEXTDOMAIN); ?>
+                            <?php _e('Find a Job', 'damigoo-team'); ?>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
                     <?php
                     } else { ?>
                         <div class="employer-cta__actions">
                             <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="btn btn-secondary">
-                                <?php _e('Post a Job', TEXTDOMAIN); ?>
+                                <?php _e('Post a Job', 'damigoo-team'); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
                         </div>
@@ -372,7 +372,7 @@ $locations = get_location_list();
                             </p>
 
                             <a href="#" class="btn">
-                                Get Started Now
+                                <?php _e('Get Started Now', 'damigoo-team'); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
                         </div>
@@ -428,7 +428,7 @@ $locations = get_location_list();
                 <div class="col-12">
                     <div class="d-flex justify-content-end mb-3">
                         <a href="<?php echo esc_url($news_page?->page_url); ?>" class="news__view-all">
-                            View all articles
+                            <?php _e('View all articles', 'damigoo-team'); ?>
                             <i class="fa-solid fa-arrow-right-long"></i>
                         </a>
                     </div>

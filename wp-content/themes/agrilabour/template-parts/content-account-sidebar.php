@@ -37,13 +37,13 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
         <li class="nav-item">
             <a href="<?php echo esc_url($account_url); ?>" class="nav-link">
                 <i class="fa-solid fa-grip"></i>
-                <?php _e('Dashboard', TEXTDOMAIN); ?>
+                <?php _e('Dashboard', 'damigoo-team'); ?>
             </a>
         </li>
         <li class="nav-item">
             <a href="<?php echo esc_url($profile_url); ?>" class="nav-link <?= menu_active('/profile/') ?>">
                 <i class="fa-solid fa-user"></i>
-                <?php _e('My Profile', TEXTDOMAIN); ?>
+                <?php _e('My Profile', 'damigoo-team'); ?>
             </a>
         </li>
         <?php
@@ -51,19 +51,19 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
             <li class="nav-item">
                 <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="nav-link <?= menu_active('/edit-job/') ?>">
                     <i class="fa-solid fa-chess-queen"></i>
-                    <?php _e('Add New Job', TEXTDOMAIN); ?>
+                    <?php _e('Add New Job', 'damigoo-team'); ?>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="<?php echo esc_url($employer_list_job_page?->url); ?>" class="nav-link <?= menu_active('/list-jobs/') ?>">
                     <i class="fa-solid fa-list-check"></i>
-                    <?php _e('List of Jobs', TEXTDOMAIN); ?>
+                    <?php _e('List of Jobs', 'damigoo-team'); ?>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="<?php echo esc_url($employer_apply_list_page?->url); ?>" class="nav-link <?= menu_active('/list-application/') ?>">
                     <i class="fa-solid fa-check-to-slot"></i>
-                    <?php _e('List of Applicants', TEXTDOMAIN); ?>
+                    <?php _e('List of Applicants', 'damigoo-team'); ?>
                 </a>
             </li>
             <?php
@@ -71,7 +71,7 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
             <li class="nav-item">
                 <a href="<?php echo esc_url($candidate_apply_list_page?->url); ?>" class="nav-link <?= menu_active('/list-application/') ?>">
                     <i class="fa-solid fa-check-to-slot"></i>
-                    <?php _e('List of Applied Jobs', TEXTDOMAIN); ?>
+                    <?php _e('List of Applied Jobs', 'damigoo-team'); ?>
                 </a>
             </li>
             <?php
@@ -79,7 +79,7 @@ $profile_url = $is_employer ? $employer_profile_page?->url : $candidate_profile_
         <li class="logout">
             <a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                <?php _e('Logout', TEXTDOMAIN); ?>
+                <?php _e('Logout', 'damigoo-team'); ?>
             </a>
         </li>
     </ul>

@@ -26,7 +26,7 @@ $location = get_location_list();
                 <div class="tab-content js-tab-init">
                     <div class="account-tab-content">
                         <div class="account-tab-title">
-                            <h3><?php _e('Post Jobs', TEXTDOMAIN); ?></h3>
+                            <h3><?php _e('Post Jobs', 'damigoo-team'); ?></h3>
                         </div>
                         <div class="account-tab-body">
                             <div class="container-fluid">
@@ -45,31 +45,31 @@ $location = get_location_list();
                                             <div class="col-lg-4 col-md-6 col-sm-12">
                                                 <div class="tabbox__wrapper">
                                                     <div class="tabbox__title line-1">
-                                                        <?php _e('Information', TEXTDOMAIN); ?>
+                                                        <?php _e('Information', 'damigoo-team'); ?>
                                                     </div>
                                                     <div class="tabbox__content">
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Title Job', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Title Job', 'damigoo-team'); ?></label>
                                                             <input type="text" class="form-control" name="job_title"
                                                                 value="<?php echo esc_attr($job_detail?->post_title); ?>" />
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Salary', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Salary', 'damigoo-team'); ?></label>
                                                             <input type="text" class="form-control" name="job_salary"
                                                                 value="<?php echo esc_attr($job_detail?->job_salary); ?>" />
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Total Slot', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Total Slot', 'damigoo-team'); ?></label>
                                                             <input type="number" class="form-control" name="job_slot"
                                                                 value="<?php echo esc_attr($job_detail?->job_slot); ?>" />
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Time work', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Time work', 'damigoo-team'); ?></label>
                                                             <input type="date" class="form-control" name="job_start_date"
                                                                 value="<?php echo esc_attr(format_date($job_detail?->job_start_date, 'Y-m-d')); ?>" />
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Status', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Status', 'damigoo-team'); ?></label>
                                                             <select name="job_status">
                                                                 <option value="draft" <?php echo $job_detail?->job_status === 'draft' ? 'selected' : ''; ?>>Draft</option>
                                                                 <option value="open" <?php echo $job_detail?->job_status === 'open' ? 'selected' : ''; ?>>
@@ -78,19 +78,19 @@ $location = get_location_list();
                                                             </select>
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Start date', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Start date', 'damigoo-team'); ?></label>
                                                             <input type="date" class="form-control"
                                                                 name="application_start_date"
                                                                 value="<?php echo esc_attr(format_date($job_detail?->application_start_date, 'Y-m-d')); ?>" />
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('End date', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('End date', 'damigoo-team'); ?></label>
                                                             <input type="date" class="form-control"
                                                                 name="application_end_date"
                                                                 value="<?php echo esc_attr(format_date($job_detail?->application_end_date, 'Y-m-d')); ?>" />
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Category', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Category', 'damigoo-team'); ?></label>
                                                             <select name="job_category[]">
                                                                 <?php foreach ($job_category as $item): ?>
                                                                     <option value="<?= $item->term_id ?>"
@@ -101,7 +101,7 @@ $location = get_location_list();
                                                             </select>
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Job Type', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Job Type', 'damigoo-team'); ?></label>
                                                             <select name="job_type[]">
                                                                 <?php foreach ($job_type as $item): ?>
                                                                     <option value="<?= $item->term_id ?>"
@@ -112,7 +112,7 @@ $location = get_location_list();
                                                             </select>
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Location', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Location', 'damigoo-team'); ?></label>
                                                             <select name="job_location[]" class="form-control" multiple>
                                                                 <?php foreach ($location as $item): ?>
                                                                     <option value="<?php echo esc_attr($item['id']); ?>" <?php echo in_array($item['id'], $job_detail?->location_ids ?? []) ? 'selected' : ''; ?>>
@@ -127,23 +127,23 @@ $location = get_location_list();
                                             <div class="col-lg-8 col-md-6 col-sm-12">
                                                 <div class="tabbox__wrapper">
                                                     <div class="tabbox__title line-1">
-                                                        <?php _e('Detail', TEXTDOMAIN); ?>
+                                                        <?php _e('Detail', 'damigoo-team'); ?>
                                                     </div>
                                                     <div class="tabbox__content">
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Description', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Description', 'damigoo-team'); ?></label>
                                                             <textarea name="job_description" rows="10" class="ckeditor">
                                                                 <?php echo wp_kses_post($job_detail?->content); ?>
                                                             </textarea>
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Required', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Required', 'damigoo-team'); ?></label>
                                                             <textarea name="job_required" rows="10" class="ckeditor">
                                                                 <?php echo wp_kses_post($job_detail?->job_required); ?>
                                                             </textarea>
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for=""><?php _e('Interest', TEXTDOMAIN); ?></label>
+                                                            <label for=""><?php _e('Interest', 'damigoo-team'); ?></label>
                                                             <textarea name="job_interest" rows="10" class="ckeditor">
                                                                 <?php echo wp_kses_post($job_detail?->job_interest); ?>
                                                             </textarea>
@@ -159,7 +159,7 @@ $location = get_location_list();
                                             <div class="form__act-wrapper">
                                                 <a href="<?php echo esc_url(wp_get_referer()); ?>" class="btn btn-warning">
                                                     <i class="fa-solid fa-arrow-left-long"></i>
-                                                    <?php _e('Back', TEXTDOMAIN); ?>
+                                                    <?php _e('Back', 'damigoo-team'); ?>
                                                 </a>
                                                 <?php
                                                 if ($job_id_detail > 0) { ?>
@@ -167,14 +167,14 @@ $location = get_location_list();
                                                         data-id="<?= $job_id_detail ?>"
                                                         data-nonce="<?php echo esc_attr(wp_create_nonce('delete_job_action')); ?>">
                                                         <i class="fa-solid fa-trash-can"></i>
-                                                        <?php _e('Delete', TEXTDOMAIN); ?>
+                                                        <?php _e('Delete', 'damigoo-team'); ?>
                                                     </button>
                                                     <?php
                                                 } ?>
                                                 <button type="submit" class="btn btn-success" id="btn_update_job">
                                                     <i class="fa-solid fa-marker"></i>
                                                     <span
-                                                        class="btn-text"><?php _e($job_id_detail ? 'Update' : 'Create', TEXTDOMAIN); ?></span>
+                                                        class="btn-text"><?php _e($job_id_detail ? 'Update' : 'Create', 'damigoo-team'); ?></span>
                                                     <span class="spinner-border spinner-border-sm d-none" role="status"
                                                         aria-hidden="true"></span>
                                                 </button>

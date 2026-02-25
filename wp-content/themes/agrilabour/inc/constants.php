@@ -6,7 +6,7 @@ define('DEF_SCRIPTS', DEF_THEMEROOT . '/js');
 define('DEF_STYLE', DEF_THEMEROOT . '/css');
 define('DEF_FONTS', DEF_THEMEROOT . '/fonts');
 define('DEF_VENDOR', DEF_THEMEROOT . '/vendors');
-define('TEXTDOMAIN', 'damigoo');
+define('TEXTDOMAIN', 'damigoo-team');
 define('TEMPLATES_PARTS', 'template-parts/content');
 define('TEMPLATES_PARTS_DETAIL', 'template-parts/page-details/content');
 define('TEMPLATES_PARTS_ITEM', 'template-parts/page-item/content');

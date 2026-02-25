@@ -15,7 +15,7 @@ require_page_access('candidate', 'candidate');
                 <div class="tab-content js-tab-init">
                     <div class="account-tab-content">
                         <div class="account-tab-title">
-                            <h3><?php _e('Dashboard', TEXTDOMAIN); ?></h3>
+                            <h3><?php _e('Dashboard', 'damigoo-team'); ?></h3>
                         </div>
                         <div class="account-tab-body">
                             <div class="dashboard">

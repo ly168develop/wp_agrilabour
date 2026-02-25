@@ -323,6 +323,7 @@ if (!function_exists('create_custom_post_type')) {
 
             // 🔐 QUYỀN – PHẦN QUAN TRỌNG
             'capability_type' => $capability_type,
+            'capabilities' => $data['capabilities'] ?? [],
             'map_meta_cap' => true,
         ];
 
@@ -376,6 +377,14 @@ if (!function_exists('create_custom_taxonomy')) {
             ];
         }
 
+        /* ===== CAPABILITIES ===== */
+        $capabilities = $data['capabilities'] ?? [
+            'manage_terms' => "manage_{$taxonomy}",
+            'edit_terms' => "edit_{$taxonomy}",
+            'delete_terms' => "delete_{$taxonomy}",
+            'assign_terms' => "assign_{$taxonomy}",
+        ];
+
         /* ===== ARGS ===== */
         $args = [
             'labels' => $labels,
@@ -387,6 +396,7 @@ if (!function_exists('create_custom_taxonomy')) {
             'show_tagcloud' => false,
             'rewrite' => $rewrite,
             'query_var' => true,
+            'capabilities' => $capabilities,
         ];
 
         register_taxonomy($taxonomy, $post_type, $args);
@@ -1399,8 +1409,8 @@ if (!function_exists('format_phone')) {
 
         $display = trim(
             substr($display_digits, 0, 4) . ' ' .
-                substr($display_digits, 4, 3) . ' ' .
-                substr($display_digits, 7)
+            substr($display_digits, 4, 3) . ' ' .
+            substr($display_digits, 7)
         );
 
         $tel = 'tel:+' . $digits;
@@ -1645,7 +1655,7 @@ if (!function_exists('create_custom_breadcrumb')) {
             return;
 
         echo '<nav class="breadcrumb line-1">';
-        echo '<a href="' . esc_url(home_url('/')) . '">Home</a>';
+        echo '<a href="' . esc_url(home_url('/')) . '">' . _e('Home', 'damigoo-team') . '</a>';
 
         $sep = '<span class="sep">›</span>';
 
@@ -1672,7 +1682,7 @@ if (!function_exists('create_custom_breadcrumb')) {
 
             if ($post_type !== 'post') {
                 echo " $sep ";
-                echo '<a href="' . get_post_type_archive_link($post_type) . '">' . esc_html($post_type_obj->labels->name) . '</a>';
+                echo '<a href="' . get_post_type_archive_link($post_type) . '">' . esc_html(__($post_type_obj->labels->name, 'damigoo-team')) . '</a>';
             }
 
             if ($post_type === 'post') {
@@ -1713,7 +1723,7 @@ if (!function_exists('create_custom_breadcrumb')) {
                 $post_type = $taxonomy->object_type[0];
                 $pt_obj = get_post_type_object($post_type);
                 echo " $sep ";
-                echo '<a href="' . get_post_type_archive_link($post_type) . '">' . esc_html($pt_obj->labels->name) . '</a>';
+                echo '<a href="' . get_post_type_archive_link($post_type) . '">' . esc_html(__($pt_obj->labels->name, 'damigoo-team')) . '</a>';
             }
 
             echo " $sep ";
@@ -1722,7 +1732,8 @@ if (!function_exists('create_custom_breadcrumb')) {
             $post_type = get_query_var('post_type');
             $pt_obj = get_post_type_object($post_type);
             echo " $sep ";
-            echo esc_html($pt_obj->labels->name);
+            // echo esc_html($pt_obj->labels->name);
+            echo esc_html(__($pt_obj->labels->name, 'damigoo-team'));
         } elseif (is_search()) {
             echo " $sep Kết quả tìm kiếm";
         } elseif (is_404()) {
@@ -2027,9 +2038,9 @@ function upload_user_file_to_acf($file_input_name, $user_id, $acf_field_name)
     // Tạo attachment
     $attachment = [
         'post_mime_type' => $movefile['type'],
-        'post_title'     => sanitize_file_name($uploadedfile['name']),
-        'post_content'   => '',
-        'post_status'    => 'inherit'
+        'post_title' => sanitize_file_name($uploadedfile['name']),
+        'post_content' => '',
+        'post_status' => 'inherit'
     ];
 
     $attach_id = wp_insert_attachment($attachment, $movefile['file']);

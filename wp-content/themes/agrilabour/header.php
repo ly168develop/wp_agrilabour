@@ -74,29 +74,34 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 									if (!is_user_logged_in()) { ?>
 										<li>
 											<a href="<?php echo esc_url(wp_login_url()); ?>">
-												<?php _e('Login', TEXTDOMAIN); ?>
+												<?php _e('Login', 'damigoo-team'); ?>
 											</a>
 										</li>
 										<li>
 											<a href="<?php echo esc_url(wp_registration_url()); ?>&type=candidate">
-												<?php _e('Register as Candidate', TEXTDOMAIN); ?>
+												<?php _e('Register as Candidate', 'damigoo-team'); ?>
 											</a>
 										</li>
 										<li>
 											<a href="<?php echo esc_url(wp_registration_url()); ?>&type=employer">
-												<?php _e('Register as Employer', TEXTDOMAIN); ?>
+												<?php _e('Register as Employer', 'damigoo-team'); ?>
 											</a>
 										</li>
 										<?php
 									} else { ?>
 										<li>
+											<a href="<?php echo esc_url(admin_url()); ?>">
+												<?php _e('My account', 'damigoo-team'); ?>
+											</a>
+										</li>
+										<li>
 											<a href="<?php echo esc_url($account_url); ?>">
-												<?php _e('My account', TEXTDOMAIN); ?>
+												<?php _e('My account', 'damigoo-team'); ?>
 											</a>
 										</li>
 										<li>
 											<a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">
-												<?php _e('Logout', TEXTDOMAIN); ?>
+												<?php _e('Logout', 'damigoo-team'); ?>
 												<i class="fa-solid fa-arrow-right-from-bracket"></i>
 											</a>
 										</li>

@@ -1,0 +1,624 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Agrilabour\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-24 15:19+0000\n"
+"PO-Revision-Date: 2026-02-25 02:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.1; wp-6.9.1; php-8.3.16\n"
+"X-Domain: damigoo-team"
+
+#: page-template/template-apply-job.php:146
+msgid "1 - 3 years"
+msgstr "1 - 3 năm"
+
+#. Name of the template
+#: page-template/template-none.php:2
+msgid "404"
+msgstr ""
+
+#: template-parts/content-account-sidebar.php:54
+msgid "Add New Job"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:120
+#: page-template/template-employer-profile.php:78
+msgid "Address"
+msgstr "Địa chỉ"
+
+#. Name of the theme
+msgid "Agrilabour"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:79
+msgid "Aplly for this job"
+msgstr "Ứng tuyển ngay"
+
+#: page-template/template-candidate-list-apply.php:59
+#: page-template/template-employer-list-apply.php:86
+msgid "Applied Date"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-apply-job.php:3
+msgid "Apply Jobs"
+msgstr ""
+
+#: template-parts/page-item/content-item-job.php:49
+msgid "Apply Now"
+msgstr "Ứng tuyển ngay"
+
+#: page-template/template-apply-job.php:185
+#: page-template/template-apply-job.php:188
+#: page-template/template-candidate-list-apply.php:123
+#: page-template/template-employer-list-apply.php:150
+msgid "Are you physically fit for this job?"
+msgstr "Bạn có đủ sức khỏe thể chất để làm công việc này không?"
+
+#: page-template/template-apply-job.php:224
+#: page-template/template-apply-job.php:226
+#: page-template/template-candidate-list-apply.php:147
+#: page-template/template-employer-list-apply.php:174
+msgid "Are you willing to work overtime?"
+msgstr "Bạn có sẵn sàng làm thêm giờ không?"
+
+#: page-template/template-apply-job.php:63
+msgid "Availability & Work Conditions"
+msgstr "Điều kiện làm việc và thời gian làm việc"
+
+#: page-template/template-apply-job.php:171
+#: page-template/template-apply-job.php:238
+#: page-template/template-apply-job.php:269
+#: page-template/template-candidate-list-apply.php:168
+#: page-template/template-employer-edit-job.php:162
+#: page-template/template-employer-list-apply.php:195
+msgid "Back"
+msgstr "Trở về"
+
+#: page-template/template-apply-job.php:51
+msgid "Basic Information"
+msgstr "Thông tin cơ bản"
+
+#: page-template/template-candidate-profile.php:125
+#: page-template/template-employer-profile.php:83
+msgid "Biographical"
+msgstr "Tiểu sử"
+
+#. Name of the template
+#: page-template/template-brands.php:2
+msgid "Brands"
+msgstr ""
+
+#: template-parts/content-front-page.php:119
+msgid "Browse Jobs"
+msgstr "Xem các công việc"
+
+#: page-template/template-apply-job.php:212
+#: page-template/template-apply-job.php:214
+#: page-template/template-candidate-list-apply.php:139
+#: page-template/template-employer-list-apply.php:166
+msgid "Can you work in shifts?"
+msgstr "Bạn có thể làm việc theo ca không?"
+
+#. Name of the template
+#: page-template/template-candidate.php:3
+#: page-template/template-employer-list-apply.php:78
+msgid "Candidate"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate-list-apply.php:3
+msgid "Candidate List Application"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate-profile.php:3
+msgid "Candidate Profile"
+msgstr ""
+
+#: template-parts/content-sidebar.php:10
+msgid "Categories"
+msgstr "Danh mục"
+
+#: page-template/template-employer-edit-job.php:93
+msgid "Category"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:67
+#: page-template/template-employer-profile.php:55
+#: template-parts/content-sidebar-job.php:37
+#: template-parts/page-item/content-item-job.php:23
+msgid "Company"
+msgstr "Công ty"
+
+#: page-template/template-employer-profile.php:71
+msgid "Company description"
+msgstr ""
+
+#: page-template/template-employer-profile.php:64
+msgid "Company URL"
+msgstr ""
+
+#: page-template/template-apply-job.php:69
+msgid "Confirmation"
+msgstr "Xác nhận"
+
+#. Name of the template
+#: page-template/template-contact.php:2
+msgid "Contact"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:177
+msgid "Create"
+msgstr ""
+
+#: template-parts/content-front-page.php:284
+msgid "Create a new Account"
+msgstr ""
+
+#: page-template/template-apply-job.php:118
+#: page-template/template-apply-job.php:122
+#: page-template/template-candidate-list-apply.php:91
+#: page-template/template-employer-list-apply.php:118
+msgid "Current Location (City/Province)"
+msgstr "Địa chỉ hiện tại"
+
+#: page-template/template-candidate-profile.php:77
+#: page-template/template-employer-list-apply.php:64
+msgid "CV File"
+msgstr ""
+
+#. Author of the theme
+msgid "Damigoo team"
+msgstr ""
+
+#: page-template/template-candidate.php:18
+#: page-template/template-employer.php:20
+#: template-parts/content-account-sidebar.php:40
+msgid "Dashboard"
+msgstr ""
+
+#: page-template/template-apply-job.php:96
+#: page-template/template-apply-job.php:99
+#: page-template/template-candidate-profile.php:55
+#: page-template/template-employer-list-apply.php:110
+msgid "Date of Birth"
+msgstr "Ngày sinh"
+
+#. Name of the template
+#: page-template/template-page.php:2
+msgid "Default page"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:173
+#: page-template/template-employer-edit-job.php:170
+#: page-template/template-employer-list-apply.php:200
+msgid "Delete"
+msgstr "Xóa"
+
+#: page-template/template-employer-edit-job.php:134
+msgid "Description"
+msgstr "Mô tả"
+
+#: page-template/template-employer-edit-job.php:130
+msgid "Detail"
+msgstr ""
+
+#: page-template/template-apply-job.php:161
+#: page-template/template-apply-job.php:164
+#: page-template/template-candidate-list-apply.php:115
+#: page-template/template-employer-list-apply.php:142
+msgid "Do you have any license?"
+msgstr "Bạn có bằng cấp hoặc giấy phép gì không?"
+
+#: page-template/template-apply-job.php:139
+#: page-template/template-apply-job.php:142
+#: page-template/template-candidate-list-apply.php:99
+#: page-template/template-employer-list-apply.php:126
+msgid "Do you have experience in this type of job?"
+msgstr "Bạn có kinh nghiệm trong loại công việc này không?"
+
+#: page-template/template-candidate-list-apply.php:83
+#: page-template/template-candidate-profile.php:47
+#: page-template/template-employer-list-apply.php:102
+#: page-template/template-employer-profile.php:47
+#: template-parts/content-sidebar-job.php:44
+msgid "Email"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer.php:2
+msgid "Employer"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-edit-job.php:2
+msgid "Employer Edit Job"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:24
+msgid "Employer Information"
+msgstr "Thông Tin Nhà Tuyển Dụng"
+
+#. Name of the template
+#: page-template/template-employer-list-apply.php:3
+msgid "Employer List Application"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-list-job.php:2
+msgid "Employer List Jobs"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-profile.php:3
+msgid "Employer Profile"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:87
+msgid "End date"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-job.php:2
+msgid "Featured Jobs"
+msgstr ""
+
+#: page-template/template-apply-job.php:110
+msgid "Female"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:119
+#: template-parts/content-sidebar-job.php:144
+#: template-parts/content-sidebar-job.php:169
+msgid "Filter"
+msgstr "Lọc"
+
+#: template-parts/content-front-page.php:295
+msgid "Find a Job"
+msgstr ""
+
+#: template-parts/content-front-page.php:144
+msgid "Find Candidates"
+msgstr "Xem các ứng viên"
+
+#: page-template/template-apply-job.php:78
+#: page-template/template-apply-job.php:82
+msgid "Full Name"
+msgstr "Họ và tên"
+
+#: page-template/template-apply-job.php:104
+#: page-template/template-apply-job.php:107
+#: page-template/template-candidate-profile.php:62
+msgid "Gender"
+msgstr "Giới tính"
+
+#: template-parts/content-front-page.php:375
+msgid "Get Started Now"
+msgstr "Bắt đầu ngay bây giờ"
+
+#: inc/libs.php:1658
+msgid "Home"
+msgstr "Trang chủ"
+
+#. Name of the template
+#: page-template/template-workflow.php:2
+msgid "How It Works"
+msgstr ""
+
+#. Author URI of the theme
+msgid "https://damigoo.com/"
+msgstr ""
+
+#: page-template/template-apply-job.php:261
+msgid "I have read and accept the Terms & Conditions"
+msgstr ""
+
+#: page-template/template-apply-job.php:203
+msgid "Immediately"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:48
+msgid "Information"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:146
+msgid "Interest"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-job-categories.php:2
+#: template-parts/content-sidebar-job.php:125
+msgid "Job Categories"
+msgstr "Danh Mục Công Việc"
+
+#: page-template/template-employer-edit-job.php:104
+msgid "Job Type"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:150
+msgid "Job Types"
+msgstr "Loại công việc"
+
+#: template-parts/content-front-page.php:186
+msgid "Jobs"
+msgstr ""
+
+#: template-parts/content-search-form.php:4
+msgid "Keyword..."
+msgstr ""
+
+#: page-template/template-apply-job.php:145
+msgid "Less than 1 year"
+msgstr "Chưa đầy 1 năm"
+
+#: page-template/template-employer-list-job.php:27
+msgid "List Jobs"
+msgstr ""
+
+#: page-template/template-employer-list-apply.php:40
+#: template-parts/content-account-sidebar.php:66
+msgid "List of Applicants"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:39
+#: template-parts/content-account-sidebar.php:74
+msgid "List of Applied Jobs"
+msgstr ""
+
+#: template-parts/content-account-sidebar.php:60
+msgid "List of Jobs"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-edit-job.php:115
+#: page-template/template-location.php:2
+#: template-parts/page-item/content-item-job.php:41
+msgid "Location"
+msgstr "Địa điểm"
+
+#: template-parts/content-sidebar-job.php:100
+#: template-parts/page-details/content-location-detail.php:37
+msgid "Locations"
+msgstr "Địa điểm"
+
+#: header.php:77
+msgid "Login"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:87
+msgid "Login before aplly"
+msgstr ""
+
+#: header.php:99 template-parts/content-account-sidebar.php:82
+msgid "Logout"
+msgstr "Đăng xuất"
+
+#: page-template/template-apply-job.php:109
+msgid "Male"
+msgstr ""
+
+#: page-template/template-apply-job.php:147
+msgid "More than 3 years"
+msgstr "Hơn 3 năm"
+
+#: page-template/template-apply-job.php:153
+#: page-template/template-apply-job.php:155
+#: page-template/template-candidate-list-apply.php:107
+#: page-template/template-employer-list-apply.php:134
+msgid "Most Recent Job"
+msgstr "Công việc gần đây nhất"
+
+#: header.php:94
+msgid "My account"
+msgstr "Tài khoản"
+
+#: template-parts/content-account-sidebar.php:46
+msgid "My Profile"
+msgstr "Hồ sơ của tôi"
+
+#: page-template/template-candidate-profile.php:33
+#: page-template/template-employer-profile.php:33
+#: template-parts/content-sidebar-job.php:30
+msgid "Name"
+msgstr "Họ và tên"
+
+#. Name of the template
+#: page-template/template-news.php:2
+msgid "News"
+msgstr "Tin tức"
+
+#: page-template/template-apply-job.php:128
+#: page-template/template-apply-job.php:174
+#: page-template/template-apply-job.php:241
+msgid "Next"
+msgstr "Tiếp theo"
+
+#: page-template/template-apply-job.php:191
+#: page-template/template-apply-job.php:217
+#: page-template/template-apply-job.php:229
+msgid "No"
+msgstr "Không"
+
+#: page-template/template-candidate-list-apply.php:237
+#: page-template/template-employer-list-apply.php:270
+#: page-template/template-employer-list-job.php:87
+msgid "No data..."
+msgstr "Chưa có dữ liệu"
+
+#: page-template/template-apply-job.php:144
+msgid "No experience"
+msgstr ""
+
+#: page-template/template-apply-job.php:111
+msgid "Other"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:75
+#: page-template/template-candidate-profile.php:40
+#: page-template/template-employer-list-apply.php:94
+#: page-template/template-employer-profile.php:40
+#: template-parts/content-sidebar-job.php:54
+msgid "Phone"
+msgstr "Số điện thoại"
+
+#: page-template/template-apply-job.php:87
+#: page-template/template-apply-job.php:91
+msgid "Phone Number"
+msgstr "Số điện thoại"
+
+#: template-parts/content-front-page.php:302
+msgid "Post a Job"
+msgstr "Đăng tin tuyển dụng"
+
+#: page-template/template-employer-edit-job.php:29
+msgid "Post Jobs"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:19
+#: page-template/template-employer-profile.php:19
+msgid "Profile"
+msgstr "Hồ sơ"
+
+#. Name of the template
+#: page-template/template-recruitment.php:2
+msgid "Recruitment"
+msgstr ""
+
+#: header.php:82
+msgid "Register as Candidate"
+msgstr ""
+
+#: header.php:87
+msgid "Register as Employer"
+msgstr ""
+
+#: template-parts/content-sidebar.php:26
+msgid "Related post"
+msgstr "Bài viết liên quan"
+
+#: page-template/template-employer-edit-job.php:140
+msgid "Required"
+msgstr "Bắt buộc"
+
+#: page-template/template-employer-edit-job.php:57
+#: template-parts/page-item/content-item-job.php:29
+msgid "Salary"
+msgstr "Thu nhập"
+
+#: template-parts/content-search-form.php:2
+#: template-parts/content-search-form.php:5
+msgid "Search"
+msgstr ""
+
+#: template-parts/content-front-page.php:89
+msgid "Search Jobs"
+msgstr "Tìm kiếm"
+
+#: page-template/template-apply-job.php:143
+#: page-template/template-apply-job.php:189
+#: page-template/template-apply-job.php:202
+#: page-template/template-apply-job.php:215
+msgid "Select"
+msgstr ""
+
+#: page-template/template-apply-job.php:108
+msgid "Select gender"
+msgstr ""
+
+#: page-template/template-contact.php:62
+msgid "SEND US AN ENQUIRY"
+msgstr "GỬI YÊU CẦU CHO CHÚNG TÔI"
+
+#: footer.php:27
+msgid "Socials"
+msgstr ""
+
+#: template-parts/page-item/content-item-job.php:35
+msgid "Start Date"
+msgstr "Bắt đầu"
+
+#: page-template/template-employer-edit-job.php:81
+msgid "Start date"
+msgstr "Ngày bắt đầu"
+
+#: page-template/template-candidate-list-apply.php:51
+#: page-template/template-employer-edit-job.php:72
+#: page-template/template-employer-list-apply.php:52
+msgid "Status"
+msgstr "Trạng thái"
+
+#: page-template/template-apply-job.php:272
+msgid "Submit"
+msgstr "Gửi"
+
+#: template-parts/content-sidebar.php:48
+msgid "Tags"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-team.php:2
+msgid "Teams"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-testimonial.php:2
+msgid "Testimonial"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:67
+msgid "Time work"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:52
+msgid "Title Job"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:62
+msgid "Total Slot"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:155
+#: page-template/template-employer-list-apply.php:182
+msgid "Updated Date"
+msgstr ""
+
+#: template-parts/content-front-page.php:431
+msgid "View all articles"
+msgstr "Xem tất cả bài viết"
+
+#: template-parts/content-sidebar-job.php:67
+msgid "Website"
+msgstr ""
+
+#: page-template/template-apply-job.php:197
+#: page-template/template-apply-job.php:200
+#: page-template/template-candidate-list-apply.php:131
+#: page-template/template-employer-list-apply.php:158
+msgid "When can you start working?"
+msgstr "Bạn có thể bắt đầu làm việc khi nào?"
+
+#: page-template/template-apply-job.php:205
+msgid "Within 1 month"
+msgstr "Trong vòng 1 tháng"
+
+#: page-template/template-apply-job.php:204
+msgid "Within 1 week"
+msgstr "Trong vòng 1 tuần"
+
+#: page-template/template-apply-job.php:57
+msgid "Work Experience"
+msgstr "Kinh nghiệm làm việc"
+
+#: page-template/template-apply-job.php:190
+#: page-template/template-apply-job.php:216
+#: page-template/template-apply-job.php:228
+msgid "Yes"
+msgstr "Có"

@@ -1,0 +1,2 @@
+<?php
+return ['project-id-version'=>'Agrilabour','report-msgid-bugs-to'=>'','pot-creation-date'=>'2026-02-24 14:55+0000','po-revision-date'=>'2026-02-24 14:55+0000','last-translator'=>'','language-team'=>'Vietnamese','language'=>'vi','plural-forms'=>'nplurals=1; plural=0;','mime-version'=>'1.0','content-type'=>'text/plain; charset=UTF-8','content-transfer-encoding'=>'8bit','x-generator'=>'Loco https://localise.biz/','x-loco-version'=>'2.8.1; wp-6.9.1; php-8.3.16','x-domain'=>'flyvisa','messages'=>['Hello'=>'Xin chào','Quit'=>'Thoát']];

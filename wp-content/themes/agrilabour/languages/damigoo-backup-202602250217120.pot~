@@ -1,0 +1,526 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Agrilabour\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-24 15:19+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.1; wp-6.9.1; php-8.3.16\n"
+"X-Domain: damigoo-team"
+
+#. Name of the template
+#: page-template/template-none.php:2
+msgid "404"
+msgstr ""
+
+#: template-parts/content-account-sidebar.php:54
+msgid "Add New Job"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:120
+#: page-template/template-employer-profile.php:78
+msgid "Address"
+msgstr ""
+
+#. Name of the theme
+msgid "Agrilabour"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:79
+msgid "Aplly for this job"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:59
+#: page-template/template-employer-list-apply.php:86
+msgid "Applied Date"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-apply-job.php:3
+msgid "Apply Jobs"
+msgstr ""
+
+#: page-template/template-apply-job.php:184
+#: page-template/template-apply-job.php:187
+#: page-template/template-candidate-list-apply.php:123
+#: page-template/template-employer-list-apply.php:150
+msgid "Are you physically fit for this job?"
+msgstr ""
+
+#: page-template/template-apply-job.php:223
+#: page-template/template-apply-job.php:225
+#: page-template/template-candidate-list-apply.php:147
+#: page-template/template-employer-list-apply.php:174
+msgid "Are you willing to work overtime?"
+msgstr ""
+
+#: page-template/template-apply-job.php:62
+msgid "Availability & Work Conditions"
+msgstr ""
+
+#: page-template/template-apply-job.php:170
+#: page-template/template-apply-job.php:237
+#: page-template/template-apply-job.php:288
+#: page-template/template-candidate-list-apply.php:168
+#: page-template/template-employer-edit-job.php:162
+#: page-template/template-employer-list-apply.php:195
+msgid "Back"
+msgstr ""
+
+#: page-template/template-apply-job.php:50
+msgid "Basic Information"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:125
+#: page-template/template-employer-profile.php:83
+msgid "Biographical"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-brands.php:2
+msgid "Brands"
+msgstr ""
+
+#: template-parts/content-front-page.php:119
+msgid "Browse Jobs"
+msgstr ""
+
+#: page-template/template-apply-job.php:211
+#: page-template/template-apply-job.php:213
+#: page-template/template-candidate-list-apply.php:139
+#: page-template/template-employer-list-apply.php:166
+msgid "Can you work in shifts?"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate.php:3
+#: page-template/template-employer-list-apply.php:78
+msgid "Candidate"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate-list-apply.php:3
+msgid "Candidate List Application"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-candidate-profile.php:3
+msgid "Candidate Profile"
+msgstr ""
+
+#: template-parts/content-sidebar.php:10
+msgid "Categories"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:93
+msgid "Category"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:67
+#: page-template/template-employer-profile.php:55
+#: template-parts/content-sidebar-job.php:37
+msgid "Company"
+msgstr ""
+
+#: page-template/template-employer-profile.php:71
+msgid "Company description"
+msgstr ""
+
+#: page-template/template-employer-profile.php:64
+msgid "Company URL"
+msgstr ""
+
+#: page-template/template-apply-job.php:68
+msgid "Confirmation"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-contact.php:2
+msgid "Contact"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:177
+msgid "Create"
+msgstr ""
+
+#: template-parts/content-front-page.php:284
+msgid "Create a new Account"
+msgstr ""
+
+#: page-template/template-apply-job.php:117
+#: page-template/template-apply-job.php:121
+#: page-template/template-candidate-list-apply.php:91
+#: page-template/template-employer-list-apply.php:118
+msgid "Current Location (City/Province)"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:77
+#: page-template/template-employer-list-apply.php:64
+msgid "CV File"
+msgstr ""
+
+#. Author of the theme
+msgid "Damigoo team"
+msgstr ""
+
+#: page-template/template-candidate.php:18
+#: page-template/template-employer.php:20
+#: template-parts/content-account-sidebar.php:40
+msgid "Dashboard"
+msgstr ""
+
+#: page-template/template-apply-job.php:95
+#: page-template/template-apply-job.php:98
+#: page-template/template-candidate-profile.php:55
+#: page-template/template-employer-list-apply.php:110
+msgid "Date of Birth"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-page.php:2
+msgid "Default page"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:173
+#: page-template/template-employer-edit-job.php:170
+#: page-template/template-employer-list-apply.php:200
+msgid "Delete"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:134
+msgid "Description"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:130
+msgid "Detail"
+msgstr ""
+
+#: page-template/template-apply-job.php:160
+#: page-template/template-apply-job.php:163
+#: page-template/template-candidate-list-apply.php:115
+#: page-template/template-employer-list-apply.php:142
+msgid "Do you have any license?"
+msgstr ""
+
+#: page-template/template-apply-job.php:138
+#: page-template/template-apply-job.php:141
+#: page-template/template-candidate-list-apply.php:99
+#: page-template/template-employer-list-apply.php:126
+msgid "Do you have experience in this type of job?"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:83
+#: page-template/template-candidate-profile.php:47
+#: page-template/template-employer-list-apply.php:102
+#: page-template/template-employer-profile.php:47
+#: template-parts/content-sidebar-job.php:44
+msgid "Email"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer.php:2
+msgid "Employer"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-edit-job.php:2
+msgid "Employer Edit Job"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:24
+msgid "Employer Information"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-list-apply.php:3
+msgid "Employer List Application"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-list-job.php:2
+msgid "Employer List Jobs"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-profile.php:3
+msgid "Employer Profile"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:87
+msgid "End date"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-job.php:2
+msgid "Featured Jobs"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:119
+#: template-parts/content-sidebar-job.php:144
+#: template-parts/content-sidebar-job.php:169
+msgid "Filter"
+msgstr ""
+
+#: template-parts/content-front-page.php:295
+msgid "Find a Job"
+msgstr ""
+
+#: template-parts/content-front-page.php:144
+msgid "Find Candidates"
+msgstr ""
+
+#: page-template/template-apply-job.php:77
+#: page-template/template-apply-job.php:81
+msgid "Full Name"
+msgstr ""
+
+#: page-template/template-apply-job.php:103
+#: page-template/template-apply-job.php:106
+#: page-template/template-candidate-profile.php:62
+msgid "Gender"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-workflow.php:2
+msgid "How It Works"
+msgstr ""
+
+#. Author URI of the theme
+msgid "https://damigoo.com/"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:48
+msgid "Information"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:146
+msgid "Interest"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-job-categories.php:2
+#: template-parts/content-sidebar-job.php:125
+msgid "Job Categories"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:104
+msgid "Job Type"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:150
+msgid "Job Types"
+msgstr ""
+
+#: template-parts/content-front-page.php:186
+msgid "Jobs"
+msgstr ""
+
+#: page-template/template-employer-list-job.php:27
+msgid "List Jobs"
+msgstr ""
+
+#: page-template/template-employer-list-apply.php:40
+#: template-parts/content-account-sidebar.php:66
+msgid "List of Applicants"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:39
+#: template-parts/content-account-sidebar.php:74
+msgid "List of Applied Jobs"
+msgstr ""
+
+#: template-parts/content-account-sidebar.php:60
+msgid "List of Jobs"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-employer-edit-job.php:115
+#: page-template/template-location.php:2
+msgid "Location"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:100
+#: template-parts/page-details/content-location-detail.php:37
+msgid "Locations"
+msgstr ""
+
+#: header.php:77
+msgid "Login"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:87
+msgid "Login before aplly"
+msgstr ""
+
+#: header.php:99 template-parts/content-account-sidebar.php:82
+msgid "Logout"
+msgstr ""
+
+#: page-template/template-apply-job.php:152
+#: page-template/template-apply-job.php:154
+#: page-template/template-candidate-list-apply.php:107
+#: page-template/template-employer-list-apply.php:134
+msgid "Most Recent Job"
+msgstr ""
+
+#: header.php:94
+msgid "My account"
+msgstr ""
+
+#: template-parts/content-account-sidebar.php:46
+msgid "My Profile"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:33
+#: page-template/template-employer-profile.php:33
+#: template-parts/content-sidebar-job.php:30
+msgid "Name"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-news.php:2
+msgid "News"
+msgstr ""
+
+#: page-template/template-apply-job.php:127
+#: page-template/template-apply-job.php:173
+#: page-template/template-apply-job.php:240
+msgid "Next"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:237
+#: page-template/template-employer-list-apply.php:270
+#: page-template/template-employer-list-job.php:87
+msgid "No data..."
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:75
+#: page-template/template-candidate-profile.php:40
+#: page-template/template-employer-list-apply.php:94
+#: page-template/template-employer-profile.php:40
+#: template-parts/content-sidebar-job.php:54
+msgid "Phone"
+msgstr ""
+
+#: page-template/template-apply-job.php:86
+#: page-template/template-apply-job.php:90
+msgid "Phone Number"
+msgstr ""
+
+#: template-parts/content-front-page.php:302
+msgid "Post a Job"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:29
+msgid "Post Jobs"
+msgstr ""
+
+#: page-template/template-candidate-profile.php:19
+#: page-template/template-employer-profile.php:19
+msgid "Profile"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-recruitment.php:2
+msgid "Recruitment"
+msgstr ""
+
+#: header.php:82
+msgid "Register as Candidate"
+msgstr ""
+
+#: header.php:87
+msgid "Register as Employer"
+msgstr ""
+
+#: template-parts/content-sidebar.php:26
+msgid "Related post"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:140
+msgid "Required"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:57
+msgid "Salary"
+msgstr ""
+
+#: template-parts/content-front-page.php:89
+msgid "Search Jobs"
+msgstr ""
+
+#: page-template/template-contact.php:62
+msgid "SEND US AN ENQUIRY"
+msgstr ""
+
+#: footer.php:27
+msgid "Socials"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:81
+msgid "Start date"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:51
+#: page-template/template-employer-edit-job.php:72
+#: page-template/template-employer-list-apply.php:52
+msgid "Status"
+msgstr ""
+
+#: page-template/template-apply-job.php:291
+msgid "Submit"
+msgstr ""
+
+#: template-parts/content-sidebar.php:48
+msgid "Tags"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-team.php:2
+msgid "Teams"
+msgstr ""
+
+#. Name of the template
+#: page-template/template-testimonial.php:2
+msgid "Testimonial"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:67
+msgid "Time work"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:52
+msgid "Title Job"
+msgstr ""
+
+#: page-template/template-employer-edit-job.php:62
+msgid "Total Slot"
+msgstr ""
+
+#: page-template/template-candidate-list-apply.php:155
+#: page-template/template-employer-list-apply.php:182
+msgid "Updated Date"
+msgstr ""
+
+#: template-parts/content-sidebar-job.php:67
+msgid "Website"
+msgstr ""
+
+#: page-template/template-apply-job.php:196
+#: page-template/template-apply-job.php:199
+#: page-template/template-candidate-list-apply.php:131
+#: page-template/template-employer-list-apply.php:158
+msgid "When can you start working?"
+msgstr ""
+
+#: page-template/template-apply-job.php:56
+msgid "Work Experience"
+msgstr ""

@@ -7,7 +7,7 @@ $tags = (!empty($tax) && is_array($tax)) ? $tax['tags'] : [];
 <aside class="sidebar">
     <?php echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?>
     <div class="sidebar-box sidebar-category">
-        <h3 class="sidebar-title"><?php _e('Categories', TEXTDOMAIN); ?></h3>
+        <h3 class="sidebar-title"><?php _e('Categories', 'damigoo-team'); ?></h3>
         <ul class="sidebar-list">
             <?php
             if (!empty($categories) && is_array($categories)) {
@@ -23,7 +23,7 @@ $tags = (!empty($tax) && is_array($tax)) ? $tax['tags'] : [];
         </ul>
     </div>
     <div class="sidebar-box sidebar-post">
-        <h3 class="sidebar-title"><?php _e('Related post', TEXTDOMAIN); ?></h3>
+        <h3 class="sidebar-title"><?php _e('Related post', 'damigoo-team'); ?></h3>
         <?php
         if (!empty($news) && is_array($news)) {
             foreach ($news as $item) { ?>
@@ -45,7 +45,7 @@ $tags = (!empty($tax) && is_array($tax)) ? $tax['tags'] : [];
         } ?>
     </div>
     <div class="sidebar-box sidebar-category">
-        <h3 class="sidebar-title"><?php _e('Tags', TEXTDOMAIN); ?></h3>
+        <h3 class="sidebar-title"><?php _e('Tags', 'damigoo-team'); ?></h3>
         <ul class="sidebar-list">
             <?php
             if (!empty($tags) && is_array($tags)) {

@@ -24,7 +24,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-12">
                     <h3 class="footer__title">
-                        <?php _e('Socials', TEXTDOMAIN); ?>
+                        <?php _e('Socials', 'damigoo-team'); ?>
                     </h3>
                     <ul class="footer__socials">
                         <?php

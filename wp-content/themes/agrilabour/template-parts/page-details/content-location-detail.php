@@ -34,7 +34,7 @@ $locations = get_location_list();
                     <aside class="sidebar">
                         <div class="sidebar-box sidebar-category">
                             <h3 class="sidebar-title">
-                                <?php _e('Locations', TEXTDOMAIN); ?>
+                                <?php echo _e('Locations', 'damigoo-team'); ?>
                             </h3>
                             <ul class="sidebar-list">
                                 <?php

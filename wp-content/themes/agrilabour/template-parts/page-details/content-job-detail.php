@@ -43,7 +43,11 @@ $job_obj = get_job_list(9, $paged,
 );
 
 $employer_infor = get_employer_infor($employer_id);
+
+
 ?>
+
+
 <div class="template-single-page">
     <section class="template-header" <?php echo $banner_attr; ?>>
         <div class="template-header__overlay"></div>

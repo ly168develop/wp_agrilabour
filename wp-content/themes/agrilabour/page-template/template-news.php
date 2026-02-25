@@ -21,7 +21,7 @@ $banner_attr = $banner_url != '' ? 'style="background-image: url(' . esc_url($ba
         <div class="template-header__overlay"></div>
         <div class="container">
             <div class="template-header__content">
-                <h2><?php echo esc_html($post?->post_title); ?></h2>
+                <h2><?php echo esc_html($term_id > 0 ? $term_title : $post?->post_title); ?></h2>
             </div>
             <?php create_custom_breadcrumb(); ?>
         </div>
@@ -35,7 +35,7 @@ $banner_attr = $banner_url != '' ? 'style="background-image: url(' . esc_url($ba
                         if (!empty($news) && is_array($news)) {
                             foreach ($news as $key => $item) { ?>
                                 <div class="col-lg-4 col-md-6 col-sm-12">
-                                    <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-news', ['item' => $item, 'key'  => $key]); ?>
+                                    <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-news', ['item' => $item, 'key' => $key]); ?>
                                 </div>
                                 <?php
                             }

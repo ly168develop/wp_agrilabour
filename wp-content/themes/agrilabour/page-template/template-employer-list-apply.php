@@ -37,7 +37,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                 <h3><?php echo esc_html($applications[0]->job_title); ?></h3>
                             <?php
                             } else { ?>
-                                <h3><?php _e('List of Applicants', TEXTDOMAIN); ?></h3>
+                                <h3><?php _e('List of Applicants', 'damigoo-team'); ?></h3>
                             <?php
                             } ?>
                         </div>
@@ -49,7 +49,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                         <div class="row">
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Status', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Status', 'damigoo-team'); ?></label>
                                                     <select name="status" id="application_status">
                                                         <?php foreach (APP_STATUS as $status): ?>
                                                             <option value="<?= esc_attr($status); ?>" <?= selected($applications[0]->status, $status); ?>>
@@ -61,7 +61,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('CV File', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('CV File', 'damigoo-team'); ?></label>
                                                     <?php
                                                     if ($applications[0]->cv_file && $applications[0]->cv_file['url']) { ?>
                                                         <p>
@@ -75,7 +75,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Candidate', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Candidate', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->candidate_name); ?>
                                                     </p>
@@ -83,7 +83,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Applied Date', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Applied Date', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html(format_date($applications[0]->created_at, 'm/d/Y')); ?>
                                                     </p>
@@ -91,7 +91,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Phone', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Phone', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->candidate_phone); ?>
                                                     </p>
@@ -99,7 +99,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Email', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Email', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->candidate_email); ?>
                                                     </p>
@@ -107,7 +107,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Date of Birth', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Date of Birth', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->candidate_birth); ?>
                                                     </p>
@@ -115,7 +115,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Current Location (City/Province)', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Current Location (City/Province)', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->candidate_address); ?>
                                                     </p>
@@ -123,7 +123,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Do you have experience in this type of job?', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Do you have experience in this type of job?', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->experience); ?>
                                                     </p>
@@ -131,7 +131,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Most Recent Job', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Most Recent Job', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->most_recent_job); ?>
                                                     </p>
@@ -139,7 +139,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Do you have any license?', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Do you have any license?', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->has_license); ?>
                                                     </p>
@@ -147,7 +147,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Are you physically fit for this job?', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Are you physically fit for this job?', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->physically_fit ? 'Yes' : 'No'); ?>
                                                     </p>
@@ -155,7 +155,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('When can you start working?', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('When can you start working?', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->start_work_date); ?>
                                                     </p>
@@ -163,7 +163,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Can you work in shifts?', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Can you work in shifts?', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->can_work_shifts ? 'Yes' : 'No'); ?>
                                                     </p>
@@ -171,7 +171,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Are you willing to work overtime?', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Are you willing to work overtime?', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html($applications[0]->willing_overtime ? 'Yes' : 'No'); ?>
                                                     </p>
@@ -179,7 +179,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             </div>
                                             <div class="col-6 mb-2">
                                                 <div class="form-group">
-                                                    <label><?php _e('Updated Date', TEXTDOMAIN); ?></label>
+                                                    <label><?php _e('Updated Date', 'damigoo-team'); ?></label>
                                                     <p class="form-input">
                                                         <?php echo esc_html(format_date($applications[0]->updated_at == '' ? $applications[0]->created_at : $applications[0]->updated_at, 'm/d/Y')); ?>
                                                     </p>
@@ -192,12 +192,12 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                             <div class="form__act-wrapper">
                                                 <a href="<?php echo esc_url(wp_get_referer()); ?>" class="btn btn-warning">
                                                     <i class="fa-solid fa-arrow-left-long"></i>
-                                                    <?php _e('Back', TEXTDOMAIN); ?>
+                                                    <?php _e('Back', 'damigoo-team'); ?>
                                                 </a>
                                                 <button class="btn btn-danger btn_delete_application"
                                                     data-id="<?php echo esc_attr($application_id); ?>"
                                                     data-reload="1">
-                                                    <?php _e('Delete', TEXTDOMAIN); ?>
+                                                    <?php _e('Delete', 'damigoo-team'); ?>
                                                     <i class="fa-solid fa-trash-can"></i>
                                                 </button>
                                             </div>
@@ -267,7 +267,7 @@ if ($application_id > 0 && $action === 'edit' && empty($applications)) {
                                                 } else { ?>
                                                     <tr>
                                                         <td colspan="7" class="text-center text-muted">
-                                                            <?php _e('No data...', TEXTDOMAIN); ?>
+                                                            <?php _e('No data...', 'damigoo-team'); ?>
                                                         </td>
                                                     </tr>
                                                 <?php
