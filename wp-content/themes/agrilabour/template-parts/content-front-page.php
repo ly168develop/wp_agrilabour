@@ -21,9 +21,6 @@ $recruitment_page = get_introduce_template_page(TEMPLATES_PAGE . '-recruitment.p
 $featured_job_page = get_introduce_template_page(TEMPLATES_PAGE . '-job.php');
 $job_categories_page = get_introduce_template_page(TEMPLATES_PAGE . '-job-categories.php');
 
-$employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php');
-$employer_edit_job_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer-edit-job.php', true, $employer_page?->ID ?? 0);
-
 $locations = get_location_list();
 ?>
 <div class="front-page">
@@ -37,9 +34,8 @@ $locations = get_location_list();
                     <source src="<?php echo esc_url($banner[0]['banner_video_url']); ?>" type="video/mp4">
                 </video>
                 <div class="banner__overlay"></div>
-            <?php
+                <?php
             } ?>
-
             <div class="banner__content">
                 <div class="banner__title">
                     <h1 <?php echo $banner[0]['banner_video_url'] !== '' ? 'class="text-white"' : '' ?>>
@@ -64,7 +60,7 @@ $locations = get_location_list();
                                         <option value="<?php echo esc_attr($item->term_id); ?>">
                                             <?php echo esc_html($item->name); ?>
                                         </option>
-                                <?php
+                                        <?php
                                     }
                                 } ?>
                             </select>
@@ -79,7 +75,7 @@ $locations = get_location_list();
                                     foreach ($locations as $item) { ?>
                                         <option value="<?php echo esc_attr($item['id']); ?>"><?php echo esc_html($item['title']); ?>
                                         </option>
-                                <?php
+                                        <?php
                                     }
                                 } ?>
                             </select>
@@ -94,7 +90,7 @@ $locations = get_location_list();
                 </form>
             </div>
         </section>
-    <?php
+        <?php
     } ?>
     <section class="section-wrapper action">
         <div class="container">
@@ -186,7 +182,7 @@ $locations = get_location_list();
                                             <?php _e('Jobs', 'damigoo-team'); ?></span>
                                     </a>
                                 </div>
-                        <?php
+                                <?php
                             }
                         } ?>
                     </div>
@@ -215,7 +211,7 @@ $locations = get_location_list();
                             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
                                 <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-job', ['item' => $item, 'key' => $key]); ?>
                             </div>
-                    <?php
+                            <?php
                         }
                     } ?>
                 </div>
@@ -260,7 +256,7 @@ $locations = get_location_list();
                                     </div>
                                 </div>
                             </div>
-                    <?php
+                            <?php
                         }
                     } ?>
                 </div>
@@ -280,30 +276,20 @@ $locations = get_location_list();
                 </p>
                 <?php
                 if (!is_user_logged_in()) { ?>
-                    <a href="#" class="btn btn-thirt">
-                        <?php _e('Create a new Account', 'damigoo-team'); ?>
+                    <a href="<?php echo esc_url(wp_registration_url()); ?>&type=employer" class="btn btn-thirt">
+                        <?php _e('Sign Up as a Recruiter', 'damigoo-team'); ?>
                         <i class="fa-solid fa-arrow-right-long"></i>
                     </a>
                     <?php
                 } else {
-                    $user = wp_get_current_user();
-                    if (
-                        !current_user_can('administrator') &&
-                        !in_array('employer', $user->roles, true)
-                    ) { ?>
-                        <a href="#" class="btn btn-secondary">
-                            <?php _e('Find a Job', 'damigoo-team'); ?>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                        </a>
-                    <?php
-                    } else { ?>
+                    if (is_user_employer()) { ?>
                         <div class="employer-cta__actions">
-                            <a href="<?php echo esc_url($employer_edit_job_page?->url); ?>" class="btn btn-secondary">
-                                <?php _e('Post a Job', 'damigoo-team'); ?>
+                            <a href="<?php echo esc_url(admin_url('post-new.php?post_type='. CPT_PAGE['JOB'])); ?>" class="btn btn-secondary">
+                                <?php _e('Add New Job', 'damigoo-team'); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
                         </div>
-                <?php
+                        <?php
                     }
                 } ?>
             </div>
@@ -329,7 +315,7 @@ $locations = get_location_list();
                                         $testimonial_thumbnail = $item['testimonial_thumbnail']['sizes']['thumbnail'];
                                     }
 
-                            ?>
+                                    ?>
                                     <div class="swiper-slide">
                                         <div class="testimonial__left">
                                             <div class="testimonial__content">
@@ -355,7 +341,7 @@ $locations = get_location_list();
                                             </div>
                                         </div>
                                     </div>
-                            <?php
+                                    <?php
                                 }
                             } ?>
                         </div>
@@ -370,11 +356,6 @@ $locations = get_location_list();
                             <p class="line-2">
                                 <?php echo esc_html($testimonial_page?->subtitle); ?>
                             </p>
-
-                            <a href="#" class="btn">
-                                <?php _e('Get Started Now', 'damigoo-team'); ?>
-                                <i class="fa-solid fa-arrow-right-long"></i>
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -405,7 +386,7 @@ $locations = get_location_list();
                                         alt="Brand <?php echo esc_attr($key + 1); ?>">
                                 </a>
                             </div>
-                    <?php
+                            <?php
                         }
                     } ?>
                 </div>
@@ -441,7 +422,7 @@ $locations = get_location_list();
                         <div class="col-lg-3 col-md-6 col-sm-12">
                             <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-news', ['item' => $item, 'key' => $key]); ?>
                         </div>
-                <?php
+                        <?php
                     }
                 } ?>
             </div>

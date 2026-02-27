@@ -20,7 +20,6 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 	<meta charset="<?php bloginfo('charset'); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
-	<!-- fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<?php wp_head(); ?>
@@ -52,23 +51,19 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 							?>
 						</ul>
 						<ul class="header__icons">
+							<?php
+							if (!empty($GLOBALS['infor']['socials']) && is_array($GLOBALS['infor']['socials'])) {
+								foreach ($GLOBALS['infor']['socials'] as $item) { ?>
+									<li class="header__icon">
+										<a href="<?php echo esc_url($item['contact_social_url']); ?>">
+											<?php echo $item['contact_social_icon']; ?>
+										</a>
+									</li>
+									<?php
+								}
+							} ?>
 							<li class="header__icon">
-								<a href="">
-									<i class="fa-brands fa-facebook"></i>
-								</a>
-							</li>
-							<li class="header__icon">
-								<a href="">
-									<i class="fa-brands fa-linkedin-in"></i>
-								</a>
-							</li>
-							<li class="header__icon">
-								<a href="">
-									<i class="fa-brands fa-instagram"></i>
-								</a>
-							</li>
-							<li class="header__icon">
-								<a href="">
+								<a href="tel:<?php echo esc_attr($GLOBALS['infor']['phone']); ?>">
 									<i class="fa-solid fa-phone-volume"></i>
 								</a>
 							</li>
