@@ -280,8 +280,6 @@ if (!function_exists('get_job_list')) {
 
                 'job_salary' => get_custom_field_by_post_id('job_salary', $post_id),
                 'job_slot' => get_custom_field_by_post_id('job_slot', $post_id),
-                'job_required' => get_custom_field_by_post_id('job_required', $post_id),
-                'job_interest' => get_custom_field_by_post_id('job_interest', $post_id),
                 'job_start_date' => get_custom_field_by_post_id('job_start_date', $post_id),
 
                 'job_category' => $job_category[0]['name'] ?? '',
@@ -451,8 +449,6 @@ if (!function_exists('get_job_detail')) {
             'application_end_date' => get_custom_field_by_post_id('job_application_end_date', $post_id),
             'job_category' => get_categories_by_post_id($post_id, 'job_category'),
             'job_type' => get_categories_by_post_id($post_id, 'job_type'),
-            'job_required' => get_custom_field_by_post_id('job_required', $post_id),
-            'job_interest' => get_custom_field_by_post_id('job_interest', $post_id),
         ];
     }
 }
@@ -500,8 +496,6 @@ if (!function_exists('handle_create_job')) {
         update_field('job_salary', sanitize_text_field($_POST['job_salary'] ?? ''), $job_id);
         update_field('job_slot', (int) ($_POST['job_slot'] ?? 0), $job_id);
         update_field('job_company', $company?->id, $job_id);
-        update_field('job_required', wp_kses_post($_POST['job_required'] ?? ''), $job_id);
-        update_field('job_interest', wp_kses_post($_POST['job_interest'] ?? ''), $job_id);
         update_field('job_status', sanitize_text_field($_POST['job_status'] ?? ''), $job_id);
 
         if (!empty($_POST['job_start_date'])) {
@@ -584,8 +578,6 @@ if (!function_exists('handle_update_job')) {
         // ===== ACF =====
         update_field('job_salary', sanitize_text_field($_POST['job_salary'] ?? ''), $job_id);
         update_field('job_slot', (int) ($_POST['job_slot'] ?? 0), $job_id);
-        update_field('job_required', wp_kses_post($_POST['job_required'] ?? ''), $job_id);
-        update_field('job_interest', wp_kses_post($_POST['job_interest'] ?? ''), $job_id);
         update_field('job_status', sanitize_text_field($_POST['job_status'] ?? 'Draft'), $job_id);
         if (!empty($_POST['job_start_date'])) {
             $job_start_date = str_replace('-', '', sanitize_text_field($_POST['job_start_date']));

@@ -136,18 +136,6 @@ $location = get_location_list();
                                                                 <?php echo wp_kses_post($job_detail?->content); ?>
                                                             </textarea>
                                                         </div>
-                                                        <div class="form-group">
-                                                            <label for=""><?php _e('Required', 'damigoo-team'); ?></label>
-                                                            <textarea name="job_required" rows="10" class="ckeditor">
-                                                                <?php echo wp_kses_post($job_detail?->job_required); ?>
-                                                            </textarea>
-                                                        </div>
-                                                        <div class="form-group">
-                                                            <label for=""><?php _e('Interest', 'damigoo-team'); ?></label>
-                                                            <textarea name="job_interest" rows="10" class="ckeditor">
-                                                                <?php echo wp_kses_post($job_detail?->job_interest); ?>
-                                                            </textarea>
-                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
