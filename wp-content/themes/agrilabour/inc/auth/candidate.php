@@ -1,10 +1,15 @@
 <?php
+if (!defined('ABSPATH'))
+    exit;
+/**
+ * ===============================
+ * MENU
+ * ===============================
+ */
 add_action('admin_menu', function () {
-
     if (!is_user_candidate()) {
         return;
     }
-
     add_menu_page(
         'My Applied Jobs',
         'My Applied Jobs',
@@ -16,46 +21,9 @@ add_action('admin_menu', function () {
     );
 });
 
+// Hook Delete
+add_action('admin_post_delete_apply_job', 'candidate_delete_apply_job');
 
-/**
- * Delete handler
- */
-add_action('admin_post_delete_apply_job', function () {
-
-    if (!is_user_candidate()) {
-        wp_die('Permission denied');
-    }
-
-    if (empty($_GET['id']) || empty($_GET['_wpnonce'])) {
-        wp_die('Invalid request');
-    }
-
-    $id = intval($_GET['id']);
-
-    if (!wp_verify_nonce($_GET['_wpnonce'], 'delete_apply_job_' . $id)) {
-        wp_die('Nonce invalid');
-    }
-
-    global $wpdb;
-    $table = $wpdb->prefix . 'apply_jobs';
-
-    $wpdb->delete(
-        $table,
-        [
-            'id' => $id,
-            'candidate_id' => get_current_user_id()
-        ],
-        ['%d', '%d']
-    );
-
-    wp_redirect(admin_url('admin.php?page=candidate-applicants'));
-    exit;
-});
-
-
-/**
- * Main page (LIST + DETAIL chung 1 function)
- */
 function candidate_applicants_page()
 {
     $user_id = get_current_user_id();
@@ -67,6 +35,8 @@ function candidate_applicants_page()
         $is_detail = true;
     }
 
+    show_message_action();
+
     $data = get_applications($user_id, 'candidate', $application_id);
 
     if ($is_detail) {
@@ -75,7 +45,6 @@ function candidate_applicants_page()
         candidate_render_applicants_list($data);
     }
 }
-
 function candidate_render_applicants_list($data)
 {
     ?>
@@ -126,7 +95,7 @@ function candidate_render_applicants_list($data)
                             <?php echo esc_html(format_date($item->created_at, 'm/d/Y')); ?>
                         </td>
                         <td>
-                            <a href="<?php echo esc_url($detail_url); ?>" class="btn btn-success">
+                            <a href="<?php echo esc_url($detail_url); ?>" class="btn">
                                 View
                             </a>
                             <a href="<?php echo esc_url($delete_url); ?>" class="btn btn-danger">
@@ -148,7 +117,6 @@ function candidate_render_applicants_list($data)
     </table>
     <?php
 }
-
 function candidate_render_applicant_detail($data)
 {
     if (!empty($data)) {
@@ -164,7 +132,7 @@ function candidate_render_applicant_detail($data)
                     <div class="item">
                         <label for="">Status</label>
                         <div class="item-value">
-                            <?php echo esc_html($data[0]->status); ?>
+                            <?php echo esc_html(ucfirst($data[0]->status)); ?>
                         </div>
                     </div>
                 </div>
@@ -281,4 +249,40 @@ function candidate_render_applicant_detail($data)
         <?php
     } ?>
 <?php
+}
+function candidate_delete_apply_job()
+{
+    if (!is_user_candidate()) {
+        wp_die('Permission denied');
+    }
+
+    if (empty($_GET['id']) || empty($_GET['_wpnonce'])) {
+        wp_die('Invalid request');
+    }
+
+    $id = intval($_GET['id']);
+
+    if (!wp_verify_nonce($_GET['_wpnonce'], 'delete_apply_job_' . $id)) {
+        wp_die('Nonce invalid');
+    }
+
+    global $wpdb;
+    $table = $wpdb->prefix . 'apply_jobs';
+
+    $deleted = $wpdb->delete(
+        $table,
+        [
+            'id' => $id,
+            'candidate_id' => get_current_user_id()
+        ],
+        ['%d', '%d']
+    );
+
+    $args = [
+        'page' => 'candidate-applicants',
+        'delete' => $deleted !== false ? 'success' : 'fail'
+    ];
+    $redirect_url = add_query_arg($args, admin_url('admin.php'));
+    wp_redirect($redirect_url);
+    exit;
 }

@@ -193,6 +193,9 @@ table.plugins {
 .btn-back {
     margin-top: 16px !important;
 }
+.cs-notice{
+    margin-left: 0 !important;
+}
 
 .admin-table {
     width: 100%;
@@ -333,6 +336,7 @@ table.plugins {
 
     .inner {
         width: 50%;
+        border-bottom: 1px solid #f1f1f1;
 
         .item {
             border-radius: 8px;

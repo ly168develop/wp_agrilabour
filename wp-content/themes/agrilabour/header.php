@@ -28,7 +28,6 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
-	<?php WP_Flash_Message::display(); ?>
 	<div class="header__top">
 		<div class="container">
 			<div class="row">
@@ -41,6 +40,17 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 				</div>
 				<div class="col-md-6 col-sm-12">
 					<div class="header__infor">
+						<ul class="header__icons header__languages">
+							<?php
+							if (function_exists('pll_the_languages')) {
+								pll_the_languages(array(
+									'dropdown' => 0,
+									'show_names' => 0,
+									'show_flags' => 1,
+								));
+							}
+							?>
+						</ul>
 						<ul class="header__icons">
 							<li class="header__icon">
 								<a href="">
@@ -94,7 +104,7 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 												<?php _e('My account', 'damigoo-team'); ?>
 											</a>
 										</li>
-										<li>
+										<li class="d-none">
 											<a href="<?php echo esc_url($account_url); ?>">
 												<?php _e('My account', 'damigoo-team'); ?>
 											</a>

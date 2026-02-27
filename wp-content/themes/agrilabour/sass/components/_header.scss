@@ -26,7 +26,7 @@
         display: flex;
         align-items: center;
         list-style: none;
-        padding: 0 16px;
+        padding: 0 10px;
         position: relative;
 
         &:not(:last-child) {
@@ -38,6 +38,42 @@
                 background-color: $color-white;
                 right: 0;
                 top: 0;
+            }
+        }
+    }
+
+    &__languages {
+        padding-right: 20px;
+
+        .lang-item {
+            margin: 0 0 0 4px;
+            position: relative;
+            display: flex;
+
+            a {
+                display: inline-block;
+                position: relative;
+            }
+
+            img {
+                width: 26px !important;
+                height: 19px !important;
+                display: block;
+            }
+
+            a::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                transition: 0.2s ease;
+            }
+
+            &:hover a::after {
+                background: rgba(255, 255, 255, 0.15);
+            }
+            &.current-lang a::after {
+                background: transparent;
             }
         }
     }
@@ -76,7 +112,8 @@
 
             &:hover {
                 background-color: $color-border;
-                a{
+
+                a {
                     color: $color-primary !important;
                 }
             }

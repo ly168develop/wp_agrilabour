@@ -19,7 +19,7 @@ require get_template_directory() . '/inc/utils.php';
 // Init admin setting
 require get_template_directory() . '/inc/admin/admin-setting.php';
 require get_template_directory() . '/inc/admin/company-owner-metabox.php';
-require get_template_directory() . '/inc/auth/register-roles.php';
+
 // SEO meta
 require get_template_directory() . '/inc/seo-meta.php';
 
@@ -28,11 +28,8 @@ add_action('wp_head', 'init_script_extra');
 // Create custom tables
 require get_template_directory() . '/inc/create-tables.php';
 
-// Loading candidate admin
-require get_template_directory() . '/inc/auth/candidate.php';
-require get_template_directory() . '/inc/auth/employer.php';
-
-
+// Loading auth admin
+require get_template_directory() . '/inc/auth/index.php';
 
 if (!function_exists('init_theme')) {
 	function init_theme()
