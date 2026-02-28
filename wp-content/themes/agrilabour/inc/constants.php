@@ -23,5 +23,6 @@ define('CPT_PAGE', array(
 define('NONE_IMAGE', DEF_IMAGES . '/no-image.png');
 define('AVATAR_NONE_IMAGE', DEF_IMAGES . '/avatar-no-image.png');
 define('TOTAL_POST_LIMIT', 12);
+define('TOTAL_JOB_LIMIT', 8);
 
 define('APP_STATUS', ['applied', 'reviewing', 'interview', 'rejected', 'hired']);

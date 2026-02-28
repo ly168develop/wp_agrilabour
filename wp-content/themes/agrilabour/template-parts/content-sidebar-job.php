@@ -15,7 +15,9 @@ $job_id = get_query_var('job_id');
 $employer_infor = get_query_var('employer_infor');
 ?>
 <aside class="sidebar">
-    <!-- <?php echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?> -->
+    <?php
+    set_query_var('is_search_job', 1);
+    echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?>
     <?php
     if ($employer_infor) { ?>
         <div class="sidebar-box sidebar-category">

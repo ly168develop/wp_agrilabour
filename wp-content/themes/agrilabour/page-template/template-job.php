@@ -62,11 +62,13 @@ if (!empty($location_ids_checked)) {
     $meta_filters['job_location'] = $location_ids_checked;
 }
 
+$keyword = $_GET['s'] ?? '';
+
 $job_obj = get_job_list(
     9,
     $paged,
     $tax_filters,
-    $meta_filters
+    $meta_filters,
 );
 $jobs = $job_obj?->data ?? [];
 

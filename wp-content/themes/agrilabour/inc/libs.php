@@ -1735,7 +1735,7 @@ if (!function_exists('create_custom_breadcrumb')) {
             // echo esc_html($pt_obj->labels->name);
             echo esc_html(__($pt_obj->labels->name, 'damigoo-team'));
         } elseif (is_search()) {
-            echo " $sep Kết quả tìm kiếm";
+            echo _e(" $sep Search results", "damigoo-team");
         } elseif (is_404()) {
             echo " $sep 404";
         }
@@ -1854,7 +1854,7 @@ if (!function_exists('get_related_posts')) {
 
             if (!empty($categories)) {
                 $more_ids = get_posts([
-                    'post_type' => 'post',
+                    'post_type' => $post_type,
                     'posts_per_page' => $limit - count($related_ids),
                     'post__not_in' => array_merge([$post_id], $related_ids),
                     'category__in' => $categories,
@@ -1870,7 +1870,7 @@ if (!function_exists('get_related_posts')) {
         // Fallback nếu vẫn thiếu
         if (count($related_ids) < $limit) {
             $fallback = get_posts([
-                'post_type' => 'post',
+                'post_type' => $post_type,
                 'posts_per_page' => $limit - count($related_ids),
                 'post__not_in' => array_merge([$post_id], $related_ids),
                 'orderby' => 'date',

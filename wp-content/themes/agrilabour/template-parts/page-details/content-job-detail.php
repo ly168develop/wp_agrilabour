@@ -9,45 +9,12 @@ $banner_attr = $banner_url != '' ? 'style="background-image: url(' . esc_url($ba
 $job_cat = get_job_tax_list('job_category');
 $job_type = get_job_tax_list('job_type');
 $locations = get_location_list();
-
 $cate_ids_checked = [];
-if (!empty($_GET['catids'])) {
-    $cate_ids_checked = array_map(
-        'intval',
-        explode(',', sanitize_text_field($_GET['catids']))
-    );
-}
 $type_ids_checked = [];
-if (!empty($_GET['typeids'])) {
-    $type_ids_checked = array_map(
-        'intval',
-        explode(',', sanitize_text_field($_GET['typeids']))
-    );
-}
 $location_ids_checked = [];
-if (!empty($_GET['locids'])) {
-    $location_ids_checked = array_map(
-        'intval',
-        explode(',', sanitize_text_field($_GET['locids']))
-    );
-}
-
-$job_obj = get_job_list(9, $paged, 
-    [
-        'job_category' => $cate_ids_checked, 
-        'job_type' => $type_ids_checked
-    ],
-    [
-        'job_location' => $location_ids_checked,
-    ]
-);
-
 $employer_infor = get_employer_infor($employer_id);
-
-
+$related_jobs = get_related_jobs($post_id, 4);
 ?>
-
-
 <div class="template-single-page">
     <section class="template-header" <?php echo $banner_attr; ?>>
         <div class="template-header__overlay"></div>
@@ -71,7 +38,7 @@ $employer_infor = get_employer_infor($employer_id);
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-12">
-                    <?php 
+                    <?php
                     set_query_var('type_ids_checked', $type_ids_checked);
                     set_query_var('job_type', $job_type);
 
@@ -85,6 +52,31 @@ $employer_infor = get_employer_infor($employer_id);
                     set_query_var('employer_infor', $employer_infor);
 
                     get_template_part(TEMPLATES_PARTS, 'sidebar-job'); ?>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-wrapper featured border-bottom">
+        <div class="container">
+            <div class="section-header">
+                <h3 class="section-title">
+                    <?php _e('Related Jobs', 'damigoo-team'); ?>
+                    <p class="section-line"></p>
+                </h3>
+            </div>
+            <div class="section-content">
+                <div class="swiper job__swiper p-4">
+                    <div class="swiper-wrapper">
+                        <?php
+                        if (!empty($related_jobs) && is_array($related_jobs)) {
+                            foreach ($related_jobs as $key => $item) { ?>
+                                <div class="swiper-slide">
+                                    <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-job', ['item' => $item, 'key' => $key]); ?>
+                                </div>
+                                <?php
+                            }
+                        } ?>
+                    </div>
                 </div>
             </div>
         </div>

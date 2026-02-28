@@ -1,7 +1,7 @@
 <?php
 $banner = get_banner_list();
 $job_cat = get_job_tax_list('job_category');
-$job_obj = get_job_list(8);
+$job_obj = get_job_list(TOTAL_JOB_LIMIT);
 $jobs = $job_obj?->data ?? [];
 
 $workflow_page = get_introduce_template_page(TEMPLATES_PAGE . '-workflow.php', ['workflow']);
@@ -53,7 +53,7 @@ $locations = get_location_list();
                             <div class="banner__input-icon">
                                 <i class="fa-solid fa-hand-holding-droplet"></i>
                             </div>
-                            <select name="locids">
+                            <select name="catids">
                                 <?php
                                 if (!empty($job_cat) && is_array($job_cat)) {
                                     foreach ($job_cat as $item) { ?>

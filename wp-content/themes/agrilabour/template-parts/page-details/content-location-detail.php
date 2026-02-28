@@ -4,8 +4,9 @@ $post_id = $post?->ID ?? 0;
 
 $banner_url = get_the_post_thumbnail_url($post_id, 'full') ?? '';
 $banner_attr = $banner_url != '' ? 'style="background-image: url(' . esc_url($banner_url) . '); "' : '';
-
 $locations = get_location_list();
+$job_obj = get_job_list(TOTAL_JOB_LIMIT, 1, [], ['job_location' => $post_id]);
+$jobs = $job_obj?->data ?? [];
 
 ?>
 <div class="template-single-page">
@@ -51,6 +52,31 @@ $locations = get_location_list();
                             </ul>
                         </div>
                     </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-wrapper featured border-bottom">
+        <div class="container">
+            <div class="section-header">
+                <h3 class="section-title">
+                    <?php _e('Jobs In This Location', 'damigoo-team'); ?>
+                    <p class="section-line"></p>
+                </h3>
+            </div>
+            <div class="section-content">
+                <div class="swiper job__swiper p-4">
+                    <div class="swiper-wrapper">
+                        <?php
+                        if (!empty($jobs) && is_array($jobs)) {
+                            foreach ($jobs as $key => $item) { ?>
+                                <div class="swiper-slide">
+                                    <?php get_template_part(TEMPLATES_PARTS_ITEM, 'item-job', ['item' => $item, 'key' => $key]); ?>
+                                </div>
+                                <?php
+                            }
+                        } ?>
+                    </div>
                 </div>
             </div>
         </div>

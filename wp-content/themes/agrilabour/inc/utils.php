@@ -147,7 +147,7 @@ if (!function_exists('get_job_tax_list')) {
 }
 
 if (!function_exists('get_job_list')) {
-    function get_job_list($limit, $paged = 1, $filters = [], $meta_filters = [])
+    function get_job_list($limit, $paged = 1, $filters = [], $meta_filters = [], $keyword = '')
     {
         $args = [
             'post_type' => CPT_PAGE['JOB'],
@@ -158,6 +158,10 @@ if (!function_exists('get_job_list')) {
             'order' => 'DESC',
             'fields' => 'ids',
         ];
+
+        if (!empty($keyword)) {
+            $args['s'] = sanitize_text_field($keyword);
+        }
 
         /**
          * =========================
@@ -322,6 +326,83 @@ if (!function_exists('get_job_list')) {
         }
 
         return implode(', ', array_map('get_the_title', $ids));
+    }
+}
+if (!function_exists('get_related_jobs')) {
+    function get_related_jobs($post_id, $limit = 3)
+    {
+        if (!$post_id)
+            return [];
+
+        $terms = wp_get_post_terms($post_id, 'job_category', ['fields' => 'ids']);
+        $args = [
+            'post_type' => CPT_PAGE['JOB'],
+            'post_status' => 'publish',
+            'posts_per_page' => $limit,
+            'post__not_in' => [$post_id],
+            'orderby' => 'date',
+            'order' => 'DESC',
+            'fields' => 'ids',
+        ];
+
+        // Polylang
+        if (function_exists('pll_current_language')) {
+            $args['lang'] = pll_current_language();
+        }
+
+        // Filter theo category
+        if (!empty($terms)) {
+            $args['tax_query'] = [
+                [
+                    'taxonomy' => 'job_category',
+                    'field' => 'term_id',
+                    'terms' => $terms,
+                ]
+            ];
+        }
+
+        // job_status = open
+        $args['meta_query'] = [
+            [
+                'key' => 'job_status',
+                'value' => 'open',
+                'compare' => '='
+            ]
+        ];
+
+        $query = new WP_Query($args);
+        $results = [];
+
+        foreach ($query->posts as $id) {
+            $author_id = get_post_field('post_author', $id);
+            $job_category = get_categories_by_post_id($id, 'job_category');
+            $job_type = get_categories_by_post_id($id, 'job_type');
+            $company_name = get_custom_field_by_post_id('company', 'user_' . $author_id) ?? '';
+            $location_id = get_custom_field_by_post_id('job_location', $id) ?? 0;
+            $location_name = get_acf_post_titles($location_id);
+
+            $results[] = [
+                'id' => $id,
+                'url' => get_permalink($id),
+                'post_title' => get_the_title($id),
+                'short_description' => get_the_excerpt($id)
+                    ?: wp_trim_words(get_post_field('post_content', $id), 20),
+                'image_url' => get_the_post_thumbnail_url($id, 'full') ?: NONE_IMAGE,
+                'author_thumbnail_url' => get_avatar_url($author_id),
+                'post_date' => get_the_date('d/m/Y', $id),
+
+                'job_salary' => get_custom_field_by_post_id('job_salary', $id),
+                'job_slot' => get_custom_field_by_post_id('job_slot', $id),
+                'job_start_date' => get_custom_field_by_post_id('job_start_date', $id),
+
+                'job_category' => $job_category[0]['name'] ?? '',
+                'job_type' => $job_type,
+                'company_name' => $company_name,
+                'location_name' => $location_name,
+            ];
+        }
+
+        return $results;
     }
 }
 
@@ -647,7 +728,7 @@ if (!function_exists('handle_delete_job')) {
 }
 
 if (!function_exists('get_news_list')) {
-    function get_news_list($limit, $paged = 1, $term_id = 0)
+    function get_news_list($limit, $paged = 1, $term_id = 0, $keyword = '')
     {
         $args = array(
             'post_type' => CPT_PAGE['POST'],
@@ -658,6 +739,9 @@ if (!function_exists('get_news_list')) {
             'orderby' => 'date',
             'order' => 'DESC',
         );
+        if (!empty($keyword)) {
+            $args['s'] = sanitize_text_field($keyword);
+        }
         if (!empty($term_id) && intval($term_id) > 0) {
             $args['tax_query'] = [
                 'relation' => 'OR',
@@ -1015,7 +1099,7 @@ if (!function_exists('get_applications')) {
         }
         foreach ($results as &$row) {
             $row->job_title = get_the_title($row->job_id ?? 0);
-            
+
             $candidate = get_userdata($row->candidate_id ?? 0);
             $row->candidate_name = ($candidate && $candidate->display_name) ? $candidate->display_name : '';
             $row->candidate_email = ($candidate && $candidate->user_email) ? $candidate->user_email : '';
