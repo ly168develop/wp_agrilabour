@@ -286,6 +286,17 @@
                 params.push(`locids=${jobLocationIds.join(',')}`);
             }
 
+            const keyword = $("input[name='search']").val().trim();
+
+            if (keyword.length) {
+                const slugKeyword = keyword
+                    .toLowerCase()
+                    .replace(/\s+/g, '-')
+                    .replace(/[^\w\-]+/g, '');
+
+                params.push(`search=${slugKeyword}`);
+            }
+
             // Redirect
             const queryString = params.join('&');
             // const currentURL = window.location.pathname;

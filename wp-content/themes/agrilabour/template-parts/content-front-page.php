@@ -51,19 +51,9 @@ $locations = get_location_list();
                     <div class="banner__search">
                         <div class="banner__input">
                             <div class="banner__input-icon">
-                                <i class="fa-solid fa-hand-holding-droplet"></i>
+                                <i class="fa-solid fa-text-width"></i>
                             </div>
-                            <select name="catids">
-                                <?php
-                                if (!empty($job_cat) && is_array($job_cat)) {
-                                    foreach ($job_cat as $item) { ?>
-                                        <option value="<?php echo esc_attr($item->term_id); ?>">
-                                            <?php echo esc_html($item->name); ?>
-                                        </option>
-                                        <?php
-                                    }
-                                } ?>
-                            </select>
+                            <input type="text" name="search" placeholder="<?php _e('Keyword...', 'damigoo-team'); ?>"/>
                         </div>
                         <div class="banner__input">
                             <div class="banner__input-icon">

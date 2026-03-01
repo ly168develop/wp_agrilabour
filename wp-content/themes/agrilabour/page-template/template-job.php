@@ -62,16 +62,16 @@ if (!empty($location_ids_checked)) {
     $meta_filters['job_location'] = $location_ids_checked;
 }
 
-$keyword = $_GET['s'] ?? '';
+$keyword = str_replace('-', ' ', $_GET['search'] ?? '');
 
 $job_obj = get_job_list(
     9,
     $paged,
     $tax_filters,
     $meta_filters,
+    $keyword
 );
 $jobs = $job_obj?->data ?? [];
-
 ?>
 <?php get_header(); ?>
 <div class="template-single-page">
@@ -100,6 +100,9 @@ $jobs = $job_obj?->data ?? [];
                                     </div>
                                     <?php
                                 }
+                            } else { ?>
+                                <p class="px-4"><?php _e('No data...', 'damigoo-team'); ?></p>
+                                <?php
                             } ?>
                         </div>
                         <div class="row">
@@ -130,6 +133,7 @@ $jobs = $job_obj?->data ?? [];
 
                     set_query_var('location_ids_checked', $location_ids_checked);
                     set_query_var('locations', $locations);
+                    set_query_var('keyword', $keyword);
 
                     get_template_part(TEMPLATES_PARTS, 'sidebar-job'); ?>
                 </div>

@@ -13,11 +13,9 @@ $location_ids_checked = get_query_var('location_ids_checked');
 
 $job_id = get_query_var('job_id');
 $employer_infor = get_query_var('employer_infor');
+$keyword = get_query_var('keyword');
 ?>
 <aside class="sidebar">
-    <?php
-    set_query_var('is_search_job', 1);
-    echo get_template_part(TEMPLATES_PARTS, 'search-form'); ?>
     <?php
     if ($employer_infor) { ?>
         <div class="sidebar-box sidebar-category">
@@ -104,6 +102,18 @@ $employer_infor = get_query_var('employer_infor');
         </div>
         <?php
     } ?>
+    <div class="sidebar-box sidebar-search">
+        <h3 class="sidebar-title">
+            <?php _e('Search', 'damigoo-team'); ?>
+        </h3>
+        <div class="search-form">
+            <input type="search" name="search" value="<?php echo esc_attr($keyword); ?>"
+                placeholder="<?php _e('Keyword...', 'damigoo-team'); ?>">
+            <button type="button" class="btn btn-filter-job">
+                <?php _e('Search', 'damigoo-team'); ?>
+            </button>
+        </div>
+    </div>
     <div class="sidebar-box sidebar-category">
         <h3 class="sidebar-title">
             <?php _e('Locations', 'damigoo-team'); ?>
