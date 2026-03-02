@@ -8,10 +8,6 @@
  *
  * @package optimize
  */
-$employer_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-employer.php');
-$candidate_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-candidate.php');
-$is_employer = current_user_can('administrator') || current_user_can('employer');
-$account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -96,11 +92,6 @@ $account_url = $is_employer ? $employer_page?->url : $candidate_page?->url;
 									} else { ?>
 										<li>
 											<a href="<?php echo esc_url(admin_url()); ?>">
-												<?php _e('My account', 'damigoo-team'); ?>
-											</a>
-										</li>
-										<li class="d-none">
-											<a href="<?php echo esc_url($account_url); ?>">
 												<?php _e('My account', 'damigoo-team'); ?>
 											</a>
 										</li>

@@ -13,7 +13,6 @@ require get_template_directory() . '/inc/libs.php';
 require get_template_directory() . '/inc/jetpack.php';
 require get_template_directory() . '/inc/template-functions.php';
 require get_template_directory() . '/inc/class-bootstrap-navwalker.php';
-require get_template_directory() . '/inc/class-flash.php';
 require get_template_directory() . '/inc/utils.php';
 
 // Init admin setting
@@ -274,24 +273,24 @@ if (!function_exists('init_scripts')) {
 		//custom css
 		wp_enqueue_style('def-css', DEF_STYLE . '/custom-style.min.css', array(), DEF_VERSION);
 
-		//custom js
-		wp_enqueue_script('def-libs', DEF_SCRIPTS . '/libs.js', array(), DEF_VERSION, true);
-		wp_enqueue_script('def-ajax', DEF_SCRIPTS . '/ajax.js', array(), DEF_VERSION, true);
-
-
-		// load js
+		/* JS CORE */
 		wp_enqueue_script('def-jquery', DEF_VENDOR . '/jquery/jquery.min.js', array(), DEF_VERSION);
+		
+		/* UTILS */
+		wp_enqueue_script('def-libs', DEF_SCRIPTS . '/utils/libs.js', array(), DEF_VERSION, true);
+		wp_enqueue_script('def-ajax', DEF_SCRIPTS . '/utils/ajax.js', array(), DEF_VERSION, true);
+
+		/* LIBRARYS */
 		wp_enqueue_script('def-bootstrap-5.0.2', DEF_VENDOR . '/bootstrap-5.0.2/js/bootstrap.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-fontawesome-free-7.1.0', DEF_VENDOR . '/fontawesome-free-7.1.0/js/all.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-swiper-12.0.3', DEF_VENDOR . '/swiper-12.0.3/swiper-bundle.min.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-aos', DEF_VENDOR . '/aos/dist/aos.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-sweetalert2', DEF_VENDOR . '/sweetalert2/sweetalert2.min.js', array(), DEF_VERSION, true);
-		wp_enqueue_script('def-ckeditor5', DEF_VENDOR . '/ckeditor5/ckeditor.min.js', array(), DEF_VERSION, true);
+		
 
-		// custom js
+		/* MAIN */
+		wp_enqueue_script('def-swal', DEF_SCRIPTS . '/utils/swal.js', array(), DEF_VERSION, true);
 		wp_enqueue_script('def-main', DEF_SCRIPTS . '/main.js', array(), DEF_VERSION, true);
-		wp_enqueue_script('def-js-swal', DEF_SCRIPTS . '/swal.js', array(), DEF_VERSION, true);
-
 	}
 	add_action('wp_enqueue_scripts', 'init_scripts');
 }

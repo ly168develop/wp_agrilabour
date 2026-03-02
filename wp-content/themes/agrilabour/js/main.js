@@ -5,13 +5,9 @@
 }(this, function () {
     'use strict';
     let varGlobal = {
-        recruitmentPage: '',
-
+        
     }
     let main = {
-        recruitmentInitURL: function (url) {
-            varGlobal.recruitmentPage = url;
-        },
         setContentHeight: function () {
             // News
             Libs.setContentHeight({
@@ -177,7 +173,6 @@
                 },
             });
         }
-
     }
 
     var self = main;
@@ -204,147 +199,7 @@
         $("#toggle_mobile_menu, #close_mobile_menu").on('click', function () {
             self.toggleMenuMobile();
         });
-
-        const $form = $('#create-job-form');
-        const $btn = $('#btn-create-job');
-        const $btnText = $btn.find('.btn-text');
-        const $btnLoading = $btn.find('.btn-loading');
-        const $message = $('#form-message');
-
-        $form.on('submit', function (e) {
-            e.preventDefault();
-
-            // Tránh spam click
-            if ($btn.prop('disabled')) return;
-
-            // UI loading
-            $btn.prop('disabled', true);
-            $btnText.addClass('d-none');
-            $btnLoading.removeClass('d-none');
-            $message.addClass('d-none').removeClass('alert-success alert-danger');
-
-            $.ajax({
-                url: $form.attr('action'),
-                type: 'POST',
-                data: $form.serialize(),
-                success: function () {
-                    $message
-                        .removeClass('d-none')
-                        .addClass('alert alert-success')
-                        .text('Tạo job thành công 🎉');
-
-                    $form[0].reset();
-                },
-                error: function () {
-                    $message
-                        .removeClass('d-none')
-                        .addClass('alert alert-danger')
-                        .text('Có lỗi xảy ra, vui lòng thử lại.');
-                },
-                complete: function () {
-                    // Trả lại trạng thái nút
-                    $btn.prop('disabled', false);
-                    $btnText.removeClass('d-none');
-                    $btnLoading.addClass('d-none');
-                }
-            });
-        });
-
-        $('.btn-filter-job').on('click', function () {
-            const params = [];
-
-            // Job Category
-            const jobCategoryIds = $('input[name="job_category[]"]:checked')
-                .map(function () {
-                    return this.value;
-                })
-                .get();
-
-            if (jobCategoryIds.length) {
-                params.push(`catids=${jobCategoryIds.join(',')}`);
-            }
-
-            // Job Type
-            const jobTypeIds = $('input[name="job_type[]"]:checked')
-                .map(function () {
-                    return this.value;
-                })
-                .get();
-
-            if (jobTypeIds.length) {
-                params.push(`typeids=${jobTypeIds.join(',')}`);
-            }
-
-            // Job Location
-            const jobLocationIds = $('input[name="job_location[]"]:checked')
-                .map(function () {
-                    return this.value;
-                })
-                .get();
-
-            if (jobLocationIds.length) {
-                params.push(`locids=${jobLocationIds.join(',')}`);
-            }
-
-            const keyword = $("input[name='search']").val().trim();
-
-            if (keyword.length) {
-                const slugKeyword = keyword
-                    .toLowerCase()
-                    .replace(/\s+/g, '-')
-                    .replace(/[^\w\-]+/g, '');
-
-                params.push(`search=${slugKeyword}`);
-            }
-
-            // Redirect
-            const queryString = params.join('&');
-            // const currentURL = window.location.pathname;
-            const currentURL = varGlobal.recruitmentPage;
-
-            window.location.href = queryString
-                ? `${currentURL}?${queryString}`
-                : currentURL;
-        });
-
-        $('.ckeditor').each(function () {
-            let textarea = this;
-
-            ClassicEditor
-                .create(textarea, {
-                    toolbar: [
-                        'heading', '|',
-                        'bold', 'italic',
-                        'bulletedList', 'numberedList',
-                        '|',
-                        'link',
-                        'blockQuote',
-                        '|',
-                        'undo', 'redo'
-                    ],
-                })
-                .then(editor => {
-                    $(textarea).data('ckeditorInstance', editor);
-                })
-                .catch(error => {
-                    console.error(error);
-                });
-        });
-
-        const flash = document.querySelector(".wp-flash");
-        if (!flash) return;
-        requestAnimationFrame(() => {
-            flash.classList.add("show");
-        });
-        setTimeout(() => {
-            flash.classList.remove("show");
-            flash.classList.add("hide");
-
-            setTimeout(() => {
-                flash.remove();
-            }, 500);
-
-        }, 3000);
+        
     });
 
     return self;

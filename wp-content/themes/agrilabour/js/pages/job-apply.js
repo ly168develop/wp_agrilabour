@@ -86,7 +86,6 @@
                         $(this).removeClass('is-invalid');
                     }
                 });
-            return true;
             return isValid;
         },
         saveDataLocalStorage: function () {

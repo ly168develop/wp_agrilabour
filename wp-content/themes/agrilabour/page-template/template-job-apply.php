@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Template Name: Apply Jobs
+ * Template Name: Jobs Apply
  */
 global $post;
 $post_id = $post?->ID ?? 0;
@@ -13,9 +13,7 @@ $job_id = $_GET['job_id'] ?? 0;
 
 $job_detail = get_job_detail($job_id);
 
-$apply_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-apply-job.php');
-
-// require_page_access('profile', ['candidate']);
+$apply_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-job-apply.php');
 
 $user = get_current_user_information();
 
@@ -280,7 +278,7 @@ $user = get_current_user_information();
     </section>
 </div>
 <?php
-wp_enqueue_script('def-apply-job', DEF_SCRIPTS . '/pages/apply-job.js', array(), DEF_VERSION, true); ?>
+wp_enqueue_script('def-job-apply', DEF_SCRIPTS . '/pages/job-apply.js', array('def-swal', 'jquery'), DEF_VERSION, true); ?>
 <script>
     $(document).ready(function() {
         apply.init('<?php echo $job_detail?->employer_id ?? 0; ?>', '<?php echo $user['ID'] ?? 0; ?>', '<?php echo $job_id; ?>');

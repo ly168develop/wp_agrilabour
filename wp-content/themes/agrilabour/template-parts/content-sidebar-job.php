@@ -1,6 +1,6 @@
 <?php
 $recruitment_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-recruitment.php');
-$apply_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-apply-job.php');
+$apply_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-job-apply.php');
 
 $job_type = get_query_var('job_type');
 $type_ids_checked = get_query_var('type_ids_checked');
@@ -190,8 +190,9 @@ $keyword = get_query_var('keyword');
         </button>
     </div>
 </aside>
+<?php wp_enqueue_script('def-js-job-sidebar', DEF_SCRIPTS . '/pages/job-sidebar.js', array(), DEF_VERSION, true); ?>
 <script type="text/javascript">
     document.addEventListener('DOMContentLoaded', function () {
-        main.recruitmentInitURL('<?php echo $recruitment_page?->url; ?>');
+        jobsidebar.recruitmentInitURL('<?php echo $recruitment_page?->url; ?>');
     });
 </script>

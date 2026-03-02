@@ -60,6 +60,7 @@ $locations = get_location_list();
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <select name="locids">
+                                <option value="0"><?php _e('Select location', 'damigoo-team'); ?></option>
                                 <?php
                                 if (!empty($locations) && is_array($locations)) {
                                     foreach ($locations as $item) { ?>
