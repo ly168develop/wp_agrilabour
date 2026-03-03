@@ -138,6 +138,7 @@ function employer_applicant_detail($data)
             admin_url('admin-post.php?action=delete_apply_job_employer&id=' . $data[0]->id),
             'delete_apply_job_' . $data[0]->id
         );
+        $cv_file_url = ($data[0]->cv_file_url !== '') ? $data[0]->cv_file_url : ($data[0]->cv_file_default['link'] ?? '');
         ?>
         <h1><?php echo $data[0]->job_title; ?></h1>
         <form method="post" action="<?php echo admin_url('admin-post.php'); ?>">
@@ -152,13 +153,11 @@ function employer_applicant_detail($data)
                             <label for="">CV File</label>
                             <div class="item-value">
                                 <?php
-                                if ($data[0]->cv_file) { ?>
-                                    <a href="<?php echo esc_html($data[0]->cv_file['link']); ?>" target="_blank">
-                                        <?php echo esc_html($data[0]->cv_file['title']); ?>
+                                if ($cv_file_url) { ?>
+                                    <a href="<?php echo esc_html($cv_file_url); ?>" target="_blank">
+                                        <?php _e('CV File', 'damigoo-team'); ?>
                                     </a>
                                     <?php
-                                } else {
-                                    echo 'Empty';
                                 } ?>
                             </div>
                         </div>

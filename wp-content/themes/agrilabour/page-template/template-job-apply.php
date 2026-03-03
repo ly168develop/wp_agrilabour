@@ -133,6 +133,19 @@ $user = get_current_user_information();
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
+                                    <label class="form-label">
+                                        <?php _e('Your CV', 'damigoo-team'); ?>
+                                    </label>
+                                    <input type="file" class="form-control" name="apply_cv_file"
+                                        data-label="<?php _e('Your CV', 'damigoo-team'); ?>"
+                                        data-val-default="<?php _e('Use the default CV from your account', 'damigoo-team'); ?>">
+                                    <p class="helper-text">
+                                        <?php _e('Skip this field if you want to use the default CV from your account', 'damigoo-team'); ?>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
                                     <label
                                         class="form-label"><?php _e('Do you have experience in this type of job?', 'damigoo-team'); ?>
                                         <span class="required">*</span></label>

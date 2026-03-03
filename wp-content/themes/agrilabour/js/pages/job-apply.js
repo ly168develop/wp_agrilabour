@@ -112,13 +112,29 @@
                 if (!item.name.startsWith('apply_')) return;
                 const $field = $('#applyJobForm [name="' + item.name + '"]');
                 const label = $field.data('label') || item.name.replace('apply_', '').replaceAll('_', ' ');
+
                 html += `
                     <div class="col-6 mb-2">
                         <div class="form-group">
-                        <label>${label}:</label>
-                        <p class="form-input">
-                            ${item.value}
-                        </p>
+                            <label>${label}:</label>
+                            <p class="form-input">
+                                ${item.value}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#applyJobForm input[type="file"]').each(function () {
+                const file = this.files[0];
+                const label = $(this).data('label') || '';
+                const valDefault = $(this).data('val-default');
+                html += `
+                    <div class="col-6 mb-2">
+                        <div class="form-group">
+                            <label>${label}:</label>
+                            <p class="form-input">
+                                ${file ? file.name : valDefault}
+                            </p>
                         </div>
                     </div>
                 `;

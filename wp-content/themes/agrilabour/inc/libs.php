@@ -2013,47 +2013,126 @@ if (!function_exists('update_acf_if_exists')) {
  * @param string $acf_field_name   Tên field ACF
  * @return int|false               Attachment ID hoặc false nếu lỗi
  */
-function upload_user_file_to_acf($file_input_name, $user_id, $acf_field_name)
-{
-    if (empty($_FILES[$file_input_name]['name'])) {
-        return false;
+// function upload_user_file_to_acf($file_input_name, $user_id, $acf_field_name)
+// {
+//     if (empty($_FILES[$file_input_name]['name'])) {
+//         return false;
+//     }
+
+//     if (!function_exists('wp_handle_upload')) {
+//         require_once ABSPATH . 'wp-admin/includes/file.php';
+//     }
+
+//     $uploadedfile = $_FILES[$file_input_name];
+
+//     $upload_overrides = [
+//         'test_form' => false
+//     ];
+
+//     $movefile = wp_handle_upload($uploadedfile, $upload_overrides);
+
+//     if (!$movefile || isset($movefile['error'])) {
+//         return false;
+//     }
+
+//     // Tạo attachment
+//     $attachment = [
+//         'post_mime_type' => $movefile['type'],
+//         'post_title' => sanitize_file_name($uploadedfile['name']),
+//         'post_content' => '',
+//         'post_status' => 'inherit'
+//     ];
+
+//     $attach_id = wp_insert_attachment($attachment, $movefile['file']);
+
+//     require_once ABSPATH . 'wp-admin/includes/image.php';
+
+//     wp_update_attachment_metadata(
+//         $attach_id,
+//         wp_generate_attachment_metadata($attach_id, $movefile['file'])
+//     );
+
+//     // Lưu vào ACF user field
+//     update_field($acf_field_name, $attach_id, 'user_' . $user_id);
+
+//     return $attach_id;
+// }
+
+/**
+ * Upload file và trả về attachment_id + url
+ *
+ * @param string $file_input_name  Name input file
+ * @param array  $allowed_ext      Ví dụ: ['pdf','doc','docx']
+ * @param int    $max_size_mb      Dung lượng tối đa (MB)
+ * @return array
+ */
+if(!function_exists('upload_file')){
+    function upload_file($file_input_name, $allowed_ext = [], $max_size_mb = 2)
+    {
+        if (empty($_FILES[$file_input_name]['name'])) {
+            return [
+                'success' => true,
+                'attachment_id' => null,
+                'url' => '',
+                'file_name' => '',
+                'message' => ''
+            ];
+        }
+    
+        $file = $_FILES[$file_input_name];
+        $max_size_bytes = $max_size_mb * 1024 * 1024;
+    
+        if ($file['size'] > $max_size_bytes) {
+            return [
+                'success' => false,
+                'message' => 'The file exceeds the maximum allowed size of ' . $max_size_mb . 'MB.'
+            ];
+        }
+    
+        $file_ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    
+        if (!empty($allowed_ext) && !in_array($file_ext, $allowed_ext)) {
+            return [
+                'success' => false,
+                'message' => 'The file format is not supported.'
+            ];
+        }
+    
+        if (!function_exists('wp_handle_upload')) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
+    
+        $movefile = wp_handle_upload($file, ['test_form' => false]);
+    
+        if (!$movefile || isset($movefile['error'])) {
+            return [
+                'success' => false,
+                'message' => $movefile['error'] ?? 'File upload failed.'
+            ];
+        }
+    
+        $attachment = [
+            'post_mime_type' => $movefile['type'],
+            'post_title' => sanitize_file_name($file['name']),
+            'post_content' => '',
+            'post_status' => 'inherit'
+        ];
+    
+        $attach_id = wp_insert_attachment($attachment, $movefile['file']);
+    
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+    
+        wp_update_attachment_metadata(
+            $attach_id,
+            wp_generate_attachment_metadata($attach_id, $movefile['file'])
+        );
+    
+        return [
+            'success' => true,
+            'attachment_id' => $attach_id,
+            'url' => esc_url_raw($movefile['url']),
+            'file_name' => basename($movefile['file']),
+            'message' => 'File uploaded successfully.'
+        ];
     }
-
-    if (!function_exists('wp_handle_upload')) {
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-    }
-
-    $uploadedfile = $_FILES[$file_input_name];
-
-    $upload_overrides = [
-        'test_form' => false
-    ];
-
-    $movefile = wp_handle_upload($uploadedfile, $upload_overrides);
-
-    if (!$movefile || isset($movefile['error'])) {
-        return false;
-    }
-
-    // Tạo attachment
-    $attachment = [
-        'post_mime_type' => $movefile['type'],
-        'post_title' => sanitize_file_name($uploadedfile['name']),
-        'post_content' => '',
-        'post_status' => 'inherit'
-    ];
-
-    $attach_id = wp_insert_attachment($attachment, $movefile['file']);
-
-    require_once ABSPATH . 'wp-admin/includes/image.php';
-
-    wp_update_attachment_metadata(
-        $attach_id,
-        wp_generate_attachment_metadata($attach_id, $movefile['file'])
-    );
-
-    // Lưu vào ACF user field
-    update_field($acf_field_name, $attach_id, 'user_' . $user_id);
-
-    return $attach_id;
 }

@@ -722,6 +722,11 @@ if (!function_exists('create_apply_the_job')) {
             wp_die();
         }
 
+        $upload = upload_file('apply_cv_file', ['pdf', 'jpg'], 2);
+        if (!$upload['success']) {
+            echo return_json_result(false, $upload['message']);
+            wp_die();
+        }
         $inserted = $wpdb->insert(
             $table_name,
             [
@@ -730,7 +735,7 @@ if (!function_exists('create_apply_the_job')) {
                 'job_id' => $job_id,
                 'status' => 'applied',
                 'experience' => sanitize_text_field($_POST['apply_experience_level'] ?? ''),
-                'resume_url' => esc_url_raw($_POST['apply_resume'] ?? ''),
+                'resume_url' => $upload['url'],
                 'most_recent_job' => sanitize_text_field($_POST['apply_recent_job'] ?? ''),
                 'has_license' => sanitize_text_field($_POST['apply_license'] ?? ''),
                 'physically_fit' => !empty($_POST['apply_physical_fitness']) ? 1 : 0,
@@ -804,7 +809,8 @@ if (!function_exists('get_applications')) {
             $row->candidate_phone = get_custom_field_by_post_id('phone_number', 'user_' . $row->candidate_id);
             $row->candidate_address = get_custom_field_by_post_id('address', 'user_' . $row->candidate_id);
             $row->candidate_birth = get_custom_field_by_post_id('date_of_birth', 'user_' . $row->candidate_id);
-            $row->cv_file = get_custom_field_by_post_id('cv_file', 'user_' . $row->candidate_id);
+            $row->cv_file_default = get_custom_field_by_post_id('cv_file', 'user_' . $row->candidate_id);
+            $row->cv_file_url = $row->resume_url;
 
             $employer = get_userdata($row->employer_id ?? 0);
             $row->employer_name = ($employer && $employer->display_name) ? $employer->display_name : '';
