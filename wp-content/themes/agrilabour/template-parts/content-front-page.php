@@ -25,7 +25,15 @@ $locations = get_location_list();
 ?>
 <div class="front-page">
     <?php
-    if (!empty($banner) && is_array($banner)) { ?>
+    if (!empty($banner) && is_array($banner)) {
+        if (!is_user_logged_in()) { ?>
+            <div class="quicklink">
+                <div class="quicklink__text">
+                    <?php echo wp_kses_post($banner[0]['content']); ?>
+                </div>
+            </div>
+            <?php
+        } ?>
         <section class="section-wrapper banner"
             style="background-image: url(<?php echo esc_url($banner[0]['banner_url']); ?>);">
             <?php
@@ -53,7 +61,7 @@ $locations = get_location_list();
                             <div class="banner__input-icon">
                                 <i class="fa-solid fa-text-width"></i>
                             </div>
-                            <input type="text" name="search" placeholder="<?php _e('Keyword...', 'damigoo-team'); ?>"/>
+                            <input type="text" name="search" placeholder="<?php _e('Keyword...', 'damigoo-team'); ?>" />
                         </div>
                         <div class="banner__input">
                             <div class="banner__input-icon">
@@ -275,7 +283,8 @@ $locations = get_location_list();
                 } else {
                     if (is_user_employer()) { ?>
                         <div class="employer-cta__actions">
-                            <a href="<?php echo esc_url(admin_url('post-new.php?post_type='. CPT_PAGE['JOB'])); ?>" class="btn btn-secondary">
+                            <a href="<?php echo esc_url(admin_url('post-new.php?post_type=' . CPT_PAGE['JOB'])); ?>"
+                                class="btn btn-secondary">
                                 <?php _e('Add New Job', 'damigoo-team'); ?>
                                 <i class="fa-solid fa-arrow-right-long"></i>
                             </a>

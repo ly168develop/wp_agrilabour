@@ -66,6 +66,11 @@
 						</ul>
 						<ul class="header__icons">
 							<li class="header__icon header__icon-user">
+								<a href="javascript:void(0);" id="toggle__music">
+									<i class="fa-solid fa-volume-high"></i>
+								</a>
+							</li>
+							<li class="header__icon header__icon-user">
 								<a href="javascript:void(0);">
 									<i
 										class="fa-solid fa-user-tie <?php echo is_user_logged_in() ? 'text-secondary' : ''; ?>"></i>

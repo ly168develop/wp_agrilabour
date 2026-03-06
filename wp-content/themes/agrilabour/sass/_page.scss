@@ -77,7 +77,7 @@
     background-position: center bottom;
     background-repeat: no-repeat;
     background-size: cover;
-    height: 500px;
+    height: 540px;
     position: relative;
     display: flex;
     justify-content: center;
@@ -117,6 +117,10 @@
 
     &__content {
         padding-bottom: 140px;
+
+        @media (max-width: 768px) {
+            padding: 10px 10px 90px;
+        }
     }
 
     &__title,
@@ -128,13 +132,22 @@
         }
     }
 
-    &__title {}
+    &__title {
+        
+    }
 
-    &__subtitle {}
+    &__subtitle {
+        
+    }
 
     &__search {
         display: flex;
         justify-content: center;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 6px;
+        }
 
         input,
         select {
@@ -146,6 +159,10 @@
             box-shadow: $box-shadow;
             width: 300px;
             color: $color-text;
+
+            @media (max-width: 768px) {
+                width: 100%;
+            }
         }
 
         button {
@@ -153,6 +170,10 @@
             padding: 0 20px;
             height: 40px;
             box-shadow: $box-shadow;
+
+            @media (max-width: 768px) {
+                width: 100%;
+            }
         }
     }
 
@@ -187,6 +208,7 @@
     &__inner {
         border-radius: 12px;
         overflow: hidden;
+        margin-bottom: 10px;
     }
 
     &__item {
@@ -1803,11 +1825,33 @@
 
 
 
+.front-page {
+    position: relative;
+}
 
+.quicklink {
+    position: absolute;
+    padding: 6px 20px;
+    top: 0;
+    text-align: center;
+    width: 100%;
+    background-color: $color-secondary;
+    color: $color-white;
+    z-index: 10;
+    font-size: 1.4rem;
 
+    &__text {
+        text-transform: uppercase;
+    }
+    p{
+        margin: 0;
+    }
 
-
-
-.ckeditor + .ck-editor .ck-editor__editable {
-    min-height: 250px;
+    a {
+        color: $color-white;
+        text-decoration: underline;
+    }
+    @media (max-width: 400px) {
+        font-size: 1.2rem;
+    }
 }

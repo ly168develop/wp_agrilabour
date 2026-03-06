@@ -57,8 +57,19 @@
 <a href="javascript:void(0)" id="scroll-top" class="scroll-top">
     <i class="fa-solid fa-arrow-up"></i>
 </a>
+<audio id="bgMusic" preload="auto"></audio>
+<?php
+if ($GLOBALS['infor']['mp3_file_url'] !== '') { ?>
+    <audio id="bgMusic" autoplay loop>
+        <source src="<?php echo esc_url($GLOBALS['infor']['mp3_file_url']); ?>" type="audio/mpeg">
+    </audio>
+    <?php
+} ?>
 </body>
-
 <?php wp_footer(); ?>
-
+<script>
+    $(document).ready(function() {
+        mp3.init(<?= json_encode($GLOBALS['infor']['mp3_files'], JSON_UNESCAPED_SLASHES); ?>);
+    });
+</script>
 </html>

@@ -56,6 +56,7 @@ if (!function_exists('get_banner_list')) {
                 'id' => $post_id,
                 'title' => get_the_title($post_id),
                 'subtitle' => get_the_excerpt($post_id),
+                'content' => get_the_content(null, false, $post_id),
                 'banner_url' => get_the_post_thumbnail_url($post_id, 'full'),
                 'banner_video_url' => get_custom_field_by_post_id('banner_video_url', $post_id),
             ];

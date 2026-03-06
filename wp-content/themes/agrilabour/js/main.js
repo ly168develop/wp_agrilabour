@@ -5,7 +5,7 @@
 }(this, function () {
     'use strict';
     let varGlobal = {
-        
+        audioFile: null
     }
     let main = {
         setContentHeight: function () {
@@ -92,7 +92,7 @@
                     pauseOnMouseEnter: true
                 }
             });
-            var testimonialSwiper = new Swiper(".categories__job_swiper", {
+            var catJobsSwiper = new Swiper(".categories__job_swiper", {
                 loop: true,
                 speed: 600,
                 autoplay: {
@@ -100,11 +100,24 @@
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true
                 },
-                slidesPerView: 5,
                 spaceBetween: 10,
                 pagination: {
                     el: ".swiper-pagination",
                     clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 1,
+                    },
+                    768: {
+                        slidesPerView: 2,
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                    },
+                    1280: {
+                        slidesPerView: 5,
+                    },
                 },
             });
             var brandsSwiper = new Swiper(".brands__swiper", {
@@ -172,7 +185,8 @@
                     },
                 },
             });
-        }
+        },
+        
     }
 
     var self = main;
@@ -182,6 +196,7 @@
         self.initSwiper();
         self.setContentHeight();
         self.toggleSubMenuMobile();
+        
 
         $(window).on('scroll', function () {
             if ($(this).scrollTop() > 300) {
@@ -199,7 +214,6 @@
         $("#toggle_mobile_menu, #close_mobile_menu").on('click', function () {
             self.toggleMenuMobile();
         });
-        
     });
 
     return self;
