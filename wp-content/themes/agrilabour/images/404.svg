@@ -1,0 +1,54 @@
+<svg width="520" height="320" viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg">
+
+<style>
+.icon{
+    stroke:#ffffff;
+    stroke-width:3;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.line{
+    stroke:#ffffff;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-dasharray:8 8;
+    opacity:.6;
+}
+
+.cross{
+    stroke:#ff6b6b;
+    stroke-width:3;
+    stroke-linecap:round;
+}
+
+.circle{
+    fill:#ffffff;
+    opacity:.06;
+}
+
+</style>
+
+<!-- background circles -->
+<circle cx="80" cy="70" r="40" class="circle"></circle>
+<circle cx="440" cy="90" r="50" class="circle"></circle>
+<circle cx="420" cy="260" r="35" class="circle"></circle>
+
+<!-- laptop -->
+<rect x="80" y="140" width="120" height="70" rx="8" class="icon"></rect>
+<line x1="60" y1="210" x2="220" y2="210" class="icon"></line>
+
+<!-- broken connection -->
+<line x1="200" y1="175" x2="320" y2="175" class="line"></line>
+
+<!-- broken mark -->
+<line x1="305" y1="160" x2="330" y2="190" class="cross"></line>
+<line x1="330" y1="160" x2="305" y2="190" class="cross"></line>
+
+<!-- wifi -->
+<path d="M360 170 q35 -45 70 0" class="icon"></path>
+<path d="M375 185 q20 -25 40 0" class="icon"></path>
+<circle cx="395" cy="200" r="3" fill="white"></circle>
+
+</svg>

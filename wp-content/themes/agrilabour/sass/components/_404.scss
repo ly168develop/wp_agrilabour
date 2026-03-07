@@ -1,0 +1,55 @@
+.error-404 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: calc(100vh - 134px);
+    padding: 40px 20px;
+    background: linear-gradient(135deg, $color-primary, $color-secondary);
+
+    &__container {
+        text-align: center;
+        max-width: 700px;
+        color: $color-white;
+        margin-top: 70px;
+    }
+
+    &__image {
+        margin-bottom: 30px;
+
+        img {
+            max-width: 350px;
+            width: 100%;
+            margin: auto;
+        }
+    }
+
+    &__title {
+        font-size: 90px;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 15px;
+    }
+
+    &__text {
+        font-size: 20px;
+        opacity: .9;
+        margin-bottom: 30px;
+    }
+
+    @media (max-width:768px) {
+
+        &__title {
+            font-size: 60px;
+        }
+
+        &__text {
+            font-size: 16px;
+        }
+
+        &__image img {
+            max-width: 250px;
+        }
+
+    }
+
+}
