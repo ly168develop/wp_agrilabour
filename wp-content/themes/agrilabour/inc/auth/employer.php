@@ -17,7 +17,7 @@ add_action('admin_menu', function () {
         'read',
         'employer-applicants',
         'employer_applicants_page',
-        'dashicons-groups',
+        'dashicons-list-view',
         11
     );
 });

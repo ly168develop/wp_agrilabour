@@ -141,7 +141,7 @@ if (!function_exists('init_theme')) {
 			'add_new_item' => 'Add new',
 			'add_new' => 'Add new',
 			'all_items' => 'All',
-			'menu_icon' => 'dashicons-images-alt2',
+			'menu_icon' => 'dashicons-building',
 			'is_public' => true,
 			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
 		));
@@ -154,7 +154,7 @@ if (!function_exists('init_theme')) {
 			'add_new_item' => 'Add new',
 			'add_new' => 'Add new',
 			'all_items' => 'All',
-			'menu_icon' => 'dashicons-images-alt2',
+			'menu_icon' => 'dashicons-clipboard',
 			'is_public' => true,
 			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
 			'capability_type' => ['job', 'jobs'],
@@ -206,7 +206,7 @@ if (!function_exists('init_theme')) {
 			'add_new_item' => 'Add new',
 			'add_new' => 'Add new',
 			'all_items' => 'All',
-			'menu_icon' => 'dashicons-images-alt2',
+			'menu_icon' => 'dashicons-location',
 			'is_public' => true,
 			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
 		));
@@ -219,7 +219,7 @@ if (!function_exists('init_theme')) {
 			'add_new_item' => 'Add new',
 			'add_new' => 'Add new',
 			'all_items' => 'All',
-			'menu_icon' => 'dashicons-images-alt2',
+			'menu_icon' => 'dashicons-groups',
 			'is_public' => true,
 			'support_diff' => array_diff($support_diff, array('thumbnail', 'editor', 'excerpt')),
 		));
@@ -325,11 +325,14 @@ if (!function_exists('get_url_information')) {
 		$contact_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-contact.php');
 		$post_id = $contact_page?->ID ?? 0;
 
-		$mp3_files = get_custom_field_by_post_id('contact_mp3_files', $post_id) ?? [];
-		$mp3_file_url = $mp3_files[0]['contact_mp3_file'] ?? '';
+		$mp3_files = get_custom_field_by_post_id('contact_mp3_files', $post_id);
+
+		if (!is_array($mp3_files)) {
+			$mp3_files = [];
+		}
 
 		$mp3_files = array_map(function ($item) {
-			return $item['contact_mp3_file'];
+			return $item['contact_mp3_file'] ?? '';
 		}, $mp3_files);
 
 		$result['address'] = get_custom_field_by_post_id('contact_address', $post_id) ?? "";
