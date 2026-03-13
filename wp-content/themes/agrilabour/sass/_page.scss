@@ -116,7 +116,7 @@
     }
 
     &__content {
-        padding-bottom: 140px;
+        padding-bottom: 20px;
 
         @media (max-width: 768px) {
             padding: 10px 10px 90px;
@@ -201,7 +201,7 @@
 
 .action {
     position: relative;
-    margin-top: -140px;
+    margin-top: 70px;
     z-index: 10;
     padding-top: 0;
 

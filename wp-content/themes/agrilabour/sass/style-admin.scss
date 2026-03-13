@@ -193,7 +193,8 @@ table.plugins {
 .btn-back {
     margin-top: 16px !important;
 }
-.cs-notice{
+
+.cs-notice {
     margin-left: 0 !important;
 }
 
@@ -366,6 +367,170 @@ table.plugins {
     .admin-content {
         .inner {
             width: 100%;
+        }
+    }
+}
+
+// LOGIN
+body.login {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+
+    &::before {
+        position: absolute;
+        content: '';
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    &::after {
+        position: absolute;
+        content: '';
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background-color: #ece9e9;
+        opacity: 0.85;
+    }
+
+    #login {
+        width: 450px;
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        background-color: #ffffff;
+        position: relative;
+
+    }
+
+    .language-switcher {
+        padding: 0;
+        width: 100%;
+        background-color: #ffffff;
+
+        #language-switcher {
+            margin: 15px;
+        }
+
+        .button {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+            transition: all 0.3s ease-in;
+
+            &:hover {
+                background: #ffffff !important;
+                color: var(--primary-color) !important;
+            }
+        }
+
+        .dashicons {
+            color: var(--primary-color);
+        }
+    }
+
+    h1 a {
+        background-size: contain;
+        width: auto;
+        height: 120px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    form {
+        border: none;
+        outline: none;
+        box-shadow: none;
+        padding: 0 4px;
+    }
+
+    label {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"] {
+        border-radius: 6px;
+        border: 1px solid #ece9e9;
+        padding: 4px 8px;
+        transition: 0.2s;
+        width: 100%;
+        font-size: 14px;
+
+        &:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 1px var(--primary-color);
+        }
+    }
+
+
+
+    .forgetmenot {
+        margin-bottom: 15px !important;
+    }
+
+    #nav,
+    #backtoblog {
+        text-align: center;
+
+        a {
+            color: var(--primary-color);
+        }
+    }
+
+    #backtoblog {
+        display: none;
+        height: 0;
+    }
+
+    .button-primary {
+        width: 100%;
+        border-radius: 6px;
+        padding: 4px 10px !important;
+        font-weight: 600;
+        background: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        transition: all 0.3s ease-in;
+        margin-bottom: 5px;
+
+        &:hover {
+            background: #ffffff !important;
+            color: var(--primary-color) !important;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        margin: 0 6px 16px 0;
+
+        input {
+            margin: 0;
+        }
+    }
+
+    .country_code {
+        width: 120px;
+        margin-right: 4px;
+        border-radius: 6px;
+        border: 1px solid #ece9e9;
+        padding: 4px 18px 4px 8px;
+        transition: 0.2s;
+        font-size: 14px;
+
+        &:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 1px var(--primary-color);
         }
     }
 }

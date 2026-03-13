@@ -23,6 +23,7 @@ require get_template_directory() . '/inc/admin/company-owner-metabox.php';
 require get_template_directory() . '/inc/seo-meta.php';
 
 add_action('wp_head', 'init_script_extra');
+add_action('login_head', 'init_script_extra');
 
 // Create custom tables
 require get_template_directory() . '/inc/create-tables.php';
@@ -88,6 +89,7 @@ if (!function_exists('init_theme')) {
 		add_action('after_setup_theme', 'init_content_width', 0);
 		add_action('customize_register', 'remove_default_customizer_sections', 20);
 		add_action('admin_enqueue_scripts', 'init_admin_scripts');
+		add_action('login_enqueue_scripts', 'init_admin_scripts');
 		// hidden EDITOR in the page post
 		add_action('admin_head', function () {
 			global $post;
@@ -352,5 +354,112 @@ if (!function_exists('get_url_information')) {
 	}
 	$GLOBALS['infor'] = get_url_information();
 }
+
+// add url while clicking into logo in the login & register page
+function agrilabour_login_logo_url()
+{
+	return home_url();
+}
+add_filter('login_headerurl', 'agrilabour_login_logo_url');
+
+// add logo into login & register page
+function agrilabour_login_logo()
+{
+	$logo = wp_get_attachment_image_src(get_theme_mod('custom_logo'), 'full');
+	$login_page = get_introduce_template_page(TEMPLATES_PAGE . '-login.php');
+	if ($logo) {
+		?>
+		<style>
+			body.login h1 a {
+				background-image: url('<?php echo $logo[0]; ?>');
+			}
+		</style>
+		<?php
+	}
+	?>
+	<style>
+		body.login::before {
+			background-image: url('<?php echo $login_page?->thumbnail_url; ?>');
+		}
+	</style>
+	<?php
+}
+add_action('login_head', 'agrilabour_login_logo');
+
+// add field number phone while register
+function agrilabour_add_register_fields()
+{
+	$login_page = get_data_page_by_page_template(TEMPLATES_PAGE . '-login.php');
+	$phone_country_codes = get_custom_field_by_post_id('phone_country_codes', $login_page->ID ?? 0) ?? [];
+	?>
+	<label for="phone"><?php _e('Phone Number', 'damigoo-team'); ?></label>
+	<br />
+	<div class="form-group">
+		<select name="country_code" class="country_code">
+			<?php
+			if (!empty($phone_country_codes) && is_array($phone_country_codes)) {
+				foreach ($phone_country_codes as $item) { ?>
+					<option value="<?php echo $item['phone_country_code']; ?>">
+						<?php echo $item['phone_country_name'] . ' (' . $item['phone_country_code'] . ')'; ?>
+					</option>
+					<?php
+				}
+			} ?>
+		</select>
+		<input type="text" name="phone" id="phone" class="input" placeholder="Phone number" />
+	</div>
+	<?php
+}
+add_action('register_form', 'agrilabour_add_register_fields');
+
+// add register link
+function agrilabour_login_register_buttons()
+{
+	?>
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const nav = document.querySelector("#nav");
+			if (nav) {
+				nav.innerHTML = `
+					<a href="wp-login.php">Log in</a> |
+					<a href="wp-login.php?action=lostpassword">Lost your password?</a> <br>
+					<a href="wp-login.php?action=register&type=candidate">Register as Candidate</a> |
+					<a href="wp-login.php?action=register&type=employer">Register as Employer</a>
+				`;
+			}
+		});
+	</script>
+	<?php
+}
+add_action('login_footer', 'agrilabour_login_register_buttons');
+
+
+function agrilabour_validate_register_fields($errors, $sanitized_user_login, $user_email)
+{
+	if (empty($_POST['phone'])) {
+		$errors->add('phone_error', __('Please enter phone number', 'damigoo-team'));
+	}
+
+	return $errors;
+}
+add_filter('registration_errors', 'agrilabour_validate_register_fields', 10, 3);
+
+
+function agrilabour_save_register_fields($user_id)
+{
+	if (!empty($_POST['phone'])) {
+		$country_code = sanitize_text_field($_POST['country_code'] ?? '');
+		$phone = sanitize_text_field($_POST['phone']);
+
+		$full_phone = $country_code . $phone;
+
+		if (function_exists('update_field')) {
+			update_field('phone_number', $full_phone, 'user_' . $user_id);
+		} else {
+			update_user_meta($user_id, 'phone_number', $full_phone);
+		}
+	}
+}
+add_action('user_register', 'agrilabour_save_register_fields');
 
 ?>
