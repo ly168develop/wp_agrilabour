@@ -77,12 +77,16 @@
     background-position: center bottom;
     background-repeat: no-repeat;
     background-size: cover;
-    height: 540px;
+    height: calc(100vh - 134px);
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 0;
+
+    @media (max-width: 768px) {
+        height: 460px;
+    }
 
     &::after {
         content: "";
@@ -116,7 +120,7 @@
     }
 
     &__content {
-        padding-bottom: 20px;
+        padding-bottom: 80px;
 
         @media (max-width: 768px) {
             padding: 10px 10px 90px;
@@ -132,13 +136,9 @@
         }
     }
 
-    &__title {
-        
-    }
+    &__title {}
 
-    &__subtitle {
-        
-    }
+    &__subtitle {}
 
     &__search {
         display: flex;
@@ -222,7 +222,7 @@
     }
 
     &__img {
-        height: 420px;
+        height: 340px;
         width: 100%;
 
         img {
@@ -1843,7 +1843,8 @@
     &__text {
         text-transform: uppercase;
     }
-    p{
+
+    p {
         margin: 0;
     }
 
@@ -1851,6 +1852,7 @@
         color: $color-white;
         text-decoration: underline;
     }
+
     @media (max-width: 400px) {
         font-size: 1.2rem;
     }

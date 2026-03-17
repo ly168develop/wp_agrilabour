@@ -395,6 +395,11 @@
         transition: all .25s ease;
 
         z-index: 99;
+
+        &.flip {
+            left: auto;
+            right: -14px;
+        }
     }
 
     /* show submenu */
@@ -420,6 +425,11 @@
     .menu-level-2 {
         top: -8px;
         left: 100%;
+
+        &.flip {
+            left: auto;
+            right: 100%;
+        }
 
         >li>a {
             font-size: 13.5px;
@@ -471,9 +481,13 @@
         color: var(--color-secondary);
     }
 
-    @media (max-width: 991px) {
+    @media (max-width: 1200px) {
         .dl-menu {
             gap: 10px;
+
+            >a {
+                padding: 6px 10px;
+            }
         }
     }
 

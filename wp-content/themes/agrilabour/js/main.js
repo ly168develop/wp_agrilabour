@@ -100,6 +100,15 @@
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true
                 },
+                centeredSlides: true,
+                effect: "coverflow",
+                coverflowEffect: {
+                    rotate: 20,
+                    stretch: -30,
+                    depth: 120,
+                    modifier: 1,
+                    slideShadows: false,
+                },
                 spaceBetween: 10,
                 pagination: {
                     el: ".swiper-pagination",
@@ -186,7 +195,7 @@
                 },
             });
         },
-        
+
     }
 
     var self = main;
@@ -196,7 +205,7 @@
         self.initSwiper();
         self.setContentHeight();
         self.toggleSubMenuMobile();
-        
+
 
         $(window).on('scroll', function () {
             if ($(this).scrollTop() > 300) {
@@ -213,6 +222,22 @@
 
         $("#toggle_mobile_menu, #close_mobile_menu").on('click', function () {
             self.toggleMenuMobile();
+        });
+
+        document.querySelectorAll('.menu-item-has-children').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const submenu = item.querySelector('.sub-menu');
+    
+                if (!submenu) return;
+    
+                submenu.classList.remove('flip');
+    
+                const rect = submenu.getBoundingClientRect();
+                
+                if (rect.right > window.innerWidth) {
+                    submenu.classList.add('flip');
+                }
+            });
         });
     });
 
